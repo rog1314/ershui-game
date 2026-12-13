@@ -68,7 +68,7 @@
   /* ---------- 系統選單底部：製作者／版本資訊 ---------- */
   .aboutBox{ margin-top:.85rem; padding:.7rem .85rem; background:var(--panel2); border:2px solid var(--line); border-radius:1rem;
     font-size:.88rem; font-weight:700; line-height:1.75; color:var(--ink2); }
-  .aboutBox a{ color:var(--teal); font-weight:800; }
+  .aboutBox a{ color:var(--teal); font-weight:800; overflow-wrap:anywhere; }
   /* ---------- 災害提醒橫幅（跳出後自動消失，點了鏡頭帶過去） ---------- */
   #disAlert{ position:fixed; top:3.3rem; left:50%; transform:translateX(-50%) translateY(-16px); z-index:29; display:flex; align-items:center; gap:.6rem;
     background:#fff5f2; border:3px solid #e14b3c; color:#5c2018; border-radius:1.1rem; box-shadow:var(--shadow);
@@ -165,7 +165,7 @@
   .ioRow .bigbtn{ flex:1 1 10rem; width:auto; }
   /* ---------- toast ---------- */
   #toast{ position:fixed; left:50%; bottom:calc(5.8rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); transform:translateX(-50%) translateY(20px); z-index:40; background:#43302a; color:#fff7ec;
-    padding:.65rem 1.15rem; border-radius:1.1rem; font-weight:800; font-size:1.06rem; line-height:1.5; opacity:0; pointer-events:none; transition:.25s; width:max-content; max-width:min(34rem,92vw); text-align:center; box-shadow:var(--shadow); overflow-wrap:break-word; }
+    padding:.65rem 1.15rem; border-radius:1.1rem; font-weight:800; font-size:1.14rem; line-height:1.55; opacity:0; pointer-events:none; transition:.25s; width:max-content; max-width:min(34rem,92vw); text-align:center; box-shadow:var(--shadow); overflow-wrap:break-word; }
   #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
   /* ---------- modal panels ---------- */
   .sheet{ position:fixed; inset:0; z-index:30; background:rgba(50,30,15,.45); display:none; align-items:flex-end; justify-content:center; }
@@ -206,15 +206,17 @@
   .nameInput{ width:100%; padding:.65rem .8rem; border:2px solid var(--line); border-radius:.9rem; font-size:1.05rem; background:var(--panel2); color:var(--ink); margin:.4rem 0; }
   /* ---------- 林先生對話／居民來信／明信片 ---------- */
   .linCard{display:flex;gap:.85rem;align-items:flex-start;background:linear-gradient(135deg,#fff7df,var(--panel2));border:2px solid #e8c87a;border-radius:1.2rem;padding:.9rem;margin:.4rem 0}
-  .linFace{background:#e8f6f2;border:2px solid #bfe3d8;border-radius:50%;width:5.1rem;height:5.1rem;display:flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden}
+  .linFace{background:#e8f6f2;border:2px solid #bfe3d8;border-radius:50%;width:5.9rem;height:5.9rem;display:flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden}
   .linFace svg{width:100%;height:100%;display:block}
-  .linIco{display:inline-flex;width:2rem;height:2rem;vertical-align:-.6rem;flex:0 0 auto}
+  .linIco{display:inline-flex;width:2.35rem;height:2.35rem;vertical-align:-.6rem;flex:0 0 auto}
   .linIco svg{width:100%;height:100%;display:block}
-  .pendItem .pi .linIco{width:2.9rem;height:2.9rem;vertical-align:middle}
+  .pendItem .pi .linIco{width:3.5rem;height:3.5rem;vertical-align:middle}
+  .pendItem.linQuest{font-size:1.2rem;line-height:1.7;padding:.8rem .85rem}
+  .pendItem.linQuest .pgo{font-size:.85rem}
   .repCell .linIco{width:1.45rem;height:1.45rem;vertical-align:-.42rem}
-  #linSheet h2{font-size:1.32rem;display:flex;align-items:center;gap:.45rem}
-  #linSheet .bigbtn{font-size:1.09rem;padding:.8rem}
-  .linSpeech{line-height:1.85;font-size:1.13rem;min-width:0;overflow-wrap:break-word}
+  #linSheet h2{font-size:1.48rem;display:flex;align-items:center;gap:.45rem}
+  #linSheet .bigbtn{font-size:1.2rem;padding:.9rem}
+  .linSpeech{line-height:1.92;font-size:1.27rem;min-width:0;overflow-wrap:break-word}
   .linSpeech b{color:#17857c}
   .actionRow{display:flex;gap:.55rem;flex-wrap:wrap}.actionRow .bigbtn{flex:1 1 10rem;width:auto}
   .letterItem{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:1rem;padding:.7rem .8rem;margin:.45rem 0;line-height:1.65;font-size:1.04rem}
@@ -259,8 +261,9 @@
     #hud .brand .brandGameShort{ display:inline; }
     #hud .brand .brandTitle{ font-size:.68rem; margin-left:.22rem; }
     #hud .brand .brandSeason{ font-size:.68rem; margin-left:.22rem; }
-    .linFace{ width:4.3rem;height:4.3rem; }
-    .linSpeech{ font-size:1.08rem; }
+    .linFace{ width:4.9rem;height:4.9rem; }
+    .linSpeech{ font-size:1.2rem; }
+    .pendItem.linQuest{ font-size:1.13rem; }
     .tool{ padding:.2rem .38rem; }
     .tool .nm{ font-size:.74rem; }
     #btnToolInfoTxt{ display:none; }
@@ -396,7 +399,8 @@
     <div class="aboutBox">
       <div>🛠️ 製作者：涂榮宗</div>
       <div>✉️ E-Mail：<a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a>（點信箱直接寄信）</div>
-      <div>📌 <span id="verText">版本 v1.7.2｜更新日期 2026-12-13</span></div>
+      <div>🐙 GitHub 專案：<a href="https://github.com/rog1314/ershui-game" target="_blank" rel="noopener noreferrer">github.com/rog1314/ershui-game</a>（點開看本專案）</div>
+      <div>📌 <span id="verText" class="verText">版本 v1.8.1｜更新日期 2026-12-13</span></div>
     </div>
   </div>
 </div>
@@ -443,7 +447,7 @@
       🏠 <b>放建築</b>：住宅、商店、公園、學校點工具會先跳出視窗選等級（平房／樓房／大樓、小商店／便利商店／大型商場、小公園／中央公園／森林公園、幼稚園／小學／中學／大學），選好再點格子放下；之後點既有建築會先跳出升級視窗，選好等級、按「確認升級」才補差價升級改建（按取消不扣款），不用拆掉重建——選著同類工具點、或用「觀看」工具輕點建築都可以，指到可升級的建築會亮金框。地標點一下格子就放下；蓋好後用「觀看」工具輕點該地標，會跳出景點簡介，視窗裡的「🔄 旋轉 45°」可以轉它的方向（每按一次轉 45°，會存檔）；「拆除」點建築退回 7 成費用。<br>
       🪙 <b>每 30 秒結算一次（每期）</b>（每期收入已放大約 5 倍，賺錢速度不變、提示不吵），效果一覽：<br>
       🌾 田地：點田地工具跳出視窗選作物再種（九種）：稻米 +40、香蕉 +65、玉米 +50、白柚 +65、芭樂 +60、茄子 +55、蜂蜜 +80、龍眼 +70、蔬菜 +45（每期）；鄰接「有水的水圳」或溪邊再加灌溉加成（蜂蜜不需灌溉）。每種作物的外形都照真實形態做：金黃稻穗、寬葉香蕉串、高莖玉米棒、圓白柚、青芭樂、紫茄子、蜂箱、龍眼串與葉菜畦。點既有田地（選著田地工具時）會再跳出視窗改種，只補差價。<br>
-      💧 <b>林先生與籠仔篙</b>：開局先照林先生提示把水圳一路接回濁水溪；但溪水水位低，剛接好仍是乾渠，不會有水。點地圖上的林先生（或訊息中心任務）選「放籠仔篙」，把竹編石籠在大河與水圳交界的水圳入口兩側放倒排成引水壩（中央留水道）後，水才會流進水圳。通水後再到水圳入口旁蓋「林先生廟」地標，後人感念他教大家引水而建廟祭祀；蓋在入口附近另有金幣與客人次獎勵。前置任務完成後，林先生會在馬路上散步，隨時點他聽任務提示、二水小知識與搞笑教學，他也會主動冒泡提出意見。<br>
+      💧 <b>林先生與籠仔篙</b>：開局先照林先生提示把水圳一路接回濁水溪；但溪水水位低，剛接好仍是乾渠，不會有水。點地圖上的林先生（或訊息中心任務）選「放籠仔篙」，把竹編石籠在大河與水圳交界的水圳入口兩側放倒排成引水壩（中央留水道）後，水才會流進水圳。通水後林先生會主動在水圳入口旁合適的空地免費蓋好「林先生廟」與「八堡圳取水口」兩處地標（不用你選位置、不用開目錄，感念引水故事並標示取水位置）；接著水圳自動往前延伸一小段並分成八堡一圳、八堡二圳兩道，再由林先生自動在分叉口旁免費蓋好「八堡一二圳取水口」地標，開場任務就完成了（全程只用空地，不會拆你的建築；若入口或分叉口附近空地不夠，先清出空地，林先生就會自動接著蓋）。之後林先生會沿著全鎮道路大範圍散步巡鎮（車站、老街、田邊、景點附近都走得到），隨時點他聽任務提示、二水小知識與搞笑教學，他也會主動冒泡提出意見。<br>
       💧 有水的水圳是藍色活水、會灌溉鄰田；沒接溪或還沒放籠仔篙的只是乾渠，沒有灌溉加成。<br>
       🚶 人口越多，街道上散步的居民越多；🧳 觀光客人次越高，背著相機的遊客越多，會在車站和景點附近走動。<br>
       🚂 鐵路鋪成一線後，小火車會自己跑起來；每塊田都有一位農夫在田裡工作。<br>
@@ -469,7 +473,7 @@
       📤 <b>匯出／匯入存檔</b>：「☰ 系統」裡可以匯出玩家的設計與進度：下載 .json 檔案，或複製一串存檔代碼（可貼到 LINE 保存）；匯入時選檔案或貼上代碼，會先顯示存檔的姓名、期數、地標數與稱號讓你確認，確認後才覆蓋目前小鎮。姓名跟著原存檔者，匯入別人的小鎮，標題列、牌坊與成果報告都是原作者名字。換手機、清快取、課堂交作業都好用。<br>
       💔 <b>幸福會被拖累</b>：災害放著不修，除了本身扣幸福，每期再額外 -1（每處災害各 -1、累積上限 -12），全部修好後慢慢恢復；太久沒建設或操作（寬限 5 分鐘）居民會無聊冒 🥱 氣泡，幸福每期 -1（上限 -15），隨便蓋一個東西、升級建築或辦慶典就立刻恢復。暫停期間不計時。<br>
       ⚠️ <b>災害（偶爾發生，不會太常）</b>：田地可能鬧蟲害 🐛 或猴災 🐒（該田收成只剩 4 成、幸福 -3），建築可能遇上風災 🌪️（屋頂吹歪）或火災 🔥（冒煙起火）（幸福 -5）；出事的地點會跳出浮動圖示，畫面上方也會跳出提醒橫幅（點橫幅鏡頭會帶你過去），點圖示或點該格就能花錢修復（50–120 金幣）；道路會出現裂縫、鐵軌會損壞，車輛與火車經過受損段會被擋下。<b>災害有 6 期寬限</b>（每期 30 秒，約 3 分鐘）：圖示上的數字是剩餘期數，逾期還沒修復，該建設會消失變回空地（地標消失後可從目錄重蓋）！<br>
-      ☰ <b>系統選單</b>：右上「☰ 系統」收納暫停、存檔、拍照、格線、說明、使用者名稱、成果報告、匯出／匯入存檔、任務與訊息中心、玩法與重新開始，最下方還有製作者與版本／更新日期資訊（點 E-Mail 可以直接寄信給製作者）。⏸️ 暫停會停住結算與災害／慶典計時；📷 拍照可先預覽明信片（郵戳、日期、姓名＋稱號、「我在二水，幸福中」），下載明信片 PNG 分享，也可保留原始照片下載；▦ 建設格線可開關，格線稍微明顯、方便對齊格子，設定會記住。底部主選單第一層：👀 觀看、🚜 拆除、💧 交通水利、🏗️ 建設、🎉 慶典；第二層之後全部用彈出視窗：點交通水利／建設跳出視窗選項目（道路／鐵道／水圳；住宅／商店／學校／公園／田地／🏯 地標／⛩️ 迎賓牌坊），地標目錄、等級、作物、慶典與系統也都是彈出視窗，可隨時關閉、不佔滿畫面。<br>
+      ☰ <b>系統選單</b>：右上「☰ 系統」收納暫停、存檔、拍照、格線、說明、使用者名稱、成果報告、匯出／匯入存檔、任務與訊息中心、玩法與重新開始，最下方還有製作者、E-Mail、本專案 GitHub 連結與版本／更新日期資訊（點 E-Mail 直接寄信給製作者，點 GitHub 連結開新分頁看專案）。⏸️ 暫停會停住結算與災害／慶典計時；📷 拍照可先預覽明信片（郵戳、日期、姓名＋稱號、「我在二水，幸福中」），下載明信片 PNG 分享，也可保留原始照片下載；▦ 建設格線可開關，格線稍微明顯、方便對齊格子，設定會記住。底部主選單第一層：👀 觀看、🚜 拆除、💧 交通水利、🏗️ 建設、🎉 慶典；第二層之後全部用彈出視窗：點交通水利／建設跳出視窗選項目（道路／鐵道／水圳；住宅／商店／學校／公園／田地／🏯 地標／⛩️ 迎賓牌坊），地標目錄、等級、作物、慶典與系統也都是彈出視窗，可隨時關閉、不佔滿畫面。<br>
       👀 <b>建造切換</b>：只有水圳、道路、鐵路可以連續拖曳蓋；住宅、商店、學校、公園、田地、地標、迎賓牌坊等單格建設，成功蓋完一個就自動切回觀看功能，要再蓋就重新從建設視窗選。升級、改種作物、旋轉地標不算建造，不會切換。<br>
       😊 <b>心情氣泡</b>：居民頭上會不定時冒出心情氣泡：幸福 ≥65 是笑臉 😊、45–64 是沒表情 😐、低於 45 是哭臉 😢、超過 5 分鐘沒建設是無聊臉 🥱；辦慶典、蓋公園學校和修復災害都能讓大家開心起來。<br>
       💬 <b>選單與說明</b>：第二、三層選單都是一列三格小卡，只顯示圖示、名稱、價格；文字說明與用法點卡片右上角的 ⓘ 小按鈕，會跳出說明小視窗（點 ⓘ 不會選取）。電腦把滑鼠移到卡片上也會浮出說明。不想看到浮出提示時，在「☰ 系統」選單裡的「💬 說明開／關」關掉，設定會記住。操作方式忘了，在「☰ 系統」的「🎮 操作說明」可以重看。<br>
@@ -530,6 +534,12 @@
     <div class="closeRow"><h2>🏆 成果報告</h2><button class="xbtn" data-close="reportSheet">✕</button></div>
     <div id="reportBody"></div>
     <img id="awardPreview" alt="成果獎狀預覽圖" />
+    <div class="aboutBox">
+      <div>🛠️ 製作者：涂榮宗</div>
+      <div>✉️ E-Mail：<a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a>（點信箱直接寄信）</div>
+      <div>🐙 GitHub 專案：<a href="https://github.com/rog1314/ershui-game" target="_blank" rel="noopener noreferrer">github.com/rog1314/ershui-game</a>（點開看本專案）</div>
+      <div>📌 <span class="verText">版本 v1.8.1｜更新日期 2026-12-13</span></div>
+    </div>
     <button class="bigbtn" id="btnAward" style="background:var(--gold);color:#43302a">🎖️ 存成獎狀圖 PNG 下載</button>
     <button class="bigbtn ghost" data-close="reportSheet">關閉</button>
   </div>
@@ -639,10 +649,11 @@ window.addEventListener('error',function(e){ var b=document.getElementById('errB
 /* ================= 版本資訊（集中管理） =================
    ※※※ 每次修正遊戲時，務必同步更新 APP_VERSION 與 APP_UPDATED ※※※
    畫面顯示位置：☰ 系統選單底部的「關於」區（#verText 由 bindUI 依這兩個常數填入）。 */
-const APP_VERSION='v1.7.2';
+const APP_VERSION='v1.8.1';
 const APP_UPDATED='2026-12-13';
 const APP_AUTHOR='涂榮宗';
 const APP_EMAIL='rog1314@gmail.com';
+const APP_GITHUB='https://github.com/rog1314/ershui-game'; /* 本專案 GitHub 位置（製作者區連結） */
 /* ================= 資料：56 處地標（原 ershui-guide 專案資料；已移除超商超市 6 處，老宅內景點只留店家名） ================= */
 /* [id, group, 名稱, 類別, lat, lng, 代表色] */
 const LM_RAW = [[1,"spot","二水車站","交通樞紐",23.81332,120.61847,"#ff4d6d"],[2,"food","大明火燒麵","老街美食",23.81048,120.61602,"#ff9f1c"],[3,"spot","老火車頭陳列場","鐵道文化",23.81425,120.61598,"#ffd166"],[4,"spot","豐柏廣場","登山健行",23.82325,120.62038,"#22c55e"],[5,"spot","源泉車站","鐵道文化",23.79821,120.64134,"#38bdf8"],[6,"spot","花旗木秘境","季節花景",23.79972,120.65219,"#f472b6"],[7,"spot","林先生廟","水利史蹟",23.79956,120.64638,"#06b6d4"],[8,"spot","八堡圳取水口","水利史蹟",23.79903,120.65738,"#3b82f6"],[9,"spot","謝東閔故居","人文古蹟",23.81267,120.61638,"#c084fc"],[10,"food","手心蔥油餅","在地小吃",23.81252,120.61764,"#fb7185"],[11,"spot","董坐石硯","工藝文化",23.81845,120.61254,"#14b8a6"],[12,"food","水煎包及麵線","在地小吃",23.81152,120.61665,"#e07a5f"],[14,"food","車站四神湯","在地小吃",23.8124,120.61868,"#b45309"],[15,"food","二八水驛站","特色餐廳",23.81165,120.61957,"#9f4f36"],[16,"food","工房和食","特色餐廳",23.80952,120.61775,"#4f6d7a"],[17,"food","庄外花園麵包坊","烘焙甜點",23.81856,120.60486,"#c48f45"],[18,"spot","八堡圳農情館","農產休憩",23.80802,120.62318,"#9a7b4f"],[19,"spot","水之心運動公園","公園休憩",23.80961,120.62215,"#3f9c6d"],[20,"spot","水心之初大草原","公園休憩",23.80896,120.62352,"#65a30d"],[21,"spot","松柏嶺受天宮","信仰古蹟",23.83185,120.63084,"#d97706"],[22,"spot","坑內坑風鈴木","季節花景",23.82589,120.61267,"#eab308"],[23,"spot","坑內坑步道","登山健行",23.82868,120.61459,"#15803d"],[24,"spot","松嶺之星觀景塔","高空地標",23.83086,120.62561,"#2563eb"],[25,"spot","謝毛宅","歷史建築",23.81241,120.61681,"#b84a39"],[26,"spot","鄭鼎宅","歷史建築",23.81185,120.61708,"#a84434"],[27,"spot","張老嚶宅","歷史建築",23.81199,120.61627,"#9e3e30"],[28,"spot","桃山廟","信仰古蹟",23.82292,120.61382,"#e05a2b"],[29,"spot","安德宮","信仰古蹟",23.80965,120.61548,"#d97706"],[30,"food","國小前炒麵","在地小吃",23.81226,120.61663,"#f59e0b"],[31,"food","二水炒麵(陳)","在地小吃",23.81256,120.61699,"#ea580c"],[32,"food","二水炒麵香","在地小吃",23.80968,120.61634,"#d97706"],[33,"food","市場口炒麵","在地小吃",23.81038,120.61522,"#e11d48"],[34,"food","阿貴小吃","在地小吃",23.80996,120.61898,"#dc2626"],[40,"food","烤玉米(車站)","在地小吃",23.81257,120.61838,"#e67e22"],[41,"food","素珍ㄟ碗粿","在地小吃",23.8127,120.61716,"#d97706"],[42,"food","8度C熟成烘焙","烘焙甜點",23.80345,120.62635,"#b45309"],[43,"spot","源泉故事屋","人文空間",23.79946,120.64455,"#0d9488"],[44,"spot","滑步車練習場","親子運動",23.80653,120.6312,"#10b981"],[45,"spot","二水彩繪牆","街頭藝術",23.81092,120.61922,"#ec4899"],[46,"spot","八堡一二圳取水口","水利史蹟",23.80058,120.64518,"#0284c7"],[47,"spot","源泉村芒果樹","自然奇景",23.80048,120.64155,"#65a30d"],[48,"spot","二水碧雲禪寺","歷史古剎",23.81475,120.62346,"#6d5d4b"],[49,"food","陳記小籠包","在地小吃",23.81006,120.61533,"#f97316"],[50,"food","二水古早麵","在地小吃",23.82055,120.61187,"#d97706"],[51,"food","金歐爸韓式料理","異國美食",23.81057,120.6141,"#e11d48"],[53,"spot","Sweego水水果饌","品牌體驗館",23.80834,120.62243,"#eab308"],[54,"food","冰珈琲","特色咖啡",23.81266,120.6158,"#0ea5e9"],[55,"food","松村脆皮臭豆腐","在地小吃",23.81425,120.61542,"#ea580c"],[56,"food","言午許臭豆腐","在地小吃",23.81224,120.616,"#f97316"],[57,"food","義香珍餅行","傳統糕餅",23.81338,120.61466,"#d97706"],[58,"spot","益興製油工廠","百年工藝",23.81279,120.61489,"#92400e"],[59,"food","二水豐仁冰","古早味冰品",23.81072,120.61584,"#9333ea"],[60,"spot","彰農米糧","老屋選物",23.81199,120.61627,"#16a34a"],[61,"food","金成利-草香芭樂","在地農產",23.81199,120.61627,"#22c55e"],[62,"food","蕭記燒餅","老街小吃",23.81185,120.61708,"#e07a5f"],[63,"spot","三義泉醬油店","百年工藝",23.81206,120.61782,"#78350f"]];
@@ -692,7 +703,7 @@ const TOOLS=[
   {id:'park', ic:'🌳', nm:'公園', cost:40, hint:'點工具跳出視窗選小公園／中央公園／森林公園；點既有公園可升級（山坡也可）',
    use:'種樹、草地與長椅的綠地，分三級：小公園、中央公園（噴泉涼亭）、森林公園（大樹步道）。點公園工具先跳出視窗選等級再點格子放下；選著公園工具點既有公園，可補差價升級改建。是唯一能蓋在山坡上的建築。', fx:'小公園 🪙40：幸福 +4；中央公園 🪙130：幸福 +9；森林公園 🪙280：幸福 +16、客人次 +25/期（幸福為全鎮計算）。', range:'單格；幸福為全鎮計算', tip:'住宅區中間留一格公園，或在山坡上造森林公園景觀都很好看。'},
   {id:'landmark', ic:'🏯', nm:'地標', cost:null, hint:'先從目錄挑一張地標卡，再點格子放下',
-   use:'放置二水 56 處專屬模型地標，每處只能蓋一次，先在目錄挑卡再點格子。「松柏嶺受天宮」與「松嶺之星觀景塔」是山上限定地標，只能蓋在松柏嶺山上指定位置（地上有低調的虛線預定地標示）。蓋好後點該地標會跳出景點簡介，視窗裡可以旋轉方向。', fx:'價格依重點性 🪙500–1000（重要地標 900–1000、一般景點 600–850、美食店 500–650），拆除退回 7 成。景點：幸福 +2、🧳 客人次 +25/期、🪙 +20/期（鄰道路再 +25 客人次/期）；美食：🪙 +60/期。蓋在接近真實原址，一次 🧳 +50 客人次。', range:'單格；鄰路加成看上下左右四格；山上限定地標只能蓋在指定格', tip:'地標卡上印了價格，效果點卡片右上角 ⓘ 看；先看數字再決定蓋哪一處；選取山上限定地標時，預定地會亮起、鏡頭自動帶你飛過去。'},
+   use:'放置二水 56 處專屬模型地標，每處只能蓋一次，先在目錄挑卡再點格子。「松柏嶺受天宮」與「松嶺之星觀景塔」是山上限定地標，只能蓋在松柏嶺山上指定位置（地上有低調的虛線預定地標示）。蓋好後點該地標會跳出景點簡介，視窗裡可以旋轉方向。', fx:'價格依重點性 🪙500–1000（重要地標 900–1000、一般景點 600–850、美食店 500–650），拆除退回 7 成；開場任務的林先生廟、八堡圳取水口、八堡一二圳取水口通水後由林先生自動在合適地點免費蓋好（不用選位置，免費蓋的拆除不退款）。景點：幸福 +2、🧳 客人次 +25/期、🪙 +20/期（鄰道路再 +25 客人次/期）；美食：🪙 +60/期。蓋在接近真實原址，一次 🧳 +50 客人次。', range:'單格；鄰路加成看上下左右四格；山上限定地標只能蓋在指定格', tip:'地標卡上印了價格，效果點卡片右上角 ⓘ 看；先看數字再決定蓋哪一處；選取山上限定地標時，預定地會亮起、鏡頭自動帶你飛過去。'},
   {id:'archway', ic:'⛩️', nm:'迎賓牌坊', cost:0, hint:'你的專屬形象地標：牌面印著你的名字，免費蓋在任何空建設格（限一座）',
    use:'升級獎勵解鎖的專屬形象地標，牌面印著你的名字和「歡迎您蒞臨二水」。升到第 2 級「💦 水圳潑水員」解鎖小木牌，第 4 級起變紅磚牌坊，第 7 級起變金色迎賓門，升級時已蓋好的牌坊會自動免費換新造型。', fx:'免費建造、限蓋一座，可蓋在任何空建設格（山坡也可以，水面不行）；不占 56 處地標進度。拆掉後可以重蓋，改名字牌面也會跟著換。', range:'單格；點已蓋好的牌坊可看說明並旋轉方向', tip:'蓋在車站或主幹道旁最有迎賓氣勢，旅客一進小鎮就看到你的名字。'},
   {id:'bulldoze', ic:'🚜', nm:'拆除', cost:null, hint:'點建築拆除，退回 7 成費用',
@@ -741,7 +752,7 @@ function lvOf(rec){ if(!rec||!TIERS[rec.t]) return 1;
   const max=TIERS[rec.t].length-1, l=rec.lv;
   return (Number.isInteger(l)&&l>=1&&l<=max)? l : (TIER_DEFAULT[rec.t]||1); }
 function tierOf(rec){ return (rec&&TIERS[rec.t])? TIERS[rec.t][lvOf(rec)] : null; }
-function baseCost(rec){ let c; if(rec.t==='landmark') c=lmCost(LM_BY_ID[rec.lm]); /* 拆除退款依新價格 70% */ else if(rec.t==='field') c=cropOf(rec).cost; else if(TIERS[rec.t]) c=TIERS[rec.t][lvOf(rec)].cost; else c=TOOL_BY_ID[rec.t].cost||0;
+function baseCost(rec){ let c; if(rec.free) c=0; /* 任務免費地標／自動分叉水圳：拆除不退款，避免免費蓋再拆賺錢 */ else if(rec.t==='landmark') c=lmCost(LM_BY_ID[rec.lm]); /* 拆除退款依新價格 70% */ else if(rec.t==='field') c=cropOf(rec).cost; else if(TIERS[rec.t]) c=TIERS[rec.t][lvOf(rec)].cost; else c=TOOL_BY_ID[rec.t].cost||0;
   if(rec.rail) c+=TOOL_BY_ID.rail.cost; if(rec.road) c+=TOOL_BY_ID.road.cost; if(rec.deck) c+=TOOL_BY_ID[rec.deck].cost||0; return c; }
 /* 地標效果（與 settle()/hearts() 結算公式完全一致） */
 function lmFxText(lm){
@@ -894,8 +905,11 @@ let builtGroups={};     // key -> THREE.Group
 let claimed={};         // questId -> true
 let disasters={};       // "gx,gz" -> {type, left}（left＝剩餘寬限期數；隨存檔保存；舊存檔字串格式載入時自動轉換）
 let evt=null, evtCd=0, lastDisasterPeriod=-99; /* 活動進行中 {id,left}／結束冷卻期數／上次災害發生的期數 */
-/* 林先生前置任務鏈：0 先蓋水圳接溪 → 1 已接溪但乾渠、待放籠仔篙 → 2 已通水、待蓋林先生廟 → 3 完成後自由散步 */
+/* 林先生開場任務鏈 v1.8：0 先蓋水圳接溪 → 1 已接溪但乾渠、待放籠仔篙 → 2 已通水、入口旁免費蓋林先生廟＋八堡圳取水口
+   → 3 自動延伸一小段並分成一圳／二圳兩道 → 4 分叉口旁免費蓋八堡一二圳取水口 → 5 完成後自由散步。
+   linLegacyDone：v1.7 以前已完成舊任務鏈的存檔視為完成，不強制回頭補做。 */
 let linStage=0, cagePlaced=false, cageCell=null, templeBonusClaimed=false, linTalkIdx=0;
+let linForkCell=null, linForkDone=false, linLegacyDone=false;
 let letters=[], nextLetterPeriod=4, lettersDone=0, letterSeq=0; /* 居民來信 */
 let monkeyHelp=0; /* 猴子談判成功後幫忙摘果的剩餘期數 */
 let paused=false;       /* 暫停中：結算（含災害倒數、活動倒數）全部停住（不寫入存檔） */
@@ -921,7 +935,7 @@ function sanitizeLetters(raw){ /* 匯入存檔的來信一律重建：need 白�
     base:Math.max(0,Math.floor(num(l.base,0))), target:Math.max(1,Math.floor(num(l.target,1))),
     coins:Math.max(0,Math.min(10000,Math.floor(num(l.coins,0)))), read:!!l.read,
     created:Math.max(0,Math.floor(num(l.created,0))) })); }
-function buildSaveObject(){ return {v:3,cols:COLS,rows:ROWS,coins,visitors,stars:Math.round(visitors/5),cells,claimed,ended:gameEnded,periods,disasters,evt,evtCd,lastDis:lastDisasterPeriod,clock:envTime,wishHappy,titleIdx,badges,disasterDrag,idleDrag,playerName,linStage,cagePlaced,cageCell,templeBonusClaimed,linTalkIdx,letters,nextLetterPeriod,lettersDone,letterSeq,weatherId,weatherLeft,weatherHappy,monkeyHelp}; }
+function buildSaveObject(){ return {v:3,cols:COLS,rows:ROWS,coins,visitors,stars:Math.round(visitors/5),cells,claimed,ended:gameEnded,periods,disasters,evt,evtCd,lastDis:lastDisasterPeriod,clock:envTime,wishHappy,titleIdx,badges,disasterDrag,idleDrag,playerName,linStage,cagePlaced,cageCell,templeBonusClaimed,linTalkIdx,linForkCell,linForkDone,linLegacyDone,letters,nextLetterPeriod,lettersDone,letterSeq,weatherId,weatherLeft,weatherHappy,monkeyHelp}; }
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(buildSaveObject())); }catch(e){} }
 function loadSave(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if(!s) return false;
   coins=s.coins; claimed=s.claimed||{}; cells=s.cells||{};
@@ -939,6 +953,8 @@ function loadSave(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'nu
   linStage=(typeof s.linStage==='number')?s.linStage:0;
   cagePlaced=!!s.cagePlaced; cageCell=(s.cageCell&&typeof s.cageCell.gx==='number')?s.cageCell:null;
   templeBonusClaimed=!!s.templeBonusClaimed; linTalkIdx=s.linTalkIdx||0;
+  linForkCell=(s.linForkCell&&typeof s.linForkCell.gx==='number'&&typeof s.linForkCell.gz==='number')?s.linForkCell:null;
+  linForkDone=!!s.linForkDone; linLegacyDone=!!s.linLegacyDone;
   letters=sanitizeLetters(s.letters); lettersDone=(typeof s.lettersDone==='number'&&isFinite(s.lettersDone))?Math.max(0,Math.floor(s.lettersDone)):0; letterSeq=letters.length;
   nextLetterPeriod=(typeof s.nextLetterPeriod==='number')?s.nextLetterPeriod:Math.max(4,(s.periods||0)+3);
   weatherId=WEATHERS[s.weatherId]?s.weatherId:'sunny'; weatherLeft=(typeof s.weatherLeft==='number')?s.weatherLeft:4;
@@ -968,6 +984,9 @@ function loadSave(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'nu
     else if(templeBuilt){ linStage=0; claimed.temple=true; }
     else linStage=0;
   }
+  /* v1.8 開場任務鏈遷移：舊存檔沒有 linLegacyDone 欄位且舊任務已完成（linStage>=3，含上面 v1.7 遷移判定）
+     → 視為完成（linStage=5），不強制回頭蓋取水口／分叉、不拆玩家建設；未完成的舊存檔接續新任務鏈，已蓋的跳過。 */
+  if(typeof s.linLegacyDone!=='boolean'&&linStage>=3){ linLegacyDone=true; linStage=5; dirty=true; }
   if(!s.v||s.v===1){ /* v1 舊存檔：24×17 小地圖 → 36×26 大地圖，整體偏移 (+6,+5)，城鎮相對位置不變 */
     const dx=6, dz=5, moved={};
     for(const k in cells){ const [gx,gz]=k.split(',').map(Number); moved[key(gx+dx,gz+dz)]=cells[k]; }
@@ -1322,6 +1341,7 @@ function animate(){
   updateEnvironment(t);
   stepWishes(dt,t); stepAnimals(dt,t); stepPassengers(dt,t);
   if(typeof stepLinNpc==='function') stepLinNpc(dt,t);
+  if(typeof stepLinPop==='function') stepLinPop(dt); /* 任務地標自動落成的彈跳動畫 */
   if(typeof stepWeatherVisuals==='function') stepWeatherVisuals(dt,t);
   stepCamAnim(); /* 選取山上限定地標時的鏡頭平滑飛行（平移＋拉近） */
   clouds.forEach((c,i)=>{ c.position.x+=dt*(weatherId==='typhoon'?7+i*1.4:(weatherId==='rain'?2.2+i*0.5:0.55+i*0.17)); if(c.position.x>255) c.position.x=-255; /* 雲朵緩慢漂移，飄出東邊從西邊回來 */
@@ -6298,12 +6318,19 @@ const LIN_KNOWLEDGE=[
   '松柏嶺受天宮主祀玄天上帝，站在山上看二水平原，田、水圳和火車都變成一幅畫。',
   '濁水溪的水帶著泥沙，看起來濁，卻是灌溉土地的寶貝。名字不好聽，不代表沒本事。',
   '源泉車站附近有林先生廟、八堡圳取水口和花旗木，慢慢走，一天剛剛好。',
+  '八堡圳的水進來之後，會在分水的地方分成八堡一圳和八堡二圳，兩道水各灌溉一片田，像兄弟分工合作，誰也不偷懶。',
 ];
 let linNpc=null, linDialogMode='', linIntroShown=false;
+let linAutoTimer=null, linAutoBlockedKey='', linPopAnims=[]; /* 開場任務地標自動落成：排程／空地不足提示去重／落成彈跳動畫 */
 /* 林先生新頭像（斗笠＋白鬍鬚＋長衫慈祥老者）：對話視窗、訊息中心、成果報告共用同一形象，不用禿頭 emoji */
 const LIN_AVATAR_SVG='<svg viewBox="0 0 100 100" role="img" aria-label="林先生頭像：戴斗笠、白鬍鬚、穿長衫的慈祥老者"><circle cx="50" cy="50" r="49" fill="#e8f6f2"/><path d="M16 100 Q20 77 50 75 Q80 77 84 100 Z" fill="#3e7cb1"/><path d="M37 77 L50 93 L63 77 L56 75 L50 84 L44 75 Z" fill="#ffffff"/><path d="M33 54 Q30 78 50 91 Q70 78 67 54 Q59 64 50 64 Q41 64 33 54 Z" fill="#ffffff" stroke="#d3dce6" stroke-width="1.6"/><circle cx="32" cy="51" r="5" fill="#ffd9b3"/><circle cx="68" cy="51" r="5" fill="#ffd9b3"/><circle cx="50" cy="48" r="17.5" fill="#ffd9b3"/><circle cx="33.5" cy="53" r="6" fill="#ffffff"/><circle cx="66.5" cy="53" r="6" fill="#ffffff"/><ellipse cx="40" cy="57" rx="4.2" ry="2.6" fill="#ffa8a8" opacity=".85"/><ellipse cx="60" cy="57" rx="4.2" ry="2.6" fill="#ffa8a8" opacity=".85"/><path d="M38.5 45.5 Q43 42.5 47.5 45.5" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/><path d="M52.5 45.5 Q57 42.5 61.5 45.5" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/><path d="M40 50.5 Q43 47.8 46 50.5" fill="none" stroke="#43302a" stroke-width="2.4" stroke-linecap="round"/><path d="M54 50.5 Q57 47.8 60 50.5" fill="none" stroke="#43302a" stroke-width="2.4" stroke-linecap="round"/><path d="M50 51 Q48.4 55 50.2 56.4" fill="none" stroke="#d98e5f" stroke-width="2" stroke-linecap="round"/><path d="M50 59.5 Q44 56 38.5 59.5 Q44 63.5 50 61.5 Q56 63.5 61.5 59.5 Q56 56 50 59.5 Z" fill="#ffffff" stroke="#d3dce6" stroke-width="1.2"/><path d="M5 39 Q50 3 95 39 Q50 50 5 39 Z" fill="#e9c979" stroke="#b98a45" stroke-width="2.2"/><path d="M21 35.5 Q50 13 79 35.5" fill="none" stroke="#c49a52" stroke-width="2"/><path d="M33 31.5 Q50 18 67 31.5" fill="none" stroke="#c49a52" stroke-width="2"/><circle cx="50" cy="20" r="3" fill="#b98a45"/></svg>';
 function linAvatarIco(){ return '<span class="linIco" aria-hidden="true">'+LIN_AVATAR_SVG+'</span>'; }
-function templeCell(){ for(const k in cells){ const r=cells[k]; if(r.t==='landmark'&&r.lm===7){ const q=k.split(',').map(Number); return {gx:q[0],gz:q[1]}; } } return null; }
+function lmCellOf(id){ for(const k in cells){ const r=cells[k]; if(r.t==='landmark'&&r.lm===id){ const q=k.split(',').map(Number); return {gx:q[0],gz:q[1]}; } } return null; }
+function templeCell(){ return lmCellOf(7); }
+/* 開場任務免費地標：通水（放籠仔篙）後，林先生廟(7)／八堡圳取水口(8)／八堡一二圳取水口(46) 任務期間免費；
+   已落成的不重複，免費蓋的 rec.free=true，拆除不退款。舊存檔已完成者可選補做，同樣免費、不強制。 */
+function linFreeLm(id){ return cagePlaced&&(id===7||id===8||id===46)&&!lmCellOf(id); }
+function linNextEntranceLm(){ if(!lmCellOf(7)) return 7; if(!lmCellOf(8)) return 8; return null; }
 function physicalCanalCells(){ const wet={},q=[];
   for(const k in cells){ if(cells[k].t!=='canal') continue; const q0=k.split(',').map(Number),gx=q0[0],gz=q0[1];
     if(terrainType(gx,gz)==='water'||nearWaterCell(gx,gz)){ wet[k]=true; q.push([gx,gz]); } }
@@ -6319,13 +6346,16 @@ function canalInletCell(){ const wet=physicalCanalCells(); let fallback=null;
 function linTaskText(c){ c=c||counts();
   if(linStage===0) return '先開一條水圳，一路接到濁水溪邊。記住，接好先別歡呼，水還不會自己爬上來。';
   if(linStage===1) return '水圳接到溪了卻還是乾的，因為溪水水位太低。點我選「放籠仔篙」，用竹籠石壩把水引進來！';
-  if(linStage===2) return '水通了！下一步在水圳入口旁蓋「林先生廟」地標，感念引水故事；蓋在入口附近還有額外獎勵。';
+  if(linStage===2){ const miss=[]; if(!lmCellOf(7)) miss.push('「林先生廟」'); if(!lmCellOf(8)) miss.push('「八堡圳取水口」');
+    return '水通了！我會主動在水圳入口旁合適的空地免費蓋好'+miss.join('和')+'地標，不用你選位置、不用開目錄；若入口附近空地不夠，先清出空地，我就自動接著蓋。兩處都落成後，水圳會自動延伸並分成一圳、二圳兩道。'; }
+  if(linStage===3) return '入口兩處地標都好了！水圳要自動往前延伸一小段、分成八堡一圳和八堡二圳兩道；若前方或兩側被建築擋住，先清出空地（或把水圳往前延伸），我馬上接著分水。';
+  if(linStage===4) return '水圳分成兩道了！我會主動在分叉口旁合適的空地免費蓋好「八堡一二圳取水口」地標，不用你選位置；若分叉口附近空地不夠，先清出空地，我就自動蓋好，開場任務大功告成。';
   if(Object.keys(disasters).length) return '鎮上有災害還沒處理，先去修復，居民才安心。拖太久，幸福會像漏水的水桶一直掉。';
   if(c.school===0) return '小鎮還缺學校，孩子總不能每天跟猴子學爬樹吧？蓋一間學校，幸福會上升。';
   if(c.park===0) return '還沒有公園，阿嬤散步只能繞著田埂轉圈。留一塊綠地給大家喘口氣。';
   if(c.shop===0) return '還沒有商店，居民買醬油要跑到天邊。沿著道路開店，生意比較好。';
   if(c.landmark<10) return '地標還可以多蓋幾處，旅客來了才有地方打卡，客人次也會增加。';
-  return '前置任務都完成了，我現在自由散步巡鎮。哪裡不順眼，我就唸兩句；你隨時點我聊天。'; }
+  return '開場任務都完成了，我現在自由散步巡鎮。哪裡不順眼，我就唸兩句；你隨時點我聊天。'; }
 function linTipText(c){ c=c||counts();
   if(weatherId==='typhoon') return '颱風天火車暫停、遊客變少，先別急著辦慶典，等雨停再熱鬧。';
   if(weatherId==='rain') return '下雨天田地收入加成，水圳也漲水，正是農夫偷笑的時候。';
@@ -6357,11 +6387,11 @@ function linLabelSprite(){ const cv=document.createElement('canvas'); cv.width=5
   x.beginPath(); x.moveTo(50,53); x.quadraticCurveTo(84,30,118,53); x.strokeStyle='#c49a52'; x.lineWidth=2.5; x.stroke();
   x.restore();
   x.beginPath(); x.arc(84,72,50,0,Math.PI*2); x.strokeStyle='#1fa89e'; x.lineWidth=5; x.stroke();
-  x.fillStyle='#43302a'; x.font='900 60px "PingFang TC","Microsoft JhengHei",sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+  x.fillStyle='#43302a'; x.font='900 66px "PingFang TC","Microsoft JhengHei",sans-serif'; x.textAlign='center'; x.textBaseline='middle';
   x.fillText('林先生 💬',312,74);
   const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace;
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false}));
-  sp.renderOrder=999; sp.scale.set(6.9,2.15,1); return sp; }
+  sp.renderOrder=999; sp.scale.set(7.6,2.38,1); return sp; }
 function buildCageModel(scale){ const g=new THREE.Group(); const sc=scale||1; g.scale.setScalar(sc);
   const bamboo=0xd4a359, ring=0x9a6a2f, stones=[0x64748b,0x475569,0x8a94a3,0x6b7a89];
   for(let i=0;i<10;i++){ const a=i/10*Math.PI*2, xb=Math.cos(a)*1.05, zb=Math.sin(a)*1.05, xt=Math.cos(a)*0.20, zt=Math.sin(a)*0.20;
@@ -6411,7 +6441,7 @@ function syncCageVisual(){ if(!cageGroup) return;
   sign.position.set(cc.x+px*3.4-dx*3.6,baseY+3.4,cc.z+pz*3.4-dz*3.6); sign.scale.set(5.2,1.65,1); cageGroup.add(sign);
 }
 function buildLinNpc(){ if(!npcGroup||linNpc) return;
-  const g=new THREE.Group(); g.scale.setScalar(1.80); npcGroup.add(g); /* v1.7.1 人物放大約兩成，好點好認 */
+  const g=new THREE.Group(); g.scale.setScalar(2.15); npcGroup.add(g); /* v1.8.1 人物再放大，明顯大於一般居民、好點好認 */
   /* 鞋與長衫下襬 */
   box(0.34,0.18,0.58,0x5a4632,-0.24,0.10,0.10,g); box(0.34,0.18,0.58,0x5a4632,0.24,0.10,0.10,g);
   cyl(0.48,0.72,1.25,0xe8f4f8,0,0.78,0,g,16);
@@ -6452,11 +6482,12 @@ function buildLinNpc(){ if(!npcGroup||linNpc) return;
   const scroll=cyl(0.11,0.11,0.72,0xf5e6c4,-0.72,1.18,0.34,g,10); scroll.rotation.z=0.85;
   const miniCage=buildCageModel(0.34); miniCage.position.set(0,0.92,-0.62); miniCage.rotation.x=-0.10; g.add(miniCage);
   const label=linLabelSprite(); label.position.set(0,3.80,0); g.add(label);
-  const hit=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,3.6,10),
+  const hit=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,3.8,10),
     new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
   hit.position.y=1.8; hit.userData.linNpc=true; g.add(hit);
-  linNpc={g:g,armL:armL,armR:armR,label:label,hit:hit,target:null,curCell:null,nextCell:null,prog:0,
-    speed:2.25,pause:0,adviceT:38,bubble:null,bubbleUntil:0,anchorKey:'',moving:false};
+  linNpc={g:g,armL:armL,armR:armR,label:label,hit:hit,target:null,curCell:null,nextCell:null,prevCell:null,prog:0,
+    destCell:null,path:[],toRoad:null,baseY:undefined,
+    speed:2.9,pause:0,adviceT:38,bubble:null,bubbleUntil:0,anchorKey:'',moving:false};
   syncLinNpc(true);
 }
 function linAnchorPoint(){ let cell=null,offX=2.8,offZ=2.8;
@@ -6464,8 +6495,8 @@ function linAnchorPoint(){ let cell=null,offX=2.8,offZ=2.8;
   else if(linStage===1){ const inlet=canalInletCell()||cageCell||{gx:14,gz:19}; cell=inlet;
     for(const d of DIRS4){ const nx=inlet.gx+d[0],nz=inlet.gz+d[1];
       if(nx>=0&&nz>=0&&nx<COLS&&nz<ROWS&&terrainType(nx,nz)==='plain'&&!cells[key(nx,nz)]){ cell={gx:nx,gz:nz}; break; } } }
-  else if(linStage===2){ const base=cageCell||canalInletCell()||{gx:14,gz:19}; cell=base;
-    for(const d of [[1,0],[-1,0],[0,-1],[1,-1],[-1,-1]]){ const nx=base.gx+d[0],nz=base.gz+d[1];
+  else if(linStage>=2&&linStage<=4){ const base=(linStage===4&&linForkCell)?linForkCell:(cageCell||canalInletCell()||{gx:14,gz:19}); cell=base;
+    for(const d of [[1,0],[-1,0],[0,-1],[1,-1],[-1,-1],[2,0],[-2,0],[0,-2]]){ const nx=base.gx+d[0],nz=base.gz+d[1];
       if(nx>=0&&nz>=0&&nx<COLS&&nz<ROWS&&terrainType(nx,nz)==='plain'&&!cells[key(nx,nz)]){ cell={gx:nx,gz:nz}; break; } } }
   if(!cell) return null;
   const cc=cellXZ(cell.gx,cell.gz);
@@ -6473,25 +6504,107 @@ function linAnchorPoint(){ let cell=null,offX=2.8,offZ=2.8;
 }
 function roadCellList(){ const out=[]; for(const k in cells){ const q=k.split(',').map(Number);
   if(cellHas(q[0],q[1],'road')) out.push({gx:q[0],gz:q[1]}); } return out; }
+/* ---- 林先生大範圍散步：沿全鎮道路選遠處目的地（車站／老街／景點／田邊優先），BFS 沿路走過去 ---- */
+function linRoadPath(from,to){ if(!from||!to) return null;
+  const prev={},seen={},q=[from]; seen[key(from.gx,from.gz)]=true;
+  for(let i=0;i<q.length;i++){ const cur=q[i];
+    if(cur.gx===to.gx&&cur.gz===to.gz){ const path=[]; let c=cur;
+      while(c&&!(c.gx===from.gx&&c.gz===from.gz)){ path.unshift({gx:c.gx,gz:c.gz}); c=prev[key(c.gx,c.gz)]; }
+      return path; }
+    for(const n of netNeighbors(cur.gx,cur.gz,'road')){ const k=key(n.gx,n.gz);
+      if(!seen[k]){ seen[k]=true; prev[k]=cur; q.push(n); } } }
+  return null; }
+function linInterestBonus(){ /* 道路格的「值得去」分數：車站最高，其次景點、商店、公園、田邊、學校、住宅 */
+  const bonus={};
+  for(const k in cells){ const r=cells[k]; let b=0;
+    if(r.t==='landmark') b=(r.lm===1||r.lm===5)?7:4.5;
+    else if(r.t==='shop') b=3; else if(r.t==='park') b=3; else if(r.t==='field') b=2.5;
+    else if(r.t==='school') b=2; else if(r.t==='house') b=1.2; else continue;
+    const q=k.split(',').map(Number);
+    for(let dx=-2;dx<=2;dx++) for(let dz=-2;dz<=2;dz++){ const nx=q[0]+dx,nz=q[1]+dz;
+      if(cellHas(nx,nz,'road')){ const kk=key(nx,nz);
+        bonus[kk]=Math.min(9,(bonus[kk]||0)+b/(1+Math.abs(dx)+Math.abs(dz))); } } }
+  return bonus; }
+function linPickDestination(from){ /* 從目前道路格出發，挑一個夠遠、夠熱鬧的目的地並規劃沿路路線 */
+  const roads=roadCellList(); if(roads.length<2||!from) return null;
+  const dist={},q=[from]; dist[key(from.gx,from.gz)]=0;
+  for(let i=0;i<q.length;i++){ const cur=q[i];
+    for(const n of netNeighbors(cur.gx,cur.gz,'road')){ const k=key(n.gx,n.gz);
+      if(dist[k]===undefined){ dist[k]=dist[key(cur.gx,cur.gz)]+1; q.push(n); } } }
+  const bonus=linInterestBonus(); let total=0; const cand=[];
+  for(const c of roads){ const d=dist[key(c.gx,c.gz)]; if(d===undefined||d<4) continue; /* 至少走 4 格，不在原地打轉 */
+    const w=(0.7+(bonus[key(c.gx,c.gz)]||0))*(1+Math.min(d,26)*0.30); /* 越遠、越熱鬧越容易被選中 */
+    cand.push({c:c,w:w}); total+=w; }
+  if(!cand.length) return null;
+  let r=Math.random()*total, pick=cand[cand.length-1].c;
+  for(const it of cand){ r-=it.w; if(r<=0){ pick=it.c; break; } }
+  const path=linRoadPath(from,pick); if(!path||!path.length) return null;
+  return {dest:pick,path:path}; }
+function linWanderTarget(){ /* 沒有路（或路太短）時：在建設區周邊的空地大範圍散步，偏好遠一點的地方 */
+  const spots=[],seen={};
+  for(const k in cells){ const q=k.split(',').map(Number);
+    for(const d of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+      const nx=q[0]+d[0],nz=q[1]+d[1],kk=key(nx,nz);
+      if(seen[kk]||cells[kk]||nx<0||nz<0||nx>=COLS||nz>=ROWS||terrainType(nx,nz)!=='plain') continue;
+      seen[kk]=true; spots.push({gx:nx,gz:nz}); } }
+  const px=linNpc?linNpc.g.position.x:0, pz=linNpc?linNpc.g.position.z:0;
+  if(spots.length){ let total=0;
+    const cand=spots.map(c=>{ const cc=cellXZ(c.gx,c.gz);
+      const w=0.5+Math.min(Math.hypot(cc.x-px,cc.z-pz),190)*0.05; total+=w; return {c:c,cc:cc,w:w}; });
+    let r=Math.random()*total, pick=cand[cand.length-1];
+    for(const it of cand){ r-=it.w; if(r<=0){ pick=it; break; } }
+    return {x:pick.cc.x,z:pick.cc.z,y:cellY(pick.c.gx,pick.c.gz)+0.12}; }
+  const base=templeCell()||{gx:17,gz:14}, cc=cellXZ(base.gx,base.gz);
+  const ang=Math.random()*Math.PI*2, rad=12+Math.random()*24;
+  const x=cc.x+Math.cos(ang)*rad, z=cc.z+Math.sin(ang)*rad;
+  return {x:x,z:z,y:Math.max(elev(x,z),WATER_Y)+0.12}; }
+function linStartRoam(){ const n=linNpc; if(!n) return;
+  const roads=roadCellList();
+  if(roads.length>=2){
+    if(n.curCell&&cellHas(n.curCell.gx,n.curCell.gz,'road')){
+      const plan=linPickDestination(n.curCell);
+      if(plan){ n.destCell=plan.dest; n.path=plan.path; n.nextCell=plan.path[0];
+        n.prog=0; n.target=null; n.toRoad=null; return; }
+      /* 路網太小、挑不到遠處目的地：改在建設區周邊散步 */
+      n.curCell=null; n.nextCell=null; n.destCell=null; n.path=[]; n.toRoad=null;
+      n.target=linWanderTarget(); return;
+    }
+    /* 不在路上：先走到最近的道路格，再沿路大範圍巡鎮（走過去，不瞬移） */
+    let best=null,bd=1e18;
+    for(const c of roads){ const cc=cellXZ(c.gx,c.gz);
+      const d=Math.hypot(cc.x-n.g.position.x,cc.z-n.g.position.z);
+      if(d<bd){ bd=d; best=c; } }
+    if(best){ const cc=cellXZ(best.gx,best.gz);
+      n.target={x:cc.x,z:cc.z,y:surfYAt(best.gx,best.gz,'road')}; n.toRoad=best;
+      n.curCell=null; n.nextCell=null; n.destCell=null; n.path=[]; return; }
+  }
+  n.curCell=null; n.nextCell=null; n.destCell=null; n.path=[]; n.toRoad=null;
+  n.target=linWanderTarget(); }
 function syncLinNpc(force){ if(!linNpc) return;
-  if(linStage<3){ const a=linAnchorPoint(); if(!a) return;
+  if(linStage<5){ const a=linAnchorPoint(); if(!a) return;
     const ak=linStage+'|'+a.cell.gx+','+a.cell.gz;
     if(force||linNpc.anchorKey!==ak){ linNpc.anchorKey=ak; linNpc.target=a; linNpc.curCell=null; linNpc.nextCell=null;
-      if(force) linNpc.g.position.set(a.x,a.y,a.z); }
+      linNpc.destCell=null; linNpc.path=[]; linNpc.toRoad=null;
+      if(force){ linNpc.g.position.set(a.x,a.y,a.z); linNpc.baseY=a.y; } }
     return; }
   linNpc.anchorKey='free';
-  if(force||(!linNpc.target&&!linNpc.nextCell)){
-    const roads=roadCellList();
+  if(force){ const roads=roadCellList();
     if(roads.length>=2){ const start=roads[Math.floor(Math.random()*roads.length)];
       linNpc.curCell=start; linNpc.nextCell=pickNextCell(start,null,'road'); linNpc.prog=0; linNpc.target=null;
-      const cc=cellXZ(start.gx,start.gz); linNpc.g.position.set(cc.x,surfYAt(start.gx,start.gz,'road'),cc.z); }
+      linNpc.destCell=null; linNpc.path=[]; linNpc.toRoad=null;
+      const cc=cellXZ(start.gx,start.gz);
+      linNpc.g.position.set(cc.x,surfYAt(start.gx,start.gz,'road'),cc.z);
+      linNpc.baseY=linNpc.g.position.y; }
     else { const base=templeCell()||{gx:17,gz:14},cc=cellXZ(base.gx,base.gz);
-      linNpc.target={x:cc.x+4,z:cc.z+4,y:cellY(base.gx,base.gz)+0.12}; linNpc.curCell=null; linNpc.nextCell=null;
-      if(force) linNpc.g.position.set(linNpc.target.x,linNpc.target.y,linNpc.target.z); }
+      linNpc.target={x:cc.x+4,z:cc.z+4,y:cellY(base.gx,base.gz)+0.12};
+      linNpc.curCell=null; linNpc.nextCell=null; linNpc.destCell=null; linNpc.path=[]; linNpc.toRoad=null;
+      linNpc.g.position.set(linNpc.target.x,linNpc.target.y,linNpc.target.z);
+      linNpc.baseY=linNpc.target.y; }
   }
+  else if(!linNpc.target&&!linNpc.nextCell&&!linNpc.destCell&&linNpc.pause<=0) linStartRoam();
 }
 function linAdviceText(){ const c=counts();
-  if(linStage<3) return '💬 '+linTaskText(c);
+  if(linStage<5) return '💬 '+linTaskText(c);
   if(Object.keys(disasters).length) return '💬 災害還沒修，別讓小鎮漏幸福啦！';
   if(letters.some(l=>!l.read)) return '💬 居民寄信來了，點 📩 看看！';
   if(weatherId==='typhoon') return '💬 颱風天火車休息，大家也躲好！';
@@ -6507,41 +6620,85 @@ function showLinBubble(text){ if(!linNpc) return;
   x.fillStyle='rgba(255,253,248,.97)'; x.beginPath(); x.roundRect(16,12,688,178,42); x.fill();
   x.strokeStyle='#f0a35e'; x.lineWidth=8; x.stroke();
   x.beginPath(); x.moveTo(330,190); x.lineTo(360,232); x.lineTo(392,190); x.closePath(); x.fill();
-  x.fillStyle='#43302a'; x.font='900 49px "PingFang TC","Microsoft JhengHei",sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+  x.fillStyle='#43302a'; x.font='900 57px "PingFang TC","Microsoft JhengHei",sans-serif'; x.textAlign='center'; x.textBaseline='middle';
   const words=String(text).replace(/^💬 /,''); let line='',lines=[];
-  for(const ch of words){ if(x.measureText(line+ch).width>615&&line){ lines.push(line); line=ch; } else line+=ch; }
+  for(const ch of words){ if(x.measureText(line+ch).width>598&&line){ lines.push(line); line=ch; } else line+=ch; }
   if(line) lines.push(line); lines=lines.slice(0,3);
-  lines.forEach(function(ln,i){ x.fillText(ln,360,74+i*56-(lines.length-1)*26); });
+  lines.forEach(function(ln,i){ x.fillText(ln,360,72+i*62-(lines.length-1)*29); });
   const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace;
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false}));
-  sp.renderOrder=998; sp.scale.set(8.8,2.95,1); sp.position.set(0,5.35,0); linNpc.g.add(sp);
+  sp.renderOrder=998; sp.scale.set(9.7,3.25,1); sp.position.set(0,5.6,0); linNpc.g.add(sp);
   linNpc.bubble=sp; linNpc.bubbleUntil=performance.now()+7000;
 }
 function stepLinNpc(dt,t){ if(!linNpc||paused) return;
   const n=linNpc; let moving=false;
-  if(n.pause>0) n.pause-=dt;
-  else if(linStage>=3&&n.curCell&&n.nextCell){
-    if(!cellHas(n.curCell.gx,n.curCell.gz,'road')||!cellHas(n.nextCell.gx,n.nextCell.gz,'road')){ n.curCell=null;n.nextCell=null;n.target=null; syncLinNpc(false); }
-    else { const w={g:n.g,net:'road',cur:n.curCell,prev:n.prevCell||null,nxt:n.nextCell,prog:n.prog,speed:n.speed,phase:1.7};
-      if(advanceWalker(w,dt)){ placeWalkerOnPath(w,t); n.curCell=w.cur;n.prevCell=w.prev;n.nextCell=w.nxt;n.prog=w.prog;moving=true;
-        if(Math.random()<dt*0.025) n.pause=2.5+Math.random()*3; }
-      else { n.curCell=null;n.nextCell=null;syncLinNpc(false); } }
+  if(n.pause>0){ n.pause-=dt;
+    if(n.pause<=0&&linStage>=5&&!n.target&&!n.destCell) linStartRoam(); }
+  else if(linStage>=5&&n.curCell){
+    if(!cellHas(n.curCell.gx,n.curCell.gz,'road')){ /* 腳下的路被拆了：重新找路巡鎮 */
+      n.curCell=null; n.nextCell=null; n.destCell=null; n.path=[]; linStartRoam(); }
+    else {
+      if(!n.destCell){ const plan=linPickDestination(n.curCell);
+        if(plan){ n.destCell=plan.dest; n.path=plan.path; n.nextCell=plan.path[0]; n.prog=0; }
+        else { n.curCell=null; n.nextCell=null; n.target=linWanderTarget(); } }
+      else if(!n.nextCell){ const plan=linRoadPath(n.curCell,n.destCell); /* 有目的地卻沒下一步：重新規劃，不原地發呆 */
+        if(plan&&plan.length){ n.path=plan; n.nextCell=plan[0]; n.prog=0; }
+        else { n.destCell=null; n.path=[]; } }
+      if(n.curCell&&n.nextCell){
+        if(!cellHas(n.nextCell.gx,n.nextCell.gz,'road')){ /* 前方道路被拆：沿路重新規劃 */
+          const plan=n.destCell?linRoadPath(n.curCell,n.destCell):null;
+          if(plan&&plan.length){ n.path=plan; n.nextCell=plan[0]; n.prog=0; }
+          else { n.destCell=null; n.path=[]; n.nextCell=null; } }
+        if(n.nextCell){
+          const before=key(n.curCell.gx,n.curCell.gz);
+          const w={g:n.g,net:'road',cur:n.curCell,prev:n.prevCell||null,nxt:n.nextCell,prog:n.prog,speed:n.speed,phase:1.7};
+          if(advanceWalker(w,dt)){ placeWalkerOnPath(w,t);
+            n.curCell=w.cur; n.prevCell=w.prev; n.nextCell=w.nxt; n.prog=w.prog; moving=true;
+            if(key(n.curCell.gx,n.curCell.gz)!==before){ /* 剛走進新的一格：照規劃路線走 */
+              if(n.path.length&&n.path[0].gx===n.curCell.gx&&n.path[0].gz===n.curCell.gz) n.path.shift();
+              if(n.destCell&&n.curCell.gx===n.destCell.gx&&n.curCell.gz===n.destCell.gz){
+                n.destCell=null; n.path=[]; n.nextCell=null; n.prog=0;
+                n.pause=2+Math.random()*3.5; /* 到站休息一下，再挑下一個遠處目的地 */ }
+              else if(n.path.length) n.nextCell=n.path[0];
+              else if(n.destCell){ const plan=linRoadPath(n.curCell,n.destCell);
+                if(plan&&plan.length){ n.path=plan; n.nextCell=plan[0]; }
+                else { n.destCell=null; n.nextCell=null; } }
+            }
+            if(moving&&n.destCell&&Math.random()<dt*0.012) n.pause=2+Math.random()*2.5; /* 偶爾停下看風景，路線不中斷 */
+          } else { n.curCell=null; n.nextCell=null; n.destCell=null; n.path=[]; linStartRoam(); }
+        }
+      }
+    }
   } else if(n.target){
-    const dx=n.target.x-n.g.position.x,dz=n.target.z-n.g.position.z,dist=Math.hypot(dx,dz);
-    if(dist>0.25){ const step=Math.min(dist,n.speed*dt); n.g.position.x+=dx/dist*step; n.g.position.z+=dz/dist*step;
+    const dx=n.target.x-n.g.position.x, dz=n.target.z-n.g.position.z, dist=Math.hypot(dx,dz);
+    if(dist>0.25){ const step=Math.min(dist,n.speed*dt);
+      n.g.position.x+=dx/dist*step; n.g.position.z+=dz/dist*step;
       n.g.position.y+=(n.target.y-n.g.position.y)*Math.min(1,dt*5);
-      const targetRot=Math.atan2(dx,dz); n.g.rotation.y+=arcDelta(n.g.rotation.y,targetRot)*0.16; moving=true; }
-    else if(linStage>=3){ n.pause=2+Math.random()*3;
-      const base=templeCell()||{gx:17,gz:14},cc=cellXZ(base.gx,base.gz),ang=Math.random()*Math.PI*2,r=5+Math.random()*8;
-      const x=cc.x+Math.cos(ang)*r,z=cc.z+Math.sin(ang)*r;
-      n.target={x:x,z:z,y:Math.max(elev(x,z),WATER_Y)+0.12}; }
-  } else syncLinNpc(false);
+      const targetRot=Math.atan2(dx,dz);
+      n.g.rotation.y+=arcDelta(n.g.rotation.y,targetRot)*0.16; moving=true; }
+    else if(linStage>=5){
+      if(n.toRoad&&cellHas(n.toRoad.gx,n.toRoad.gz,'road')){ /* 走到路邊了：上路巡鎮 */
+        n.curCell=n.toRoad; n.toRoad=null; n.target=null; n.prog=0; n.pause=0.6+Math.random(); }
+      else { n.target=null; n.toRoad=null; n.pause=1.5+Math.random()*2.5; } }
+  } else if(linStage>=5) linStartRoam();
+  else syncLinNpc(false);
   n.moving=moving;
-  n.g.position.y+=Math.abs(Math.sin(t*(moving?5.2:1.8)))*(moving?0.035:0.012);
+  /* 防卡死看門狗：自由散步時若長時間原地不動（非休息），清掉路線重新挑目的地巡鎮 */
+  if(linStage>=5&&n.pause<=0){
+    if(n.lastX===undefined||Math.hypot(n.g.position.x-n.lastX,n.g.position.z-n.lastZ)>0.05){
+      n.lastX=n.g.position.x; n.lastZ=n.g.position.z; n.stuckT=0; }
+    else { n.stuckT=(n.stuckT||0)+dt;
+      if(n.stuckT>6){ n.stuckT=0; n.destCell=null; n.path=[]; n.nextCell=null; n.target=null; n.toRoad=null;
+        if(n.curCell&&!cellHas(n.curCell.gx,n.curCell.gz,'road')) n.curCell=null;
+        linStartRoam(); } }
+  } else n.stuckT=0;
+  if(moving) n.baseY=n.g.position.y;
+  if(n.baseY===undefined) n.baseY=n.g.position.y;
+  n.g.position.y=n.baseY+Math.abs(Math.sin(t*(moving?5.2:1.8)))*(moving?0.035:0.012);
   const swing=moving?Math.sin(t*5.2)*0.42:Math.sin(t*1.8)*0.08;
   n.armL.rotation.x=swing; n.armR.rotation.x=-swing*0.75;
   const pulse=linStage===1?1+Math.sin(t*5)*0.10:1+Math.sin(t*2.2)*0.035;
-  n.label.scale.set(6.9*pulse,2.15*pulse,1);
+  n.label.scale.set(7.6*pulse,2.38*pulse,1);
   if(n.bubble&&performance.now()>n.bubbleUntil){ n.g.remove(n.bubble); n.bubble=null; }
   n.adviceT-=dt;
   if(n.adviceT<=0){ n.adviceT=48+Math.random()*28;
@@ -6558,14 +6715,19 @@ function renderLinDialog(){ const c=counts(), body=document.getElementById('linB
   if(linDialogMode==='cageDone') greet='看！籠仔篙在水圳入口兩側放倒排好，水位被抬起來，水乖乖流進水圳了。溪水不是不來，是需要有人幫它開門。';
   else if(linStage===0) greet='少年仔，先別急著蓋豪宅。二水開墾第一件事，是把濁水溪的水引進來。';
   else if(linStage===1) greet='水圳挖得不錯，可惜溪水水位低，只在門口探頭不進來。這時候就要用籠仔篙！';
-  else if(linStage===2) greet='水通了，田有救了。接下來蓋林先生廟，不是我愛面子，是要讓後人記得引水的故事。';
+  else if(linStage===2) greet='水通了，田有救了。接下來交給我：我會主動在入口旁合適的空地免費蓋好林先生廟和八堡圳取水口——廟是感念引水故事，取水口是標示水從這裡進來。你不用選位置，看著就好；若入口附近空地不夠，先清出空地我就接著蓋。';
+  else if(linStage===3) greet='入口兩處都落成了，接下來讓水圳往前延伸一小段，分成一圳、二圳兩道。若是被建築擋住，清出水圳前方與兩側的空地，我立刻接著分水。';
+  else if(linStage===4) greet='看，水乖乖分成兩道了！最後我會主動在分叉口旁合適的空地免費蓋好八堡一二圳取水口，不用你選位置，這段引水故事就完整了。';
+  else if(linDialogMode==='chainDone') greet='恭喜恭喜！籠仔篙引水、林先生廟、八堡圳取水口、水圳分一二圳、八堡一二圳取水口，全部完成了！二水的水路從今天起由你接手，我去鎮上散步巡邏，有事隨時點我。';
   else greet='我巡鎮巡到這裡，順便看看你有沒有把小鎮顧好。放心，我只唸兩句，不收顧問費。';
   body.innerHTML='<b>林先生說：</b>'+escHtml(greet)
     +'<br><b>📌 目前任務：</b>'+escHtml(linTaskText(c))
     +'<br><b>💡 二水小知識：</b>'+escHtml(LIN_KNOWLEDGE[linTalkIdx%LIN_KNOWLEDGE.length])
     +'<br><b>🧭 教學提示：</b>'+escHtml(linTipText(c));
   btn.style.display='';
-  btn.textContent=linStage===0?'💧 去蓋水圳接濁水溪':(linStage===1?'🪵 放籠仔篙引水':(linStage===2?'🏯 去蓋林先生廟':'📩 看任務與居民來信'));
+  btn.textContent=linStage===0?'💧 去蓋水圳接濁水溪':(linStage===1?'🪵 放籠仔篙引水'
+    :(linStage===2?'🏯 林先生自動蓋入口地標'
+    :(linStage===3?'🔱 自動延伸水圳分成兩道':(linStage===4?'💧 林先生自動蓋分水地標':'📩 看任務與居民來信'))));
 }
 function openLinDialog(mode){ linDialogMode=mode||''; renderLinDialog(); openSheet('linSheet'); }
 function flyToLin(r){ if(!linNpc) return; flyTo(linNpc.g.position.x,linNpc.g.position.z,r||105,1000); }
@@ -6574,17 +6736,192 @@ function maybeLinIntro(){ if(linIntroShown||linStage!==0||counts().canal>0) retu
 function placeCage(fromDialog){ if(cagePlaced){ toast('🪵 籠仔篙已經在水圳入口了，水會順著連通的水圳流進來'); return true; }
   const inlet=canalInletCell();
   if(!inlet){ linStage=0; toast('🎋 林先生：水圳還沒接到濁水溪，先把水圳拉到溪邊，我再教你放籠仔篙'); syncLinNpc(false); updateHUD(); save(); return false; }
-  cageCell=inlet; cagePlaced=true; linStage=templeCell()?3:2; linDialogMode='cageDone';
-  syncCageVisual(); computeWetCanals(); checkQuests(); rebuildCritters(); syncLinNpc(false); updateHUD(); save();
+  cageCell=inlet; cagePlaced=true; linDialogMode='cageDone';
+  syncCageVisual(); computeWetCanals(); updateLinStage(); checkQuests(); rebuildCritters(); syncLinNpc(false); updateHUD(); save();
   const cc=cellXZ(inlet.gx,inlet.gz); flyTo(cc.x,cc.z,105,1000);
-  toast('💧 籠仔篙放好了！濁水溪的水流進水圳了，接下來在入口旁蓋林先生廟吧');
-  if(fromDialog) renderLinDialog();
+  toast(linStage>=5?'💧 籠仔篙放好了！濁水溪的水流進水圳，開場任務也全部完成了'
+    :'💧 籠仔篙放好了！水流進水圳了，林先生接著自動在入口旁蓋林先生廟和八堡圳取水口（免費，不用選位置）');
+  if(fromDialog) closeSheet('linSheet'); /* 關閉對話，讓玩家看三處地標依序自動落成 */
   return true; }
-function updateLinStage(){ const temple=!!templeCell();
-  if(cagePlaced) linStage=temple?3:2;
-  else if(canalInletCell()) linStage=1;
-  else linStage=0;
+/* ---- 水圳自動分叉：入口兩地標蓋好後，自動延伸一小段並分成一圳／二圳兩道 ----
+   只用空地（或既有水圳格），不覆蓋玩家建築；沿玩家水圳走向在末端做 Y 形分流，
+   水圳已延伸很長時沿其方向在中段分出一道並行水圳。找不到空地回傳 false，任務停在階段 3 提示清地，不卡死。 */
+function canalJunctionCell(){ /* 已有分叉口（水圳格有 3 個以上水圳鄰格）就直接認它，離入口最近者優先 */
+  let best=null,bd=1e9; const base=cageCell||canalInletCell();
+  for(const k in cells){ if(cells[k].t!=='canal') continue; const q=k.split(',').map(Number);
+    let n=0; for(const d of DIRS4) if(cellHas(q[0]+d[0],q[1]+d[1],'canal')) n++;
+    if(n>=3){ const dd=base?Math.abs(q[0]-base.gx)+Math.abs(q[1]-base.gz):0;
+      if(dd<bd){ bd=dd; best={gx:q[0],gz:q[1]}; } } }
+  return best; }
+function forkCellUsable(gx,gz,planned){ if(gx<0||gz<0||gx>=COLS||gz>=ROWS) return false;
+  if(planned&&planned[key(gx,gz)]) return true;
+  const rec=cells[key(gx,gz)]; if(rec) return rec.t==='canal'; /* 既有水圳可共用，建築絕不覆蓋 */
+  return terrainType(gx,gz)==='plain'; }
+function planAutoFork(){ /* 只規劃分叉路線不施工：自動蓋入口地標時先避開這些預定格，免得擋住分水 */
+  const junction=canalJunctionCell();
+  if(junction) return {forkBase:junction,newCells:[]};
+  const inlet=cageCell||canalInletCell(); if(!inlet) return false;
+  /* BFS 沿玩家水圳走，記錄距離與路徑，找最遠末端與沿途格子 */
+  const dist={},parent={},order=[inlet]; dist[key(inlet.gx,inlet.gz)]=0;
+  for(let i=0;i<order.length;i++){ const cur=order[i];
+    for(const d of DIRS4){ const nx=cur.gx+d[0],nz=cur.gz+d[1],nk=key(nx,nz);
+      if(dist[nk]!==undefined||!cellHas(nx,nz,'canal')) continue;
+      dist[nk]=dist[key(cur.gx,cur.gz)]+1; parent[nk]=cur; order.push({gx:nx,gz:nz}); } }
+  /* 末端取離入口最遠的「陸地」水圳格：短水圳伸進河裡時，河中那端距離可能打平，
+     若誤選河中末端，分叉會往河裡延伸而失敗；往陸地端分一二圳才對。 */
+  let term=inlet;
+  for(const c of order){ if(terrainType(c.gx,c.gz)==='water'&&terrainType(term.gx,term.gz)!=='water') continue;
+    if(dist[key(c.gx,c.gz)]>dist[key(term.gx,term.gz)]) term=c; }
+  const path=[]; for(let c=term;c;c=parent[key(c.gx,c.gz)]) path.unshift(c);
+  function flowDir(cell,idx){ /* 該格的水流方向：往路徑下一格；末端用進來方向；只有入口格時背離大河 */
+    if(idx!==undefined&&path[idx+1]) return [path[idx+1].gx-cell.gx,path[idx+1].gz-cell.gz];
+    const p=parent[key(cell.gx,cell.gz)]; if(p) return [cell.gx-p.gx,cell.gz-p.gz];
+    for(const d of DIRS4){ const nx=cell.gx+d[0],nz=cell.gz+d[1];
+      if(nx>=0&&nz>=0&&nx<COLS&&nz<ROWS&&terrainType(nx,nz)==='water') return [-d[0],-d[1]]; }
+    return [0,-1]; }
+  function arm(base,side,f,len,planned){ const out=[]; let cx=base.gx+side[0],cz=base.gz+side[1];
+    for(let i=0;i<len;i++){ if(i>0){ cx+=f[0]; cz+=f[1]; }
+      if(!forkCellUsable(cx,cz,planned)) return null; out.push({gx:cx,gz:cz}); }
+    return out; }
+  function planTwoArm(base,f){ /* Y 形：左右各一道（先旁移再往前），中央不再延伸 */
+    const L=[-f[1],f[0]],R=[f[1],-f[0]],planned={};
+    const a=arm(base,L,f,2,planned); if(!a) return null; a.forEach(c=>planned[key(c.gx,c.gz)]=true);
+    const b=arm(base,R,f,2,planned); if(!b) return null;
+    return a.concat(b); }
+  function planOneArm(base,f){ /* 中央水圳已往前延伸：旁邊再分出一道並行，合起來就是兩道 */
+    const L=[-f[1],f[0]],R=[f[1],-f[0]];
+    return arm(base,L,f,3,{})||arm(base,R,f,3,{}); }
+  let forkBase=null,newCells=null;
+  const termDist=dist[key(term.gx,term.gz)], tf=flowDir(term);
+  if(termDist<=7){ /* 開場短水圳：先自動延伸一小段幹渠，再在末端 Y 形分成兩道 */
+    for(const stemLen of [1,2,0]){ const stem=[]; let ok=true;
+      for(let i=1;i<=stemLen;i++){ const sx=term.gx+tf[0]*i,sz=term.gz+tf[1]*i;
+        if(cells[key(sx,sz)]||terrainType(sx,sz)!=='plain'||sx<0||sz<0||sx>=COLS||sz>=ROWS){ ok=false; break; }
+        stem.push({gx:sx,gz:sz}); }
+      if(!ok) continue;
+      const base=stem.length?stem[stem.length-1]:term;
+      const arms=planTwoArm(base,tf);
+      if(arms&&!arms.some(c=>stem.some(sc=>sc.gx===c.gx&&sc.gz===c.gz))){ forkBase=base; newCells=stem.concat(arms); break; } }
+  }
+  if(!newCells&&path.length>3){ /* 水圳已延伸較長：沿其方向在中段分出一道 */
+    for(const idx of [3,2,4,5]){ if(idx>=path.length-1) continue;
+      const base=path[idx],arms=planOneArm(base,flowDir(base,idx));
+      if(arms){ forkBase=base; newCells=arms; break; } } }
+  if(!newCells){ /* 保底：沿途任一格能分叉就分（末端兩道、中段一道） */
+    for(const c of order){ if(dist[key(c.gx,c.gz)]<1) continue;
+      const pi=path.indexOf(c), f=flowDir(c,pi>=0?pi:undefined);
+      const arms=cellHas(c.gx+f[0],c.gz+f[1],'canal')?planOneArm(c,f):planTwoArm(c,f);
+      if(arms){ forkBase=c; newCells=arms; break; } } }
+  if(!newCells||!forkBase) return null;
+  return {forkBase:forkBase,newCells:newCells}; }
+function tryAutoFork(){ if(linForkDone) return true;
+  const plan=planAutoFork(); if(!plan) return false;
+  const added=[];
+  for(const c of plan.newCells){ if(!cells[key(c.gx,c.gz)]){ cells[key(c.gx,c.gz)]={t:'canal',rot:0,free:true,auto:true}; added.push(c); } }
+  linForkCell=plan.forkBase; linForkDone=true;
+  computeWetCanals(); /* 新分叉立刻通水：兩道都有流動水面與灌溉連通 */
+  added.forEach(c=>refreshArea(c.gx,c.gz)); refreshArea(plan.forkBase.gx,plan.forkBase.gz);
+  save();
+  return true; }
+function updateLinStage(quiet){ const prev=linStage;
+  if(linLegacyDone) linStage=5; /* 舊存檔已完成舊任務鏈：不回頭補做，林先生自由散步 */
+  else if(!cagePlaced) linStage=canalInletCell()?1:0;
+  else if(!lmCellOf(7)||!lmCellOf(8)) linStage=2;
+  else if(!linForkDone) linStage=3;
+  else if(!lmCellOf(46)) linStage=4;
+  else linStage=5;
+  if(linStage===3){ /* 入口兩地標齊了：自動延伸分叉（每次建設後都重試，清出空地就接著做） */
+    if(tryAutoFork()){ linStage=lmCellOf(46)?5:4;
+      if(!quiet&&prev!==3){ const fc=linForkCell,cc=cellXZ(fc.gx,fc.gz); flyTo(cc.x,cc.z,125,1000);
+        setTimeout(()=>toast(linStage===5?'🔱 水圳自動延伸並分成八堡一圳、二圳兩道，開場任務全部完成！'
+          :'🔱 水圳自動延伸一小段，分成八堡一圳、二圳兩道了！林先生接著自動在分叉口旁免費蓋好「八堡一二圳取水口」'),380); } }
+    else if(!quiet&&prev!==3){ const base=cageCell||canalInletCell();
+      if(base){ const cc=cellXZ(base.gx,base.gz); flyTo(cc.x,cc.z,125,1000); }
+      setTimeout(()=>toast('🔱 入口兩處地標好了！但水圳前方或兩側被擋住，無法自動分叉：清出水圳前方與兩側的空地（或把水圳往前延伸），林先生就接著把水圳分成兩道'),380); } }
   syncCageVisual(); syncLinNpc(false);
+  if(!quiet&&prev>=2&&prev<5&&linStage===5){ /* 開場任務鏈完成：林先生恭喜台詞＋開始散步 */
+    setTimeout(()=>{ if(!document.querySelector('.sheet.open')) openLinDialog('chainDone');
+      else toast('🎉 開場任務全部完成！林先生開始在鎮上散步巡邏了'); },650); }
+  /* v1.8.1：通水後三處任務地標由林先生主動蓋在合適地點，不用操作者選位置；
+     每次建設／拆除後都重新排程，空地清出來就自動續蓋，不卡死。 */
+  if(!quiet&&linStage>=2&&linStage<5) scheduleLinAuto(linStage===4?1600:900);
+}
+/* ---- 開場任務地標自動落成：林先生廟(7)／八堡圳取水口(8)／八堡一二圳取水口(46) ----
+   只用空地、不覆蓋玩家建築；入口兩處避開水圳分叉預定格；空地不足時提示清地，清好自動續蓋。 */
+function scheduleLinAuto(delay){ if(linAutoTimer||linLegacyDone) return;
+  linAutoTimer=setTimeout(function(){ linAutoTimer=null; runLinAutoStep(); },delay||900); }
+function linAutoBlocked(sig,msg,base){ if(linAutoBlockedKey===sig) return; /* 同一卡關只提示一次，不洗版 */
+  linAutoBlockedKey=sig; toast(msg);
+  if(base){ const cc=cellXZ(base.gx,base.gz); flyTo(cc.x,cc.z,125,1000); } }
+function linAutoSpot(base,preferWater,avoid){ /* 在 base 附近挑最合適的空地：越近越好、貼水圳加分、取水口貼大河、廟避開河邊 */
+  let best=null,bs=1e18;
+  for(let gx=base.gx-6;gx<=base.gx+6;gx++) for(let gz=base.gz-6;gz<=base.gz+6;gz++){
+    const cheb=Math.max(Math.abs(gx-base.gx),Math.abs(gz-base.gz));
+    if(cheb<1||cheb>6||gx<0||gz<0||gx>=COLS||gz>=ROWS) continue;
+    if(cells[key(gx,gz)]||terrainType(gx,gz)!=='plain') continue; /* 只用空地，絕不覆蓋玩家建築 */
+    if(avoid&&avoid[key(gx,gz)]) continue; /* 避開分叉預定格與林先生站的位置 */
+    let score=cheb*12+(Math.abs(gx-base.gx)+Math.abs(gz-base.gz))*2+hash2(gx*7+(preferWater?3:0),gz*13)*1.5;
+    if(cheb>3) score+=(cheb-3)*16; /* 優先蓋在入口／分叉口旁邊，遠處只是沒空地時的保底 */
+    let canalAdj=false,waterAdj=false,roadAdj=false,lmAdj=false,buildAdj=0;
+    for(const d of DIRS4){ const nx=gx+d[0],nz=gz+d[1],r=cells[key(nx,nz)];
+      if(r&&r.t==='canal') canalAdj=true;
+      if(r&&r.t==='road') roadAdj=true;
+      if(r&&r.t==='landmark') lmAdj=true;
+      else if(r) buildAdj++;
+      if(nx>=0&&nz>=0&&nx<COLS&&nz<ROWS&&terrainType(nx,nz)==='water') waterAdj=true; }
+    if(canalAdj) score-=7;
+    if(waterAdj) score+=preferWater?-9:4; /* 取水口靠大河；林先生廟把河邊位置留給取水口 */
+    if(roadAdj) score-=2.5;
+    if(lmAdj) score+=9; /* 與其他地標留一點間隔，模型不擠在一起 */
+    score+=buildAdj*1.2;
+    if(score<bs){ bs=score; best={gx:gx,gz:gz}; } }
+  return best; }
+function linPopStart(gx,gz){ const g=builtGroups[key(gx,gz)]; if(!g) return;
+  linPopAnims=linPopAnims.filter(a=>a.g!==g);
+  linPopAnims.push({g:g,t:0,baseY:cellY(gx,gz)});
+  g.scale.setScalar(0.15); g.position.y=cellY(gx,gz)*0.85; }
+function stepLinPop(dt){ /* 落成彈跳：由小放大＋輕輕回彈，結束還原 */
+  for(let i=linPopAnims.length-1;i>=0;i--){ const a=linPopAnims[i]; a.t+=dt;
+    const p=Math.min(1,a.t/0.75), e=1-Math.pow(1-p,3);
+    const sc=p>=1?1:0.15+0.85*e+Math.sin(p*Math.PI)*0.07*(1-p);
+    a.g.scale.setScalar(sc); a.g.position.y=a.baseY*(1-sc);
+    if(p>=1){ a.g.scale.setScalar(1); a.g.position.y=0; linPopAnims.splice(i,1); } } }
+function autoPlaceQuestLm(id,base,preferWater,avoid){
+  const spot=linAutoSpot(base,preferWater,avoid); if(!spot) return null;
+  cells[key(spot.gx,spot.gz)]={t:'landmark',lm:id,rot:0,free:true,auto:true}; /* 免費、自動落成 */
+  let bonus=false;
+  if(id===7&&!templeBonusClaimed){ templeBonusClaimed=true; coins+=200; visitors+=100; bonus=true; }
+  refreshArea(spot.gx,spot.gz);
+  const cc=cellXZ(spot.gx,spot.gz); flyTo(cc.x,cc.z,115,1000); /* 鏡頭帶位看落成 */
+  afterChange(); /* 任務獎勵／HUD／存檔／下一階段排程一次到位 */
+  linPopStart(spot.gx,spot.gz);
+  toast(id===7?'🏯 林先生自動在水圳入口旁蓋好「林先生廟」（開場任務免費）！感念引水故事'+(bonus?'，獎勵 🪙 +200、🧳 客人次 +100':'')
+    :id===8?'💧 林先生自動在水圳入口旁蓋好「八堡圳取水口」（開場任務免費）！濁水溪的水從這裡進八堡圳'
+    :'💧 林先生自動在分叉口旁蓋好「八堡一二圳取水口」（開場任務免費）！一圳、二圳從這裡分水灌溉');
+  return spot; }
+function linNpcAvoidKey(avoid){ if(!linNpc) return;
+  const gx=Math.round(linNpc.g.position.x/CELL+(COLS-1)/2);
+  const gz=Math.round(linNpc.g.position.z/CELL+(ROWS-1)/2);
+  avoid[key(gx,gz)]=true; }
+function runLinAutoStep(){ if(linLegacyDone||!cagePlaced||linStage<2||linStage>=5) return;
+  if(paused||document.querySelector('.sheet.open')){ scheduleLinAuto(1200); return; } /* 等視窗關閉再落成，玩家看得到 */
+  if(linStage===2){ const id=linNextEntranceLm(); if(!id){ updateLinStage(); return; }
+    const base=cageCell||canalInletCell(); if(!base) return;
+    const avoid={}; const plan=linForkDone?null:planAutoFork();
+    if(plan) plan.newCells.forEach(c=>avoid[key(c.gx,c.gz)]=true); /* 先留分叉預定地 */
+    linNpcAvoidKey(avoid);
+    const spot=autoPlaceQuestLm(id,base,id===8,avoid);
+    if(spot) linAutoBlockedKey='';
+    else linAutoBlocked('stage2-'+id,'🏯 入口附近空地不夠，林先生沒地方蓋「'+LM_BY_ID[id].name+'」：清出水圳入口附近的空地，我就自動接著蓋（免費，不用選位置）',base);
+    return; }
+  if(linStage===3){ if(tryAutoFork()){ linAutoBlockedKey=''; updateLinStage(); }
+    else linAutoBlocked('stage3','🔱 水圳前方或兩側被擋住，無法自動分叉：清出水圳前方與兩側的空地，林先生就接著把水圳分成一圳、二圳兩道',cageCell||canalInletCell());
+    return; }
+  if(linStage===4){ const base=linForkCell||canalJunctionCell(); if(!base){ updateLinStage(); return; }
+    const avoid={}; linNpcAvoidKey(avoid);
+    const spot=autoPlaceQuestLm(46,base,false,avoid);
+    if(spot) linAutoBlockedKey='';
+    else linAutoBlocked('stage4','💧 分叉口附近空地不夠，林先生沒地方蓋「八堡一二圳取水口」：清出分叉口附近的空地，我就自動蓋好（免費，不用選位置）',base); }
 }
 /* ---- 居民來信 ---- */
 const LETTER_DEFS=[
@@ -6674,7 +7011,10 @@ function tickWeather(){ weatherLeft--;
 const QUESTS=[
   {id:'canal', nm:'開鑿八堡圳', desc:'鋪 3 格水圳並一路接到濁水溪（林先生在溪邊等你）', target:3, reward:150, get:c=>c.canal},
   {id:'cage', nm:'籠仔篙引水', desc:'水圳接溪後點林先生，放籠仔篙讓水流進來', target:1, reward:200, get:()=>cagePlaced?1:0},
-  {id:'temple', nm:'感念林先生', desc:'在水圳入口旁蓋林先生廟地標（入口附近另有獎勵）', target:1, reward:300, get:()=>templeCell()?1:0},
+  {id:'temple', nm:'感念林先生', desc:'通水後林先生自動在水圳入口旁免費蓋好林先生廟（不用選位置）', target:1, reward:300, get:()=>lmCellOf(7)?1:0},
+  {id:'intake', nm:'八堡圳取水口', desc:'通水後林先生自動在水圳入口旁免費蓋好八堡圳取水口（不用選位置）', target:1, reward:300, get:()=>lmCellOf(8)?1:0},
+  {id:'fork', nm:'分成一二圳', desc:'入口兩地標蓋好後，水圳自動延伸並分成八堡一圳、二圳兩道', target:1, reward:200, get:()=>(linForkDone||canalJunctionCell())?1:0},
+  {id:'split', nm:'八堡一二圳取水口', desc:'分叉後林先生自動在分叉口旁免費蓋好八堡一二圳取水口（不用選位置）', target:1, reward:300, get:()=>lmCellOf(46)?1:0},
   {id:'field', nm:'開田種作', desc:'種 3 塊田地', target:3, reward:150, get:c=>c.field},
   {id:'house', nm:'安家落戶', desc:'蓋 3 間住宅', target:3, reward:200, get:c=>c.house},
   {id:'road', nm:'四通八達', desc:'鋪 6 格道路', target:6, reward:150, get:c=>c.road},
@@ -6698,7 +7038,7 @@ function renderQuestUI(c){
   const pend=pendingDisasters();
   const idleNow=idleDrag>0;
   const msgBtn=document.getElementById('msgBtn');
-  if(msgBtn){ const n=pend.length+(idleNow?1:0)+letters.filter(l=>!l.read).length+(linStage===1?1:0); /* 未處理：紅點＋數量＋呼吸閃爍；沒有未處理就安靜待著 */
+  if(msgBtn){ const n=pend.length+(idleNow?1:0)+letters.filter(l=>!l.read).length+((linStage>=1&&linStage<5)?1:0); /* 開場任務未完成也算待處理 */ /* 未處理：紅點＋數量＋呼吸閃爍；沒有未處理就安靜待著 */
     msgBtn.classList.toggle('alert',n>0);
     document.getElementById('msgBadge').textContent=n;
     msgBtn.setAttribute('aria-label', n>0
@@ -6707,7 +7047,7 @@ function renderQuestUI(c){
   const pl=document.getElementById('pendingList');
   if(pl){
     let html='';
-    if(linStage<3) html+='<button class="pendItem" id="linQuestBtn" style="border-color:#9adcd4;background:#eefaf7;color:#23443f"><span class="pi">'+linAvatarIco()+'</span><span class="pm"><b>林先生任務</b><br>'+escHtml(linTaskText(c))+'</span><span class="pgo" style="background:var(--teal)">找林先生 ➜</span></button>';
+    if(linStage<5) html+='<button class="pendItem linQuest" id="linQuestBtn" style="border-color:#9adcd4;background:#eefaf7;color:#23443f"><span class="pi">'+linAvatarIco()+'</span><span class="pm"><b>林先生任務</b><br>'+escHtml(linTaskText(c))+'</span><span class="pgo" style="background:var(--teal)">找林先生 ➜</span></button>';
     if(monkeyHelp>0) html+='<div class="qitem"><span class="st">🐒</span><div><b>猴子朋友幫忙中</b><br><span style="color:var(--ink2)">談判成功，猴子幫忙摘果，剩 '+monkeyHelp+' 期：田地收入與客人次增加。</span></div></div>';
     html+=pend.map(x=>'<button class="pendItem" data-gx="'+x.gx+'" data-gz="'+x.gz+'" aria-label="'+x.d.nm+'，'+escHtml(x.nm)+'，修復 '+x.d.cost+' 金幣，剩 '+x.left+' 期，點選前往修復">'
       +'<span class="pi">'+x.d.ic+'</span><span class="pm"><b>'+x.d.nm+'警報！「'+escHtml(x.nm)+'」</b><br>修復 🪙 '+x.d.cost+'｜⏳ 剩 '+x.left+' 期，逾期會消失</span>'
@@ -6819,6 +7159,14 @@ function lineAxis(mask){ /* 線型路網在本格的走向：只有單一軸向�
   if(ew&&!ns) return 'ew'; if(ns&&!ew) return 'ns'; return null; }
 function canPlace(t,gx,gz){
   if(gx<0||gz<0||gx>=COLS||gz>=ROWS) return {ok:false,why:'超出範圍'};
+  if(t==='landmark'&&pendingLm&&!linLegacyDone&&cagePlaced){ /* 開場任務地標位置：入口兩處蓋入口旁、分水地標蓋分叉口旁（免費期間） */
+    if((pendingLm===7||pendingLm===8)&&linStage===2&&cageCell
+       &&Math.max(Math.abs(gx-cageCell.gx),Math.abs(gz-cageCell.gz))>3)
+      return {ok:false,guide:'inlet',why:'🏯「'+LM_BY_ID[pendingLm].name+'」是開場任務地標（免費），請蓋在水圳入口旁邊的空地（鏡頭已帶你回入口附近）'};
+    if(pendingLm===46&&linStage===4&&linForkCell
+       &&Math.max(Math.abs(gx-linForkCell.gx),Math.abs(gz-linForkCell.gz))>3)
+      return {ok:false,guide:'fork',why:'💧「八堡一二圳取水口」是開場任務地標（免費），請蓋在水圳分叉口旁邊的空地（鏡頭已帶你回分叉口附近）'};
+  }
   if(t==='landmark'&&pendingLm&&lmSiteOf(pendingLm)){ /* ⛰️ 山上限定地標：只有指定格能蓋（指定格是山坡，特別放行），其餘一律擋下 */
     const site=lmSiteOf(pendingLm);
     if(gx!==site.gx||gz!==site.gz) return {ok:false,why:'⛰️「'+LM_BY_ID[pendingLm].name+'」是山上限定地標，只能蓋在松柏嶺山上標示的預定地（亮起光圈的那一格）'};
@@ -6894,7 +7242,9 @@ function placeAt(gx,gz,silent){
     const ex=cells[key(gx,gz)];
     if(ex&&ex.t===t&&!ex.deck&&!ex.rail&&!ex.road){ openTierSheet('upgrade',t,{gx,gz}); return; }
   }
-  const chk=canPlace(t,gx,gz); if(!chk.ok){ if(!silent) toast('🚧 '+chk.why); return; }
+  const chk=canPlace(t,gx,gz); if(!chk.ok){ if(!silent){ toast('🚧 '+chk.why);
+    if(chk.guide){ const base=chk.guide==='fork'?linForkCell:cageCell; /* 蓋錯位置：鏡頭帶回入口／分叉口附近空地引導 */
+      if(base){ const cc=cellXZ(base.gx,base.gz); flyTo(cc.x,cc.z,125,1000); } } } return; }
   let cost=(TOOL_BY_ID[t].cost||0);
   if(chk.conv){ /* 複合格轉換：平交道/跨圳小橋，只收新鋪那條線的費用 */
     if(coins<cost){ toast('🪙 金幣不夠！需要 '+cost); return; }
@@ -6906,7 +7256,7 @@ function placeAt(gx,gz,silent){
     refreshArea(gx,gz); markAction(); afterChange(); return;
   }
   const rec={t, rot:rotIdx};
-  if(t==='landmark'){ rec.lm=pendingLm; cost=lmCost(LM_BY_ID[pendingLm]); }
+  if(t==='landmark'){ rec.lm=pendingLm; cost=linFreeLm(pendingLm)?0:lmCost(LM_BY_ID[pendingLm]); if(cost===0) rec.free=true; } /* 開場任務地標免費 */
   if(t==='field'){ rec.crop=curCrop; cost=CROPS[curCrop].cost; }
   if(TIERS[t]){ rec.lv=curTier[t]; cost=TIERS[t][curTier[t]].cost; } /* 分級建築：費用依所選等級 */
   if(t==='archway'){ rec.lv=archwayBand(); cost=0; } /* 迎賓牌坊免費，造型依目前最高獎章等級 */
@@ -6931,7 +7281,11 @@ function placeAt(gx,gz,silent){
       const nearInlet=cageCell&&Math.max(Math.abs(gx-cageCell.gx),Math.abs(gz-cageCell.gz))<=2;
       if(nearInlet&&!templeBonusClaimed){ templeBonusClaimed=true; coins+=200; visitors+=100;
         toast('🏯 林先生廟在水圳入口旁落成！感念引水故事，獎勵 🪙 +200、🧳 客人次 +100'); }
-      else toast('🏯 林先生廟落成！'+(cageCell?'（若蓋在水圳入口附近，還有額外獎勵）':'（先完成籠仔篙引水，故事就完整了）')); }
+      else toast('🏯 林先生廟落成'+(rec.free?'（開場任務免費）':'')+'！'+(cageCell?(lmCellOf(8)?'入口兩處地標齊了，水圳接著自動延伸分成兩道':'林先生接著自動蓋好「八堡圳取水口」就湊齊兩處'):'（先完成籠仔篙引水，故事就完整了）')); }
+    else if(rec.lm===8){ updateLinStage();
+      toast('💧 八堡圳取水口在水圳入口旁落成'+(rec.free?'（開場任務免費）':'')+'！濁水溪的水從這裡進八堡圳'
+        +(lmCellOf(7)?'，水圳接著自動延伸分成兩道':'，林先生接著自動蓋好林先生廟就湊齊入口兩處地標')); }
+    else if(rec.lm===46){ toast('💧 八堡一二圳取水口在分叉口旁落成'+(rec.free?'（開場任務免費）':'')+'！一圳、二圳從這裡分水灌溉'); }
     else if(lmSiteOf(rec.lm)){ visitors+=50; toast('⛰️🧳 山上限定地標「'+lm.name+'」在松柏嶺指定位置落成，觀光客人次 +50'); }
     else if(Math.max(Math.abs(gx-lm.ogx),Math.abs(gz-lm.ogz))<=1){ visitors+=50; toast('🧳 歷史原址！「'+lm.name+'」蓋回接近真實位置，觀光客人次 +50'); }
     else if((rec.lm===1||rec.lm===5)&&neighborType(gx,gz,'rail')) toast('🚂 車站鄰鐵路，通車加成！');
@@ -7441,7 +7795,7 @@ function tipContent(tid){
   const t=TOOL_BY_ID[tid]; if(!t) return '';
   let costTxt, use, fx, range, tip, title=t.nm;
   if(tid==='landmark'&&pendingLm){ const lm=LM_BY_ID[pendingLm];
-    costTxt='🪙 '+lmCost(lm); title=lm.name;
+    costTxt=linFreeLm(lm.id)?'🎁 任務免費':'🪙 '+lmCost(lm); title=lm.name;
     fx=lmFxText(lm);
     if(lmSiteOf(lm.id)){ use='⛰️ 山上限定地標：只能蓋在松柏嶺山頂指定位置（地上有低調的虛線預定地；選取後會亮起光圈與名牌），點其他格子會被擋下。';
       range='僅限指定格（松柏嶺山上）'; tip='選取後鏡頭會帶你飛到預定地；蓋對位置客人次一次 +50。'; }
@@ -7509,7 +7863,7 @@ function toolCardCost(t){
   if(t.id==='archway') return archwayCell()?'✅ 已落成':(archwayUnlocked()?'免費':'🔒 第2級解鎖');
   if(t.id==='field') return '🪙 '+CROPS[curCrop].cost+' 起';
   if(TIERS[t.id]) return '🪙 '+TIERS[t.id][curTier[t.id]].cost+' 起';
-  if(t.id==='landmark') return '🪙 500–1000';
+  if(t.id==='landmark') return (linStage===2||linStage===4)?'🎁 任務地標免費':'🪙 500–1000';
   return t.cost?('🪙 '+t.cost+(t.line?'/格':'')):'免費';
 }
 function openMenuSheet(tab){ /* 第二層彈出視窗：一列三格小卡（圖示＋名稱＋價格），說明點 ⓘ */
@@ -7700,16 +8054,17 @@ function renderLmGrid(){
   const builtIds={}; for(const k in cells) if(cells[k].t==='landmark') builtIds[cells[k].lm]=true;
   const list=LANDMARKS.filter(l=>(lmGroup==='all'||l.group===lmGroup)&&(!lmQuery||l.name.includes(lmQuery)||l.cat.includes(lmQuery)));
   grid.innerHTML=(pendingLm&&LM_BY_ID[pendingLm]&&!builtIds[pendingLm]?'<div style="grid-column:1/-1;color:var(--teal);font-weight:800;padding:.2rem .2rem">🏯 目前選定「'+LM_BY_ID[pendingLm].name+'」（還沒蓋下）— 點其他卡片就能改選，點 ✕ 關閉則保留目前選定、回地圖點格子放下。</div>':'')
-    +(list.length? list.map(l=>'<button class="lmCard'+(builtIds[l.id]?' built':'')+(pendingLm===l.id?' cur':'')+'" data-lm="'+l.id+'" aria-label="'+l.name+'，價格 '+lmCost(l)+' 金幣">'
+    +(list.length? list.map(l=>{ const free=linFreeLm(l.id);
+      return '<button class="lmCard'+(builtIds[l.id]?' built':'')+(pendingLm===l.id?' cur':'')+'" data-lm="'+l.id+'" aria-label="'+l.name+'，'+(free?'開場任務免費':'價格 '+lmCost(l)+' 金幣')+'">'
       +INFO_BTN
       +'<div class="oi">'+(l.group==='food'?'🍜':'🏯')+'</div>'
-      +'<div class="n"><span class="dot" style="background:'+l.color+'"></span>'+l.name+(lmSiteOf(l.id)?' ⛰️':'')+'</div>'
-      +'<span class="price">'+(builtIds[l.id]?'✅ 已落成':'🪙 '+lmCost(l))+'</span></button>').join('')
+      +'<div class="n"><span class="dot" style="background:'+l.color+'"></span>'+l.name+(lmSiteOf(l.id)?' ⛰️':'')+(free?' 🎁':'')+'</div>'
+      +'<span class="price">'+(builtIds[l.id]?'✅ 已落成':(free?'🎁 任務免費':'🪙 '+lmCost(l)))+'</span></button>'; }).join('')
     : '<div style="grid-column:1/-1;color:var(--ink2);font-weight:700;padding:.6rem">找不到符合的地標，換個關鍵字試試。</div>');
   bindInfoBtns(grid,b=>{ const l=LM_BY_ID[Number(b.dataset.lm)];
     openInfo((l.group==='food'?'🍜 ':'🏯 ')+l.name+' 說明',
       '<b>類別</b> '+l.cat+'｜'+(l.group==='food'?'美食地標':'景點地標')+(lmSiteOf(l.id)?'｜⛰️ 山上限定・指定地點':'')
-      +'<br><b>價格</b> 🪙 '+lmCost(l)+(builtIds[l.id]?'（已落成）':'')+'（拆除退回 7 成）'
+      +'<br><b>價格</b> '+(linFreeLm(l.id)?'🎁 開場任務免費（通水後任務期間不收費，拆除不退款）':'🪙 '+lmCost(l)+(builtIds[l.id]?'（已落成）':'')+'（拆除退回 7 成）')
       +'<br><b>效果</b> '+lmFxText(l)
       +'<br><b>簡介</b> '+lmIntro(l)
       +'<br><b>用法</b> 點卡片選取，再點地圖格子放下；蓋完一個自動切回觀看。'); });
@@ -7717,14 +8072,16 @@ function renderLmGrid(){
     const id=Number(b.dataset.lm);
     if(builtIds[id]){ toast('✅ 「'+LM_BY_ID[id].name+'」已經落成了，點 ⓘ 可以看它的說明'); return; }
     pendingLm=id; closeSheet('lmSheet'); setTool('landmark');
-    const site=lmSiteOf(pendingLm), price=lmCost(LM_BY_ID[id]);
+    const site=lmSiteOf(pendingLm), free=linFreeLm(id), price=free?0:lmCost(LM_BY_ID[id]);
     const afford=coins>=price?'':'（🪙 金幣不足：需要 '+price+'，目前 '+coins+'，還差 '+(price-coins)+'，先賺一點再蓋）';
     if(site){ /* 山上限定：鏡頭平滑飛到山頂指定位置並拉近，玩家不用滿山找 */
       const cc=cellXZ(site.gx,site.gz); flyTo(cc.x,cc.z,105,1100);
       toast('⛰️ 已選「'+LM_BY_ID[pendingLm].name+'」（🪙 '+price+'）：只能蓋在松柏嶺山頂的預定地，鏡頭正帶你飛過去拉近，點亮起光圈的那一格放下'+afford);
-    } else if(id===7&&cageCell){ const cc=cellXZ(cageCell.gx,cageCell.gz); flyTo(cc.x,cc.z,125,1000);
-      toast('🏯 已選「林先生廟」（🪙 '+price+'）：鏡頭帶到水圳入口，蓋在籠仔篙附近有額外獎勵'+afford);
-    } else toast('🏯 已選「'+LM_BY_ID[pendingLm].name+'」（🪙 '+price+'），點地圖上的格子放下'+afford);
+    } else if((id===7||id===8)&&cageCell){ const cc=cellXZ(cageCell.gx,cageCell.gz); flyTo(cc.x,cc.z,125,1000);
+      toast('🏯 已選「'+LM_BY_ID[id].name+'」'+(free?'（🎁 開場任務免費）':'（🪙 '+price+'）')+'：鏡頭帶到水圳入口，蓋在入口旁的空地'+afford);
+    } else if(id===46&&linForkCell){ const cc=cellXZ(linForkCell.gx,linForkCell.gz); flyTo(cc.x,cc.z,125,1000);
+      toast('💧 已選「八堡一二圳取水口」'+(free?'（🎁 開場任務免費）':'（🪙 '+price+'）')+'：鏡頭帶到水圳分叉口，蓋在分叉口旁的空地'+afford);
+    } else toast('🏯 已選「'+LM_BY_ID[pendingLm].name+'」'+(free?'（🎁 開場任務免費）':'（🪙 '+price+'）')+'，點地圖上的格子放下'+afford);
   }));
 }
 let sheetGuardId=null; /* 剛開啟的彈出視窗：擋「開窗那一下的 click 穿透到視窗選項」（防護邏輯在 bindUI） */
@@ -7867,7 +8224,7 @@ function renderReport(){
     +'<div class="repGrid">'
     +[['🧑‍🤝‍🧑 人口',r.c.pop],['💗 幸福',r.hearts],['🧳 觀光客人次',fmtNum(visitors)],['🪙 金幣',fmtNum(coins)],
       ['⏳ 經過期數',periods+' 期'],['🏆 評分',r.score],['🎖️ 獎章',TITLES.filter((t,i)=>badges[i]).length+'/'+TITLES.length],
-      ['🌸 季節時段',seasonNow().ic+' '+seasonNow().nm+'季'],['🌦️ 天氣',weatherNow().ic+' '+weatherNow().nm],[linAvatarIco()+' 林先生任務',linStage>=3?'已完成，自由巡鎮':linTaskText(r.c)],['💌 居民來信','已完成 '+lettersDone+' 封'],['🏯 地標進度',r.c.landmark+'/'+LANDMARKS.length]
+      ['🌸 季節時段',seasonNow().ic+' '+seasonNow().nm+'季'],['🌦️ 天氣',weatherNow().ic+' '+weatherNow().nm],[linAvatarIco()+' 林先生任務',linStage>=5?'已完成，自由巡鎮':linTaskText(r.c)],['💌 居民來信','已完成 '+lettersDone+' 封'],['🏯 地標進度',r.c.landmark+'/'+LANDMARKS.length]
      ].map(x=>'<div class="repCell"><small>'+x[0]+'</small>'+x[1]+'</div>').join('')+'</div>';
   const pv=document.getElementById('awardPreview'); /* 獎狀預覽：與下載 PNG 同一張圖 */
   if(pv) pv.src=drawAward().toDataURL('image/png');
@@ -7951,7 +8308,9 @@ function drawAward(){ /* 獎狀圖：米白底、金色雙邊框、花邊角飾�
   /* 底部：日期／製作者／版本 */
   const d=new Date(), ds=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日';
   x.fillStyle='#8a6a3b'; x.font='700 29px '+SERIF;
-  x.fillText(ds+'　製作者：'+APP_AUTHOR+'　'+APP_VERSION,660,892);
+  x.fillText(ds+'　製作者：'+APP_AUTHOR+'　'+APP_VERSION,660,884);
+  x.font='700 24px '+SERIF;
+  x.fillText('GitHub：'+APP_GITHUB.replace('https://',''),660,928);
   /* 印章裝飾（右下，微傾斜紅印） */
   x.save(); x.translate(1218,856); x.rotate(-0.1);
   x.fillStyle='#c0392b';
@@ -8101,7 +8460,7 @@ function bindUI(){
     if(nameSheetFirst){ toast('🌱 歡迎來到二水！先聽林先生說怎麼引水吧'); maybeLinIntro(); } });
   document.getElementById('nameInput').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('btnNameOk').click(); });
   /* 關於區：版本與更新日期由常數 APP_VERSION／APP_UPDATED 填入（每次修正時更新常數） */
-  const vt=document.getElementById('verText'); if(vt) vt.textContent='版本 '+APP_VERSION+'｜更新日期 '+APP_UPDATED;
+  document.querySelectorAll('#verText,.verText').forEach(el=>{ el.textContent='版本 '+APP_VERSION+'｜更新日期 '+APP_UPDATED; });
   document.getElementById('sysPause').addEventListener('click',()=>setPaused(!paused));
   document.getElementById('sysSave').addEventListener('click',manualSave);
   document.getElementById('sysPhoto').addEventListener('click',()=>{ closeSheet('sysSheet'); openPhotoSheet(); });
@@ -8111,9 +8470,15 @@ function bindUI(){
   document.getElementById('btnLinAction').addEventListener('click',()=>{
     if(linStage===0){ closeSheet('linSheet'); openMenuSheet('traffic'); toast('💧 選「水圳」，從濁水溪邊往田區拉一條水圳'); }
     else if(linStage===1){ placeCage(true); }
-    else if(linStage===2){ closeSheet('linSheet'); lmQuery='林先生廟'; lmGroup='all';
-      const inp=document.getElementById('lmSearch'); if(inp) inp.value='林先生廟'; openSheet('lmSheet');
-      toast('🏯 已幫你找到林先生廟地標，點卡片後蓋在水圳入口附近'); }
+    else if(linStage===2){ closeSheet('linSheet'); scheduleLinAuto(150);
+      toast('🏯 交給林先生：他會自動在水圳入口旁合適的空地免費蓋好地標，你看著就好'); }
+    else if(linStage===3){ closeSheet('linSheet');
+      if(tryAutoFork()){ updateLinStage(); checkQuests(); updateHUD(); save(); }
+      else { const base=cageCell||canalInletCell();
+        if(base){ const cc=cellXZ(base.gx,base.gz); flyTo(cc.x,cc.z,125,1000); }
+        toast('🔱 水圳前方或兩側被擋住了：清出水圳前方與兩側的空地（或把水圳往前延伸），林先生就把水圳分成一圳、二圳兩道'); } }
+    else if(linStage===4){ closeSheet('linSheet'); scheduleLinAuto(150);
+      toast('💧 交給林先生：他會自動在分叉口旁合適的空地免費蓋好「八堡一二圳取水口」，你看著就好'); }
     else { closeSheet('linSheet'); openSheet('questSheet'); }
   });
   document.getElementById('sysGrid').addEventListener('click',()=>{ setGridOn(!gridOn); toast(gridOn?'▦ 建設格線已開啟（稍微明顯，方便對格子）':'▦ 建設格線已關閉，畫面更清爽'); });
@@ -9096,22 +9461,23 @@ async function init(){
   syncNightLights(); updateEnvironment(0,true); /* 夜晚燈光與四季日夜先套用一次（依存檔時間） */
   syncDisasterVisuals(); /* 存檔若有未修復的災害，圖示與傾斜/火苗一併還原 */
   syncEventFx(); /* 存檔若有進行中的活動，場景動畫一併還原 */
-  updateLinStage(); syncWeatherVisuals(); /* 林先生位置/籠仔篙/天氣依存檔還原（舊存檔已通水不回退） */
-  updateHUD(); renderQuestUI(); rebuildCritters(); updateSiteMarkers(); checkEnding(); /* 舊存檔若已蓋滿 56 處但還沒看過結局，載入時補跳一次（已看過的不重複跳） */
+  updateLinStage(true); syncWeatherVisuals(); /* 林先生位置/籠仔篙/天氣依存檔還原（舊存檔已通水不回退） */
+  updateHUD(); renderQuestUI(); rebuildCritters(); updateSiteMarkers(); checkEnding();
+  if(linStage>=2&&linStage<5) scheduleLinAuto(1800); /* 舊存檔停在開場任務中途：林先生自動續蓋任務地標 */ /* 舊存檔若已蓋滿 56 處但還沒看過結局，載入時補跳一次（已看過的不重複跳） */
   lastActionAt=Date.now(); /* 無聊寬限從進遊戲起算，不因載入時間誤扣 */
   setInterval(settle,SETTLE_MS); /* 結算每 30 秒一次，toast 不吵 */
   const ld=document.getElementById('loading'); ld.style.opacity='0'; setTimeout(()=>ld.remove(),450);
   if(!had) setTimeout(()=>openCtrlSheet(true),650); /* 第一次進入（無存檔）先跳操作提示，按開始再輸入名稱；舊存檔玩家不強制跳 */
   else if(saveStoreRemoved>0) setTimeout(()=>toast('💰 版本更新：超商超市地標已下架，移除 '+saveStoreRemoved+' 處並退還 '+saveStoreRefund+' 金幣；地標進度改為 56 處'),600);
   else if(saveMigrated) setTimeout(()=>toast('💾 舊城鎮已自動搬到大地圖（36×26 格），位置都還在！'),600);
-  else setTimeout(()=>toast(linStage===1?'🎋 林先生：水圳接到溪了，快點我放籠仔篙引水！':'🏡 歡迎回來，你的二水小鎮還在！'),600);
+  else setTimeout(()=>toast(linStage===1?'🎋 林先生：水圳接到溪了，快點我放籠仔篙引水！':(linStage>=2&&linStage<5?'🎋 林先生：開場任務還沒做完，我會自動蓋好任務地標；空地不夠時清出入口／分叉口附近空地就好':'🏡 歡迎回來，你的二水小鎮還在！')),600);
 }
 /* 測試/驗證用把手（不影響玩法）：讓自動檢查能觸發災害、活動並讀狀態 */
 window.__ershui={
   state:()=>({coins,visitors,periods,tool,pendingLm,hearts:hearts(counts()),counts:counts(),badges:Object.assign({},badges),
     disasterDrag,idleDrag,archway:archwayCell(),msgAlert:document.getElementById('msgBtn').classList.contains('alert'),
     msgBadge:document.getElementById('msgBadge').textContent,brand:document.getElementById('brandBox').textContent,
-    disasters:Object.assign({},disasters), evt:evt?{id:evt.id,left:evt.left}:null, evtCd, sites:LM_SITE, linStage,cagePlaced,cageCell,wetCanals:Object.assign({},wetCanals),letters:letters.slice(),lettersDone,weather:{id:weatherId,left:weatherLeft,happy:weatherHappy},monkeyHelp,
+    disasters:Object.assign({},disasters), evt:evt?{id:evt.id,left:evt.left}:null, evtCd, sites:LM_SITE, linStage,cagePlaced,cageCell,linForkCell,linForkDone,linLegacyDone,linDest:linNpc?linNpc.destCell:null,linPathLen:linNpc&&linNpc.path?linNpc.path.length:0,linScale:linNpc?linNpc.g.scale.x:0,linAutoPending:!!linAutoTimer,wetCanals:Object.assign({},wetCanals),letters:letters.slice(),lettersDone,weather:{id:weatherId,left:weatherLeft,happy:weatherHappy},monkeyHelp,
     tourists:walkers.filter(w=>w.kind==='tourist').length, residents:walkers.filter(w=>w.kind==='resident').length,
     bubbles:bubbles.length, markers:Object.keys(siteMarkers).map(id=>({id:+id,visible:siteMarkers[id].g.visible,hl:siteMarkers[id].hl}))}),
   give:n=>{ coins+=n; updateHUD(); save(); },
@@ -9149,7 +9515,7 @@ window.__ershui={
   forceIdle:()=>{ lastActionAt=Date.now()-301000; settle(); return idleDrag; },
   exportCode:()=>exportCodeString(),
   importPreview:code=>importSummary(parseImportText(code)),
-  openLin:()=>openLinDialog(), placeCage:()=>placeCage(false), linPos:()=>linNpc?{x:linNpc.g.position.x,y:linNpc.g.position.y,z:linNpc.g.position.z}:null,
+  openLin:()=>openLinDialog(), placeCage:()=>placeCage(false), tryFork:()=>tryAutoFork(), autoStep:()=>runLinAutoStep(), linSpot:(gx,gz)=>linAutoSpot({gx,gz},false,{}), linFree:id=>linFreeLm(id), linPos:()=>linNpc?{x:linNpc.g.position.x,y:linNpc.g.position.y,z:linNpc.g.position.z}:null,
   forceLetter:()=>{ nextLetterPeriod=periods; maybeLetter(); return letters.length; },
   setWeather:id=>{ if(WEATHERS[id]){ weatherId=id; weatherLeft=4; weatherHappy=id==='rainbow'?5:0; syncWeatherVisuals(); rebuildCritters(); updateHUD(); save(); } return weatherId; },
   openPhoto:()=>openPhotoSheet(), postcard:()=>drawPostcard().toDataURL('image/png').length,
