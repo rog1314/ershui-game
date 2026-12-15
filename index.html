@@ -55,6 +55,31 @@
   #camCtl button{ width:2.5rem; height:2.5rem; min-height:2.5rem; border-radius:50%; border:2px solid var(--line); background:var(--panel);
     color:var(--ink); font-size:1rem; font-weight:800; box-shadow:var(--shadow); }
   #camCtl button:active{ transform:scale(.93); }
+  /* v1.13 右側控制鈕：👁️ 開關＋旋轉/縮放＋上下左右平移十字鍵（長按連續移動），可整組隱藏 */
+  #camBody{ display:flex; flex-direction:column; gap:.3rem; align-items:center; }
+  #camCtl.hiddenCtl #camBody{ display:none; }
+  #camToggle{ width:2.2rem; height:2.2rem; min-height:2.2rem; font-size:.95rem; opacity:.94; }
+  .camPad{ display:grid; grid-template-columns:repeat(3,2.05rem); grid-template-rows:repeat(3,2.05rem); gap:.18rem; margin-top:.15rem; }
+  .camPad button{ width:2.05rem; height:2.05rem; min-height:2.05rem; font-size:.8rem; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .camPadDot{ display:flex; align-items:center; justify-content:center; color:var(--ink2); font-size:.85rem; }
+  @media (max-width:560px){
+    #camCtl button{ width:2.3rem; height:2.3rem; min-height:2.3rem; }
+    #camToggle{ width:2.1rem; height:2.1rem; min-height:2.1rem; }
+    .camPad{ grid-template-columns:repeat(3,1.85rem); grid-template-rows:repeat(3,1.85rem); }
+    .camPad button{ width:1.85rem; height:1.85rem; min-height:1.85rem; }
+  }
+  /* v1.13 點 HUD 金額/人口/幸福/客人次/景點 → 簡短說明小卡（點其他處或 ✕ 關閉） */
+  .res[data-hud]{ cursor:pointer; }
+  .res[data-hud]:focus-visible{ outline:3px solid var(--teal); outline-offset:1px; }
+  #hudInfo{ position:fixed; top:3.55rem; left:50%; transform:translateX(-50%); z-index:44; display:none;
+    width:min(22rem,92vw); background:var(--panel); border:2px solid var(--teal); border-radius:1rem; box-shadow:var(--shadow);
+    padding:.6rem 2.4rem .65rem .85rem; font-size:.92rem; line-height:1.65; }
+  #hudInfo.show{ display:block; }
+  #hudInfo b{ color:var(--teal); font-size:1rem; }
+  #hudInfo button{ position:absolute; top:.3rem; right:.3rem; border:none; background:var(--panel2); color:var(--ink);
+    border-radius:50%; width:1.9rem; height:1.9rem; min-height:1.9rem; font-weight:800; }
+  @media (max-width:1150px){ #hudInfo{ top:7.05rem; } }
+  @media (max-width:560px){ #hudInfo{ top:6.85rem; } }
   /* ---------- bottom toolbar（主選單第一層＋子選單在主選單上方，緊湊兩列） ---------- */
   #toolbar{ position:fixed; left:0; right:0; bottom:0; z-index:10; background:var(--panel); border-top:2px solid var(--line);
     box-shadow:0 -6px 20px rgba(90,50,20,.12); display:flex; flex-direction:column; align-items:stretch; gap:.28rem;
@@ -235,11 +260,15 @@
   .segBtn{ flex:1; border:2px solid var(--line); background:var(--panel2); color:var(--ink); border-radius:999px;
     padding:.5rem .3rem; font-weight:800; font-size:.92rem; min-height:44px; }
   .segBtn.on{ background:var(--teal); border-color:var(--teal); color:#fff; }
-  /* ---------- 迎賓牌樓自訂文字預覽（大看板） ---------- */
-  .archPreview{ margin:.7rem 0 .2rem; background:#fff6df; border:5px solid #b23a2e; outline:2px solid #d9a441; outline-offset:-13px;
-    border-radius:1rem; padding:1.15rem .8rem; text-align:center; color:#173f3a; font-weight:900;
-    font-size:clamp(1.35rem,6vw,2.1rem); line-height:1.3; overflow-wrap:anywhere; min-height:4.6rem;
-    display:flex; align-items:center; justify-content:center; }
+  /* ---------- 迎賓牌樓自訂文字預覽（LED 電子看板） ---------- */
+  .archPreview{ margin:.7rem 0 .2rem; border-radius:1rem; padding:1.25rem .8rem; text-align:center; font-weight:900;
+    font-size:clamp(1.7rem,7.5vw,2.7rem); line-height:1.25; overflow-wrap:anywhere; min-height:5.2rem; letter-spacing:.04em;
+    display:flex; align-items:center; justify-content:center; color:#e0faff;
+    background:radial-gradient(rgba(125,211,252,.16) 1.2px,transparent 1.3px) 0 0/14px 14px,
+      linear-gradient(180deg,#0a2438,#050f1e);
+    border:3px solid #22d3ee; outline:2px solid rgba(244,114,182,.75); outline-offset:-11px;
+    box-shadow:0 0 18px rgba(34,211,238,.55),inset 0 0 26px rgba(34,211,238,.28);
+    text-shadow:0 0 8px rgba(103,232,249,.95),0 0 22px rgba(34,211,238,.8); }
   .archCount{ text-align:right; color:var(--ink2); font-size:.8rem; font-weight:700; margin-top:.25rem; }
   #confetti i{ position:absolute; top:-4vh; width:.55rem; height:.9rem; border-radius:.15rem; opacity:.9; animation:cfall linear forwards; }
   @keyframes cfall{ to{ transform:translateY(110vh) rotate(560deg); } }
@@ -327,11 +356,11 @@
 
 <div id="hud">
   <div class="brand" id="brandBox"><span class="brandGameFull">🌱 幸福二八水-二水開墾記</span><span class="brandGameShort">🌱 二八水</span><span class="brandTitle" id="brandTitle">｜開墾者・🪣 提水桶的菜鳥</span><span class="brandSeason" id="brandSeason">｜🌸 春・白天</span></div>
-  <div class="res">🪙 <span id="rCoins">0</span> <small>金幣</small></div>
-  <div class="res">🧑‍🤝‍🧑 <span id="rPop">0</span> <small>人口</small></div>
-  <div class="res">💗 <span id="rHearts">0</span> <small>幸福</small></div>
-  <div class="res">🧳 <span id="rVisitors">0</span> <small>觀光客人次</small></div>
-  <div class="res">🏯 <span id="rLm">0/56</span> <small>景點</small></div>
+  <div class="res" data-hud="coins" role="button" tabindex="0" aria-label="金幣，點開看簡短說明">🪙 <span id="rCoins">0</span> <small>金幣</small></div>
+  <div class="res" data-hud="pop" role="button" tabindex="0" aria-label="人口，點開看簡短說明">🧑‍🤝‍🧑 <span id="rPop">0</span> <small>人口</small></div>
+  <div class="res" data-hud="hearts" role="button" tabindex="0" aria-label="幸福，點開看簡短說明">💗 <span id="rHearts">0</span> <small>幸福</small></div>
+  <div class="res" data-hud="visitors" role="button" tabindex="0" aria-label="觀光客人次，點開看簡短說明">🧳 <span id="rVisitors">0</span> <small>觀光客人次</small></div>
+  <div class="res" data-hud="lm" role="button" tabindex="0" aria-label="景點進度，點開看簡短說明">🏯 <span id="rLm">0/56</span> <small>景點</small></div>
   <div class="res" id="evtPill" style="display:none">🎉</div>
   <div class="res" id="settlePill" aria-live="polite">🧾 <span id="settleTxt"></span></div>
   <div class="spacer"></div>
@@ -344,14 +373,23 @@
 <button id="msgBtn" aria-label="任務與訊息中心，點開看待處理災害與未完成任務">📩<span id="msgBadge">0</span></button>
 
 <div id="camCtl">
-  <button id="camL" aria-label="向左旋轉視角">⟲</button>
-  <button id="camR" aria-label="向右旋轉視角">⟳</button>
-  <button id="camIn" aria-label="放大">＋</button>
-  <button id="camOut" aria-label="縮小">－</button>
+  <button id="camToggle" aria-label="隱藏右側控制鈕" aria-expanded="true" title="隱藏／顯示右側控制鈕">👁️</button>
+  <div id="camBody">
+    <button id="camL" aria-label="向左旋轉視角">⟲</button>
+    <button id="camR" aria-label="向右旋轉視角">⟳</button>
+    <button id="camIn" aria-label="放大">＋</button>
+    <button id="camOut" aria-label="縮小">－</button>
+    <div class="camPad" role="group" aria-label="平移地圖（長按連續移動）">
+      <span></span><button id="panU" aria-label="地圖往上平移（長按連續移動）">▲</button><span></span>
+      <button id="panL" aria-label="地圖往左平移（長按連續移動）">◀</button><span class="camPadDot" aria-hidden="true">✥</span><button id="panR" aria-label="地圖往右平移（長按連續移動）">▶</button>
+      <span></span><button id="panD" aria-label="地圖往下平移（長按連續移動）">▼</button><span></span>
+    </div>
+  </div>
 </div>
 
 <div id="toolBadge" role="status"><span id="toolBadgeTxt"></span><span class="tbHint" id="toolBadgeHint"></span><button id="toolBadgeX" aria-label="關閉目前工具標籤">✕</button></div>
 <div id="linBubble" role="status"><span id="linBubbleTxt"></span><button id="linBubbleX" aria-label="關閉林先生提示">✕</button></div>
+<div id="hudInfo" role="status"><b id="hudInfoTitle"></b><div id="hudInfoBody"></div><button id="hudInfoX" aria-label="關閉說明">✕</button></div>
 <div id="toast"></div>
 <div id="errBox"></div>
 
@@ -438,6 +476,7 @@
     <div class="sheetNote" id="sysSaveTime">城鎮也會在每次建設後自動存檔，重新整理不會不見。</div>
     <button class="bigbtn ghost" id="sysPhoto" style="text-align:left">📷 拍照／💌 明信片：預覽後下載 PNG 分享</button>
     <button class="bigbtn ghost" id="sysGrid" style="text-align:left">▦ 建設格線：<span id="sysGridState">開</span>（稍微明顯，方便對格子）</button>
+    <button class="bigbtn ghost" id="sysCamCtl" style="text-align:left">🎛️ 右側控制鈕：<span id="sysCamCtlState">顯示</span>（旋轉／縮放／方向平移，可隱藏）</button>
     <button class="bigbtn ghost" id="sysName" style="text-align:left">👤 使用者名稱：<span id="sysNameTxt">開墾者</span>（點此修改）</button>
     <button class="bigbtn ghost" id="sysReport" style="text-align:left">🏆 成果報告（獎章牆・建設統計・存成獎狀圖）</button>
     <button class="bigbtn ghost" id="sysQuests" style="text-align:left">📋 任務與訊息中心</button>
@@ -490,7 +529,7 @@
     <div id="letterList"></div>
     <h3 id="questHead" style="margin:.8rem 0 .2rem">🌱 開墾任務（完成即消失）</h3>
     <div id="questList"></div>
-    <h3 style="margin:.8rem 0 .2rem">🔔 最近提醒（底部訊息關閉時也記錄在這裡）</h3>
+    <h3 style="margin:.8rem 0 .2rem">🔔 最近提醒（只留最近 3 則，底部訊息關閉時也記錄在這裡）</h3>
     <div id="msgLogList"></div>
   </div>
 </div>
@@ -501,8 +540,8 @@
     <div class="closeRow"><h2>❓ 玩法說明</h2><button class="xbtn" data-close="helpSheet">✕</button></div>
     <div style="line-height:1.75;font-size:.95rem">
       <p>開局只有八卦山、濁水溪和平原，其他全部自己蓋！</p>
-      <p>👀 <b>看地圖</b>：選「觀看」工具左鍵拖曳旋轉；<b>右鍵拖曳、中鍵拖曳、或按住空白鍵＋左鍵拖曳可平移</b>，WASD 與方向鍵（觀看工具時）也能平移，滑鼠貼近畫面邊緣會緩慢移動；手機雙指可平移＋捏合縮放。右側按鈕轉視角、縮放，現在可以拉得非常近，近看景點與人物細節。<br>
-      🗺️ <b>邊界</b>：白色框線與四角小旗就是可建設範圍（36×26 格），滑鼠指到的格子會亮預覽框：綠色可蓋、金色表示路網會自動接上、紅色表示不能蓋或超出範圍。<br>
+      <p>👀 <b>看地圖</b>：選「觀看」工具左鍵拖曳旋轉；<b>右鍵拖曳、中鍵拖曳、或按住空白鍵＋左鍵拖曳可平移</b>，WASD 與方向鍵（觀看工具時）也能平移，滑鼠貼近畫面邊緣會緩慢移動；手機雙指可平移＋捏合縮放。右側按鈕轉視角、縮放，方向鍵（▲▼◀▶）平移地圖（長按連續移動），最上面的 👁️ 可隱藏／顯示整組右側控制鈕（「☰ 系統」也能開關，會存檔）；現在可以拉得非常近，近看景點與人物細節。點上方金額、人口、幸福、客人次、景點數字，會顯示簡短說明。<br>
+      🗺️ <b>邊界</b>：白色框線與四角小旗就是可建設範圍（36×26 格），滑鼠指到的格子會亮預覽框：綠色可蓋、金色表示路網會自動接上、紅色表示不能蓋或超出範圍。靠山邊與溪邊不能蓋的地方（陡坡／水域）會用橘紅色邊界線圈出來，與可蓋區一眼區分；選建設工具時更明顯，格線關閉時淡一點但仍看得到（公園與迎賓牌樓可以蓋在山坡上）。<br>
       🌾 <b>作物會長大</b>：種下後每 24 秒一輪生長（幼苗→成長→成熟→採收），果實成熟才出現；採收時農夫會揮鐮提籃、作物割掉重長，收入在每期結算入帳。蜂蜜看蜜蜂忙碌程度與蜜滴大小。<br>
       🚗 <b>街道生活</b>：路上會有小汽車、貨車、計程車、機車與自行車；鐵道會輪流開蒸汽火車（會冒煙）、柴油機車與彩色電聯車，每列 4–6 節。<br>
       🏆 <b>最終目標</b>：把 56 處景點全部蓋出來！HUD 上方 🏯 會顯示完成進度，56/56 全數落成會跳出成績獎狀畫面（姓名＋稱號＋數據，可存成 PNG，只出現一次，之後可繼續玩），並自動觸發解鎖「🚠 二水纜車」：花 🪙 2000 從二水車站旁蓋纜車站，彩色車廂沿鋼索拉到松嶺之星旁邊空地的山頂站，來回載遊客（每期 🪙 +120、🧳 客人次 +50、幸福 +4）。纜車是正式解鎖獎勵：未蓋滿 56 處不能提前興建，建設選單與地標目錄的纜車卡會顯示還差幾處；蓋滿後自動觸發解鎖視窗（也可從完成畫面或纜車卡進入），花 🪙 2000 興建。站體自動選車站旁與松嶺之星旁的空地，不覆蓋既有建築，空地不足會提示先清地。<br>
@@ -531,13 +570,13 @@
       🚉 <b>火車站旅客</b>：火車經過鄰鐵路的車站地標（二水車站／源泉車站）會停靠上下客，旅客沿道路走向景點與美食店消費（帶來金幣與觀光客人次）後回站搭車。沒有車站地標或鐵路未通時遊客明顯較少；景點離車站與道路太遠，旅客也走不到——記得把景點貼著道路蓋。<br>
       🧳 <b>觀光客人次</b>：累計來二水玩的客人總數，只增不減。景點地標每期 +25（鄰道路再 +25）、便利商店／大型商場／森林公園／中學／大學每期 +25～+50、辦慶典一次 +60～+130、火車旅客下車與消費、完成居民心願、地標蓋回原址都會增加。客人次越高，背著相機的遊客越多。<br>
       🏆 <b>十級搞笑稱號</b>：評分＝人口＋幸福＋地標×10＋客人次分（每 10 人次 +1 分、上限 +150），每級另有能力指標門檻，逐級判定、不可跳級：🪣 提水桶的菜鳥（0 分）→ 💦 水圳潑水員（60 分＋水圳通水）→ 🌾 曬穀場扛霸子（120 分＋田地 3 塊）→ 🚂 火車追風仔（200 分＋鐵路通車）→ 🍐 白柚剝皮大師（300 分＋地標 10 處）→ 🏮 老街夜市王（420 分＋人口 50）→ 👟 跑水跑到鞋子濕（560 分＋客人次 500）→ 📸 花旗木下打卡王（720 分＋幸福 70）→ 🐒 猴子都怕的總管（900 分＋地標 40 處）→ 👑 濁水溪傳說・二八水之神（1100 分＋地標全 56 處）。稱號顯示在左上角標題列「遊戲名｜你的名字・稱號｜季節・日夜」，評分或指標掉下去稱號會跟著降級，但已拿到的獎章保留不收回；下一級還差多少在成果報告裡看。<br>
-      🎖️ <b>獎章與迎賓牌樓</b>：每升一級給一枚專屬獎章（十級十種，成果報告有獎章牆，已得亮起、未得顯示條件）。「⛩️ 迎賓牌樓」不分等級、不限數量，每座 🪙 50000：興建前先自訂看板文字（預設「你的名字歡迎您!」，最多 16 字），確認後點空地放下才扣款，蓋好後文字固定不能改，下一座可再自訂不同文字；拆除退回 7 成（🪙 35000），不占地標進度。在「🏗️ 建設」選單選取，點已蓋好的牌樓可看說明並旋轉。<br>
-      📩 <b>任務與訊息中心</b>：左上角縮成一個 📩 圖示，不占畫面；有待處理災害或訊息時會出現紅點＋數量並輕輕閃爍，點開跳出視窗列出所有待處理災害（種類、地點、修復費、剩餘期數）與未完成任務，點任一項災害鏡頭會帶你過去並打開修復視窗快速處理。開墾任務完成就消失，全部完成後不再顯示任務訊息，沒有待處理時只顯示「目前沒有待處理事項」。重新開始只放在「☰ 系統」裡，避免誤觸。<br>
-      🎖️ <b>成果報告與獎狀</b>：「☰ 系統」裡有成果報告，顯示你的名稱、稱號與下一級條件、獎章牆、完成任務、蓋的物件總數與分類、人口／幸福／觀光客人次／金幣／期數等指數，還能一鍵存成獎狀圖 PNG 下載（獎狀印姓名＋稱號）。使用者名稱第一次進入時會請你輸入，之後可在系統選單修改，重新開始時也能改；名字會出現在標題列與獎狀上，也是新迎賓牌樓的預設看板文字。<br>
+      🎖️ <b>獎章與迎賓牌樓</b>：每升一級給一枚專屬獎章（十級十種，成果報告有獎章牆，已得亮起、未得顯示條件）。「📺 迎賓牌樓」是科技風 LED 電子看板，不分等級、不限數量，每座 🪙 500000：興建前先自訂看板文字（預設「歡迎蒞臨二水！」，有設名字則是「你的名字歡迎您!」，最多 16 字，字會自動放大填滿看板），確認後點空地放下才扣款，蓋好後文字固定不能改，下一座可再自訂不同文字；拆除退回 7 成（🪙 350000），不占地標進度。在「🏗️ 建設」選單選取，點已蓋好的牌樓可看說明並旋轉。<br>
+      📩 <b>任務與訊息中心</b>：左上角縮成一個 📩 圖示，不占畫面；有待處理災害或訊息時會出現紅點＋數量並輕輕閃爍，點開跳出視窗列出所有待處理災害（種類、地點、修復費、剩餘期數）與未完成任務，點任一項災害鏡頭會帶你過去並打開修復視窗快速處理。開墾任務完成就消失，全部完成後不再顯示任務訊息，沒有待處理時只顯示「目前沒有待處理事項」；「最近提醒」只保留最近 3 則。重新開始只放在「☰ 系統」裡，避免誤觸。<br>
+      🎖️ <b>成果報告與獎狀</b>：「☰ 系統」裡有成果報告，顯示你的名稱、稱號與下一級條件、獎章牆、完成任務、蓋的物件總數與分類、人口／幸福／觀光客人次／金幣／期數等指數，還能一鍵存成獎狀圖 PNG 下載（獎狀印姓名＋稱號）。使用者名稱第一次進入時會請你輸入，之後可在系統選單修改，重新開始時也能改；名字會出現在標題列與獎狀上，有設名字時也是新迎賓牌樓的預設看板文字（沒設名字預設「歡迎蒞臨二水！」）。<br>
       📤 <b>匯出／匯入存檔</b>：「☰ 系統」裡可以匯出玩家的設計與進度：下載 .json 檔案，或複製一串存檔代碼（可貼到 LINE 保存）；匯入時選檔案或貼上代碼，會先顯示存檔的姓名、期數、地標數與稱號讓你確認，確認後才覆蓋目前小鎮。姓名跟著原存檔者，匯入別人的小鎮，標題列、牌坊與成果報告都是原作者名字。換手機、清快取、課堂交作業都好用。<br>
       💔 <b>幸福會被拖累</b>：災害放著不修，除了本身扣幸福，每期再額外 -1（每處災害各 -1、累積上限 -12），全部修好後慢慢恢復；太久沒建設或操作（寬限 5 分鐘）居民會無聊冒 🥱 氣泡，幸福每期 -1（上限 -15），隨便蓋一個東西、升級建築或辦慶典就立刻恢復。暫停期間不計時。<br>
       ⚠️ <b>災害（偶爾發生，不會太常；開局 12 期後、災後至少間隔 8 期，平均約每 18–20 期一次，久未發生機率會逐漸提高、最久 34 期必發生一次，同時最多 2 處）</b>：田地可能鬧蟲害 🐛 或猴災 🐒（該田收成只剩 4 成、幸福 -3），建築可能遇上風災 🌪️（屋頂吹歪）或火災 🔥（冒煙起火）（幸福 -5）；出事的地點會跳出浮動圖示，畫面上方也會跳出提醒橫幅（點橫幅鏡頭會帶你過去），點圖示或點該格就能花錢修復（50–120 金幣）；道路會出現裂縫、鐵軌會損壞，車輛與火車經過受損段會被擋下；已通水的水圳也可能損壞斷水 🚱（幸福 -4）：損壞段與下游整段變乾渠、鄰田灌溉加成失效，點損壞處花 🪙 100 修復就恢復通水。<b>災害有 6 期寬限</b>（每期 30 秒，約 3 分鐘）：圖示上的數字是剩餘期數，逾期還沒修復，該建設會消失變回空地（地標消失後可從目錄重蓋）！<br>
-      ☰ <b>系統選單</b>：右上「☰ 系統」分三組收納：🎮 遊玩（暫停、存檔、拍照、格線、使用者名稱、成果報告、任務與訊息中心、🔔 底部提醒訊息設定：全部顯示／重要才跳／關閉，設定會存檔，關閉時訊息仍記錄在 📩 訊息中心）、📤 分享存檔（匯出／匯入）、❓ 說明（玩法、操作）與重新開始，最下方還有製作者、E-Mail、本專案 GitHub 連結與版本／更新日期資訊（點 E-Mail 直接寄信給製作者，點 GitHub 連結開新分頁看專案）。⏸️ 暫停會停住結算與災害／慶典計時；📷 拍照可先預覽明信片（郵戳、日期、姓名＋稱號、「我在二水，幸福中」），下載明信片 PNG 分享，也可保留原始照片下載；▦ 建設格線可開關，格線稍微明顯、方便對齊格子，設定會記住。底部主選單第一層：👀 觀看、🚜 拆除、💧 交通水利、🏗️ 建設、🎉 慶典；第二層之後全部用彈出視窗：點交通水利／建設跳出視窗選項目（道路／鐵道／水圳；住宅／商店／學校／公園／田地／🏯 地標／⛩️ 迎賓牌樓／🚠 二水纜車），地標目錄、等級、作物、慶典與系統也都是彈出視窗，可隨時關閉、不佔滿畫面。<br>
+      ☰ <b>系統選單</b>：右上「☰ 系統」分三組收納：🎮 遊玩（暫停、存檔、拍照、格線、使用者名稱、成果報告、任務與訊息中心、🔔 底部提醒訊息設定：全部顯示／重要才跳／關閉，設定會存檔，關閉時訊息仍記錄在 📩 訊息中心）、📤 分享存檔（匯出／匯入）、❓ 說明（玩法、操作）與重新開始，最下方還有製作者、E-Mail、本專案 GitHub 連結與版本／更新日期資訊（點 E-Mail 直接寄信給製作者，點 GitHub 連結開新分頁看專案）。⏸️ 暫停會停住結算與災害／慶典計時；📷 拍照可先預覽明信片（郵戳、日期、姓名＋稱號、「我在二水，幸福中」），下載明信片 PNG 分享，也可保留原始照片下載；▦ 建設格線可開關，格線稍微明顯、方便對齊格子，設定會記住。底部主選單第一層：👀 觀看、🚜 拆除、💧 交通水利、🏗️ 建設、🎉 慶典；第二層之後全部用彈出視窗：點交通水利／建設跳出視窗選項目（道路／鐵道／水圳；住宅／商店／學校／公園／田地／🏯 地標／📺 迎賓牌樓／🚠 二水纜車），地標目錄、等級、作物、慶典與系統也都是彈出視窗，可隨時關閉、不佔滿畫面。<br>
       👀 <b>建造切換</b>：只有水圳、道路、鐵路可以連續拖曳蓋；住宅、商店、學校、公園、田地、地標、迎賓牌樓等單格建設，成功蓋完一個就自動切回觀看功能，要再蓋就重新從建設視窗選。升級、改種作物、旋轉地標不算建造，不會切換。<br>
       😊 <b>心情氣泡</b>：居民頭上會不定時冒出心情氣泡：幸福 ≥65 是笑臉 😊、45–64 是沒表情 😐、低於 45 是哭臉 😢、超過 5 分鐘沒建設是無聊臉 🥱；辦慶典、蓋公園學校和修復災害都能讓大家開心起來。<br>
       💬 <b>選單與說明</b>：第二、三層選單都是一列三格小卡，只顯示圖示、名稱、價格；文字說明與用法點卡片右上角的 ⓘ 小按鈕，會跳出說明小視窗（點 ⓘ 不會選取）。滑鼠移過去不會再浮出說明擋住畫面，說明一律點 ⓘ 看。操作方式忘了，在「☰ 系統」的「🎮 操作說明」可以重看。<br>
@@ -579,7 +618,7 @@
     </div>
     <div id="ctrlFirstBox" style="display:none">
       <div class="ctrlLin"><span class="linIco" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#e8f6f2"/><path d="M16 100 Q20 77 50 75 Q80 77 84 100 Z" fill="#3e7cb1"/><path d="M33 54 Q30 78 50 91 Q70 78 67 54 Q59 64 50 64 Q41 64 33 54 Z" fill="#ffffff" stroke="#d3dce6" stroke-width="1.6"/><circle cx="50" cy="48" r="17.5" fill="#ffd9b3"/><path d="M38.5 45.5 Q43 42.5 47.5 45.5" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/><path d="M52.5 45.5 Q57 42.5 61.5 45.5" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/><path d="M40 50.5 Q43 47.8 46 50.5" fill="none" stroke="#43302a" stroke-width="2.4" stroke-linecap="round"/><path d="M54 50.5 Q57 47.8 60 50.5" fill="none" stroke="#43302a" stroke-width="2.4" stroke-linecap="round"/><path d="M5 39 Q50 3 95 39 Q50 50 5 39 Z" fill="#e9c979" stroke="#b98a45" stroke-width="2.2"/></svg></span><span><b>林先生</b>在濁水溪邊等你：第一件事，先開一條水圳接到溪邊（溪邊亮起的格子就是建議取水口），他會教你用籠仔篙引水。</span></div>
-      <label style="font-weight:800;display:block;margin-top:.6rem">👤 你叫什麼名字？（顯示在標題列與獎狀上，也是迎賓牌樓的預設文字，之後可改）
+      <label style="font-weight:800;display:block;margin-top:.6rem">👤 你叫什麼名字？（顯示在標題列與獎狀上，有設名字時也是迎賓牌樓的預設文字，之後可改）
         <input class="nameInput" id="ctrlNameInput" type="text" maxlength="12" placeholder="輸入你的名字（最多 12 字，留空用「開墾者」）" /></label>
     </div>
     <div class="sheetNote">選單一列三格小卡：點卡片選取，點右上角 ⓘ 看說明。結算每 30 秒一次，不用急，慢慢蓋！</div>
@@ -591,7 +630,7 @@
 <div class="sheet center" id="nameSheet">
   <div class="sheetCard">
     <div class="closeRow"><h2 id="nameSheetTitle">👤 你叫什麼名字？</h2><button class="xbtn" data-close="nameSheet">✕</button></div>
-    <div class="sheetNote">這個名字會顯示在上方標題列、成果報告與獎狀圖上，也是新迎賓牌樓看板的預設文字（已蓋好的牌樓文字不會跟著改），之後隨時可以在「☰ 系統」裡修改。</div>
+    <div class="sheetNote">這個名字會顯示在上方標題列、成果報告與獎狀圖上，有設名字時也是新迎賓牌樓看板的預設文字（沒設名字預設「歡迎蒞臨二水！」；已蓋好的牌樓文字不會跟著改），之後隨時可以在「☰ 系統」裡修改。</div>
     <input class="nameInput" id="nameInput" type="text" maxlength="12" placeholder="輸入你的名字（最多 12 字）" />
     <button class="bigbtn" id="btnNameOk" style="background:var(--teal);color:#fff">✅ 就用這個名字，開始開墾</button>
     <button class="bigbtn ghost" id="btnNameSkip">先用預設名稱</button>
@@ -698,16 +737,16 @@
   </div>
 </div>
 
-<!-- 迎賓牌樓：興建前自訂看板文字（預設名字+歡迎您!，蓋好固定不能改；每座 50000、不限數量） -->
+<!-- 迎賓牌樓：興建前自訂看板文字（預設「歡迎蒞臨二水！」，蓋好固定不能改；每座 500000、不限數量） -->
 <div class="sheet center" id="archwaySheet">
   <div class="sheetCard" style="width:min(34rem,94vw)">
-    <div class="closeRow"><h2>⛩️ 興建迎賓牌樓</h2><button class="xbtn" data-close="archwaySheet">✕</button></div>
-    <div class="sheetNote" id="archwayNote">每座 🪙 50000、不限數量。先寫好看板文字，確認後點地圖上的空地放下才扣款；蓋好後文字固定不能改，下一座可以再自訂不同文字。拆除退回 7 成（🪙 35000）。</div>
-    <div class="archPreview" id="archwayPreview">歡迎您!</div>
+    <div class="closeRow"><h2>📺 興建迎賓牌樓</h2><button class="xbtn" data-close="archwaySheet">✕</button></div>
+    <div class="sheetNote" id="archwayNote">每座 🪙 500000、不限數量。先寫好看板文字，確認後點地圖上的空地放下才扣款；蓋好後文字固定不能改，下一座可以再自訂不同文字。拆除退回 7 成（🪙 350000）。</div>
+    <div class="archPreview" id="archwayPreview">歡迎蒞臨二水！</div>
     <label style="font-weight:800;display:block;margin-top:.6rem">✍️ 看板文字（最多 16 字）
-      <input class="nameInput" id="archwayTextInput" type="text" maxlength="16" placeholder="例如：涂榮宗歡迎您!" /></label>
+      <input class="nameInput" id="archwayTextInput" type="text" maxlength="16" placeholder="例如：歡迎蒞臨二水！" /></label>
     <div class="archCount"><span id="archwayCount">0</span>/16 字</div>
-    <button class="bigbtn" id="btnArchwayOk" style="background:var(--teal);color:#fff">✅ 確認文字，選位置蓋牌樓（🪙 50000）</button>
+    <button class="bigbtn" id="btnArchwayOk" style="background:var(--teal);color:#fff">✅ 確認文字，選位置蓋牌樓（🪙 500000）</button>
     <button class="bigbtn ghost" data-close="archwaySheet">先不要</button>
   </div>
 </div>
@@ -749,7 +788,7 @@ window.addEventListener('error',function(e){ var b=document.getElementById('errB
 /* ================= 版本資訊（集中管理） =================
    ※※※ 每次修正遊戲時，務必同步更新 APP_VERSION 與 APP_UPDATED ※※※
    畫面顯示位置：☰ 系統選單底部的「關於」區（#verText 由 bindUI 依這兩個常數填入）。 */
-const APP_VERSION='v1.12.0'; /* v1.12.0：完成畫面可捲可關＋獎狀精簡即時數字、災害保底頻率、迎賓牌樓 50000 自訂文字不限量、提醒訊息設定 */
+const APP_VERSION='v1.13.0'; /* v1.13.0：靠山邊不可蓋區橘紅邊界線、最近提醒只留 3 則、右側控制鈕加方向平移與隱藏開關、點 HUD 數字看簡短說明、效能改進（像素比上限/陰影範圍跟隨鏡頭/離屏動畫節流/存檔節流/環境量化） */
 const APP_UPDATED='2026-12-15';
 const APP_AUTHOR='涂榮宗';
 const APP_EMAIL='rog1314@gmail.com';
@@ -804,10 +843,10 @@ const TOOLS=[
    use:'種樹、草地與長椅的綠地，分三級：小公園、中央公園（噴泉涼亭）、森林公園（大樹步道）。點公園工具先跳出視窗選等級再點格子放下；選著公園工具點既有公園，可補差價升級改建。是唯一能蓋在山坡上的建築。', fx:'小公園 🪙40：幸福 +4；中央公園 🪙130：幸福 +9；森林公園 🪙280：幸福 +16、客人次 +25/期（幸福為全鎮計算）。', range:'單格；幸福為全鎮計算', tip:'住宅區中間留一格公園，或在山坡上造森林公園景觀都很好看。'},
   {id:'landmark', ic:'🏯', nm:'地標', cost:null, hint:'先從目錄挑一張地標卡，再點格子放下',
    use:'放置二水 56 處專屬模型地標，每處只能蓋一次，先在目錄挑卡再點格子。「松柏嶺受天宮」與「松嶺之星觀景塔」是山上限定地標，只能蓋在松柏嶺山上指定位置（地上有低調的虛線預定地標示）。蓋好後點該地標會跳出景點簡介，視窗裡可以旋轉方向。', fx:'價格依重點性 🪙500–1000（重要地標 900–1000、一般景點 600–850、美食店 500–650），拆除退回 7 成；開場任務的林先生廟、八堡圳取水口、八堡一二圳取水口通水後由林先生自動在合適地點免費蓋好（不用選位置，免費蓋的拆除不退款）。景點：幸福 +2、🧳 客人次 +25/期、🪙 +20/期（鄰道路再 +25 客人次/期）；美食：🪙 +60/期。蓋在接近真實原址，一次 🧳 +50 客人次。', range:'單格；鄰路加成看上下左右四格；山上限定地標只能蓋在指定格', tip:'地標卡上印了價格，效果點卡片右上角 ⓘ 看；先看數字再決定蓋哪一處；選取山上限定地標時，預定地會亮起、鏡頭自動帶你飛過去。'},
-  {id:'archway', ic:'⛩️', nm:'迎賓牌樓', cost:50000, hint:'每座 50000、不限數量：先自訂看板文字，再點空地放下',
-   use:'氣派的大看板迎賓牌樓，不分等級、不限數量。點卡片先跳出自訂文字視窗（預設「你的名字歡迎您!」，最多 16 字，可修改），確認後點任何空建設格放下才扣款；蓋好後看板文字固定不能改，下一座可以再自訂不同文字。',
-   fx:'每座 🪙 50000，可蓋在任何空建設格（山坡也可以，水面不行）；不占 56 處地標進度。拆除退回 7 成（🪙 35000），拆錯可復原且文字保留。',
-   range:'單格大看板；點已蓋好的牌樓可看說明並旋轉方向', tip:'蓋在車站或主幹道旁最有迎賓氣勢；多座可以寫不同歡迎詞，排成迎賓大道。'},
+  {id:'archway', ic:'📺', nm:'迎賓牌樓', cost:500000, hint:'每座 500000、不限數量：先自訂看板文字，再點空地放下',
+   use:'科技現代化的 LED 電子看板迎賓牌樓：深色面板、發光大字、霓虹光條邊框，不分等級、不限數量。點卡片先跳出自訂文字視窗（預設「歡迎蒞臨二水！」，有設名字則是「你的名字歡迎您!」，最多 16 字，可修改，字會自動放大填滿看板），確認後點任何空建設格放下才扣款；蓋好後看板文字固定不能改，下一座可以再自訂不同文字。',
+   fx:'每座 🪙 500000，可蓋在任何空建設格（山坡也可以，水面不行）；不占 56 處地標進度。拆除退回 7 成（🪙 350000），拆錯可復原且文字保留。',
+   range:'單格 LED 電子看板（正反兩面都發光）；點已蓋好的牌樓可看說明並旋轉方向', tip:'蓋在車站或主幹道旁最有迎賓氣勢，晚上發光大字遠遠就看得到；多座可以寫不同歡迎詞，排成迎賓大道。'},
   {id:'cable', ic:'🚠', nm:'二水纜車', cost:2000, hint:'點卡片開興建視窗：車站旁到松嶺之星旁，自動選空地蓋站',
    use:'像日月潭纜車一樣，從二水車站旁的纜車站搭彩色車廂，沿鋼索一路拉到松嶺之星旁邊空地的山頂站，俯瞰整個二水平原。56 處景點全部蓋完會自動觸發正式解鎖，解鎖後才能花 🪙 2000 興建；還沒蓋滿時卡片會顯示還差幾處，不能提前蓋。',
    fx:'興建 🪙 2000（兩端站體＋支柱＋鋼索＋6 台彩色車廂來回載遊客）；每期 🪙 +120、🧳 客人次 +50、幸福 +4。拆除任一站整條纜車一起拆，退回 7 成（🪙 1400）。',
@@ -859,7 +898,7 @@ function lvOf(rec){ if(!rec||!TIERS[rec.t]) return 1;
   const max=TIERS[rec.t].length-1, l=rec.lv;
   return (Number.isInteger(l)&&l>=1&&l<=max)? l : (TIER_DEFAULT[rec.t]||1); }
 function tierOf(rec){ return (rec&&TIERS[rec.t])? TIERS[rec.t][lvOf(rec)] : null; }
-function baseCost(rec){ let c; if(rec.t==='archway') c=(typeof rec.paid==='number')?Math.max(0,Math.min(ARCHWAY_COST,rec.paid)):0; /* 新牌樓 paid=50000 退 35000；舊免費牌坊 paid=0 不退款 */ else if(rec.t==='cable') c=1000; /* 纜車每站 1000、整條 2000（拆除整條退 1400） */ else if(rec.free) c=0; /* 任務免費地標／自動分叉水圳：拆除不退款，避免免費蓋再拆賺錢 */ else if(rec.t==='landmark') c=lmCost(LM_BY_ID[rec.lm]); /* 拆除退款依新價格 70% */ else if(rec.t==='field') c=cropOf(rec).cost; else if(TIERS[rec.t]) c=TIERS[rec.t][lvOf(rec)].cost; else c=(TOOL_BY_ID[rec.t]&&TOOL_BY_ID[rec.t].cost)||0;
+function baseCost(rec){ let c; if(rec.t==='archway') c=(typeof rec.paid==='number')?Math.max(0,Math.min(ARCHWAY_COST,rec.paid)):0; /* 依原 paid 退 7 成：新牌樓 paid=500000 退 350000、舊牌樓 paid=50000 退 35000 不補差價；舊免費牌坊 paid=0 不退款 */ else if(rec.t==='cable') c=1000; /* 纜車每站 1000、整條 2000（拆除整條退 1400） */ else if(rec.free) c=0; /* 任務免費地標／自動分叉水圳：拆除不退款，避免免費蓋再拆賺錢 */ else if(rec.t==='landmark') c=lmCost(LM_BY_ID[rec.lm]); /* 拆除退款依新價格 70% */ else if(rec.t==='field') c=cropOf(rec).cost; else if(TIERS[rec.t]) c=TIERS[rec.t][lvOf(rec)].cost; else c=(TOOL_BY_ID[rec.t]&&TOOL_BY_ID[rec.t].cost)||0;
   if(rec.rail) c+=TOOL_BY_ID.rail.cost; if(rec.road) c+=TOOL_BY_ID.road.cost; if(rec.deck) c+=TOOL_BY_ID[rec.deck].cost||0; return c; }
 /* 地標效果（與 settle()/hearts() 結算公式完全一致） */
 function lmFxText(lm){
@@ -950,11 +989,11 @@ function titleOf(score,c){ c=c||counts(); let ix=0;
     if(score>=t.score&&(!t.check||t.check(c))) ix=i; else break; } /* 逐級判定：指標沒到就停在這一級，不可跳級 */
   return ix; }
 function highestBadge(){ let h=-1; for(const k in badges) if(badges[k]) h=Math.max(h,Number(k)); return h; }
-/* ⛩️ 迎賓牌樓 v1.12：不分等級、不限數量，每座 50000；興建前自訂看板文字（預設名字+歡迎您!，最多 16 字），
+/* 📺 迎賓牌樓 v1.12.1：科技 LED 電子看板，不分等級、不限數量，每座 500000；興建前自訂看板文字（預設「歡迎蒞臨二水！」，有設名字用名字+歡迎您!，最多 16 字），
    蓋好後文字固定存進該格 rec.text 不能改，下一座再自訂；舊免費牌坊載入時轉成新牌樓（文字凍結、拆除不退款避免套利）。 */
-const ARCHWAY_COST=50000, ARCHWAY_TEXT_MAX=16;
+const ARCHWAY_COST=500000, ARCHWAY_TEXT_MAX=16;
 let pendingArchwayText=null; /* 已確認、等待點位置放下的看板文字（放下扣款後清空，下一座重新輸入） */
-function defaultArchwayText(){ return (playerDisplayName()+'歡迎您!').slice(0,ARCHWAY_TEXT_MAX); }
+function defaultArchwayText(){ const nm=(typeof playerName==='string')?playerName.trim():''; return (nm?nm+'歡迎您!':'歡迎蒞臨二水！').slice(0,ARCHWAY_TEXT_MAX); } /* 有設遊戲名字用名字+歡迎您!；未設名用中性範例，不寫製作者名字 */
 function archwayCells(){ const out=[]; for(const k in cells) if(cells[k].t==='archway'){ const q=k.split(',').map(Number); out.push({k,gx:q[0],gz:q[1],rec:cells[k]}); } return out; }
 function archwayCell(){ const a=archwayCells(); return a.length?a[0]:null; } /* 相容舊呼叫：第一座 */
 /* ================= 地標簡介（點已蓋地標跳出的視窗用；依類別撰寫，兩處山上地標另有專文） ================= */
@@ -1032,7 +1071,8 @@ let letters=[], nextLetterPeriod=4, lettersDone=0, letterSeq=0; /* 居民來信 
 let monkeyHelp=0; /* 猴子談判成功後幫忙摘果的剩餘期數 */
 let paused=false;       /* 暫停中：結算（含災害倒數、活動倒數）全部停住（不寫入存檔） */
 let toastMode='all';    /* 🔔 底部提醒：all 全部／important 重要才跳／off 關閉（存存檔，舊存檔預設 all） */
-let msgLog=[];          /* 最近提醒記錄（訊息中心顯示；底部關閉時也記錄，存存檔最多 20 則） */
+let msgLog=[];          /* 最近提醒記錄（訊息中心顯示；底部關閉時也記錄，只留最近 3 則，存存檔） */
+let camCtlOn=true;      /* 🎛️ 右側控制鈕顯示開關（旋轉/縮放/方向平移；隱藏後留 👁️ 小鈕，存存檔） */
 let gridOn=true;        /* 建設格線開關（不透明度 0.28，稍微明顯），偏好存 localStorage 'ershui-grid' */
 try{ gridOn=localStorage.getItem('ershui-grid')!=='off'; }catch(e){}
 const key=(gx,gz)=>gx+','+gz;
@@ -1055,8 +1095,16 @@ function sanitizeLetters(raw){ /* 匯入存檔的來信一律重建：need 白�
     base:Math.max(0,Math.floor(num(l.base,0))), target:Math.max(1,Math.floor(num(l.target,1))),
     coins:Math.max(0,Math.min(10000,Math.floor(num(l.coins,0)))), read:!!l.read,
     created:Math.max(0,Math.floor(num(l.created,0))) })); }
-function buildSaveObject(){ return {v:3,cols:COLS,rows:ROWS,coins,visitors,stars:Math.round(visitors/5),cells,claimed,ended:gameEnded,periods,disasters,evt,evtCd,lastDis:lastDisasterPeriod,clock:envTime,wishHappy,titleIdx,badges,disasterDrag,idleDrag,playerName,linStage,cagePlaced,cageCell,templeBonusClaimed,linTalkIdx,linForkCell,linForkDone,linLegacyDone,letters,nextLetterPeriod,lettersDone,letterSeq,weatherId,weatherLeft,weatherHappy,monkeyHelp,cable,cablePrompted,toastMode,msgLog}; }
-function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(buildSaveObject())); }catch(e){} }
+function buildSaveObject(){ return {v:3,cols:COLS,rows:ROWS,coins,visitors,stars:Math.round(visitors/5),cells,claimed,ended:gameEnded,periods,disasters,evt,evtCd,lastDis:lastDisasterPeriod,clock:envTime,wishHappy,titleIdx,badges,disasterDrag,idleDrag,playerName,linStage,cagePlaced,cageCell,templeBonusClaimed,linTalkIdx,linForkCell,linForkDone,linLegacyDone,letters,nextLetterPeriod,lettersDone,letterSeq,weatherId,weatherLeft,weatherHappy,monkeyHelp,cable,cablePrompted,toastMode,msgLog,camCtlOn}; }
+/* v1.13 效能：存檔節流——連續建設/結算多次呼叫 save() 只合併成 400ms 後寫一次，
+   避免每格都 JSON.stringify 整個城鎮＋寫 localStorage；手動存檔/重新開始走 saveNow 立即寫，
+   切到背景或關頁面時 pagehide/visibilitychange 也會補寫，不遺失進度 */
+let saveTimer=null, saveDirty=false;
+function saveNow(){ saveDirty=false; try{ localStorage.setItem(SAVE_KEY, JSON.stringify(buildSaveObject())); }catch(e){} }
+function save(){ saveDirty=true; if(saveTimer) return;
+  saveTimer=setTimeout(()=>{ saveTimer=null; if(saveDirty) saveNow(); },400); }
+addEventListener('pagehide',()=>{ if(saveDirty) saveNow(); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&saveDirty) saveNow(); });
 function loadSave(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if(!s) return false;
   coins=s.coins; claimed=s.claimed||{}; cells=s.cells||{};
   /* 觀光客人次遷移：新存檔讀 visitors；舊存檔只有舊欄位 stars -> x5 換算成累計人次（與新版每期增量 x5 一致） */
@@ -1125,9 +1173,10 @@ function loadSave(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'nu
     cells[key(cable.bx,cable.bz)]={t:'cable',end:'b',rot:0}; }
   /* v1.12 提醒設定＋訊息記錄（舊存檔無欄位 → 全部顯示、空記錄） */
   toastMode=['all','important','off'].includes(s.toastMode)?s.toastMode:'all';
-  msgLog=Array.isArray(s.msgLog)?s.msgLog.filter(m=>m&&typeof m.msg==='string').slice(-20)
+  camCtlOn=s.camCtlOn!==false; /* v1.13 右側控制鈕開關（舊存檔無欄位 → 顯示） */
+  msgLog=Array.isArray(s.msgLog)?s.msgLog.filter(m=>m&&typeof m.msg==='string').slice(-3) /* v1.13 最近提醒只留最近 3 則，舊存檔多的自動移除 */
     .map(m=>({msg:m.msg.slice(0,180),periods:(typeof m.periods==='number'&&isFinite(m.periods))?Math.max(0,Math.floor(m.periods)):0})):[];
-  /* v1.12 舊迎賓牌坊轉新牌樓：保留位置與方向，文字凍結為當時名字+歡迎您!，paid=0（免費蓋的拆除不退款） */
+  /* v1.12 舊迎賓牌坊轉新牌樓：保留位置與方向，文字凍結為當時預設字，paid=0（免費蓋的拆除不退款）；v1.12.1 漲價後已蓋牌樓保留原 paid、不補差價，拆除依原 paid 退 7 成 */
   for(const k in cells){ const r=cells[k]; if(!r||r.t!=='archway') continue;
     if(typeof r.text!=='string'||!r.text.trim()){ r.text=defaultArchwayText(); dirty=true; }
     r.text=r.text.trim().slice(0,24);
@@ -1179,6 +1228,7 @@ let disasterGroup=null, disasterSprites=[], disasterAnims=[];
 let npcGroup=null, cageGroup=null, weatherGroup=null; /* 林先生 NPC／籠仔篙入口／天氣視覺（獨立群組，不被 critter 重建清掉） */ /* 災害浮動圖示群組（syncDisasterVisuals 重建） */
 let eventFxGroup=null, eventFxAnims=[]; /* 活動場景動畫群組（syncEventFx 依進行中活動重建） */
 let gridGroup=null; /* 可建設區格線（可開關） */
+let noBuildGroup=null, noBuildMats=[]; /* ⛰️ 不可蓋區邊界線（橘紅光邊，格線開關同步濃淡） */
 let walkers=[], farmerAnims=[], beeAnims=[], trains=[], vehicles=[], fieldAnims=[], smokePuffs=[], flowTex=null;
 let sunLight=null, hemiLight=null, ambLight=null, skyCanvas=null, skyTexture=null, waterMat=null, groundBaseColors=null;
 let starPoints=null, moonMesh=null, seasonDecor={}, nightGroup=null, animalGroup=null, passengerGroup=null;
@@ -1256,8 +1306,8 @@ function initScene(){
   scene.background=skyTex; /* 漸層由 updateEnvironment() 依季節/時段重繪 */
   scene.fog=new THREE.Fog(0xd9f0f2, 560, 1150);
   camera=new THREE.PerspectiveCamera(46, innerWidth/innerHeight, 0.5, 2200);
-  renderer=new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true}); /* preserveDrawingBuffer：拍照功能要把畫布存成 PNG */
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer=new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true, powerPreference:'high-performance'}); /* preserveDrawingBuffer：拍照功能要把畫布存成 PNG */
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75)); /* v1.13 效能：像素比上限 2→1.75，高解析手機少畫約 23% 像素，黏土風畫質幾乎無感 */
   renderer.setSize(innerWidth,innerHeight);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.92;
@@ -1332,12 +1382,24 @@ function initScene(){
   preview=new THREE.Mesh(new THREE.BoxGeometry(CELL*0.96,1.6,CELL*0.96), new THREE.MeshBasicMaterial({color:0x37d67a,transparent:true,opacity:0.45,depthWrite:false}));
   preview.visible=false; scene.add(preview);
   updateCamera();
-  addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+  addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setPixelRatio(Math.min(devicePixelRatio,1.75)); renderer.setSize(innerWidth,innerHeight); });
   renderer.setAnimationLoop(animate);
 }
 function updateCamera(){
   const x=camTx+camR*Math.sin(camPhi)*Math.sin(camTheta), y=camR*Math.cos(camPhi), z=camTz+camR*Math.sin(camPhi)*Math.cos(camTheta);
   camera.position.set(x,Math.max(y,10),z); camera.lookAt(camTx,1.5,camTz);
+  /* v1.13 效能：陰影範圍跟隨鏡頭目標（12 單位量化避免陰影抖動），拉近時縮小範圍
+     → 陰影貼圖只畫看得到的區域、陰影更銳利；拉遠全圖時自動放大到原本大小，不缺陰影 */
+  if(sunLight&&sunLight.target){
+    const qx=Math.round(camTx/12)*12, qz=Math.round(camTz/12)*12;
+    if(sunLight.target.position.x!==qx||sunLight.target.position.z!==qz){
+      sunLight.target.position.set(qx,0,qz); sunLight.target.updateMatrixWorld(); }
+    const half=Math.max(90,Math.min(215,camR*0.62));
+    if(Math.abs((sunLight.userData.shadowHalf||0)-half)>12){
+      sunLight.userData.shadowHalf=half;
+      const sc=sunLight.shadow.camera;
+      sc.left=-half; sc.right=half; sc.top=half*0.82; sc.bottom=-half*0.82; sc.updateProjectionMatrix(); }
+  }
 }
 /* ===== 初始相機依螢幕寬高比自動取景 =====
    山頂兩處指定格在地圖東北角（(28,2) x≈94.5,z≈-94.5；(30,3) x≈112.5,z≈-85.5）。
@@ -1419,10 +1481,57 @@ function buildGrid(){
   gridGroup.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.28,depthWrite:false}))); /* 不透明度 0.28：比舊版 0.15 稍微明顯、方便對格，又不搶畫面 */
   gridGroup.visible=gridOn;
   scene.add(gridGroup);
+  buildNoBuildBorder(); /* ⛰️ 靠山邊/溪邊不可蓋區邊界線（與格線一起建一次，之後只調濃淡） */
+}
+/* ===== ⛰️ 不可建造區邊界線 v1.13：平地與陡坡/水域相鄰的格界畫橘紅色光邊（寬色帶＋虛線），
+   可蓋區與不可蓋區一眼區分；貼地形起伏、不擋景。格線開時正常濃度、關時淡一點仍看得到，
+   選建設/拆除工具時再加強。公園與迎賓牌樓可蓋山坡，邊界線是提醒不是封鎖。 ===== */
+function buildNoBuildBorder(){
+  noBuildGroup=new THREE.Group(); noBuildMats=[];
+  const bx=i=>(i-COLS/2)*CELL, bz=j=>(j-ROWS/2)*CELL;
+  const yAt=(x,z)=>Math.max(elev(x,z),WATER_Y)+0.45;
+  const isPlain=(gx,gz)=>gx>=0&&gz>=0&&gx<COLS&&gz<ROWS&&terrainType(gx,gz)==='plain';
+  const edges=[]; /* {x1,z1,x2,z2} 平地↔不可蓋的格界 */
+  for(let gx=0;gx<COLS;gx++) for(let gz=0;gz<ROWS;gz++){
+    if(!isPlain(gx,gz)) continue;
+    if(gx+1<COLS&&!isPlain(gx+1,gz)) edges.push({x1:bx(gx+1),z1:bz(gz),x2:bx(gx+1),z2:bz(gz+1)});   /* 東界 */
+    if(gx-1>=0&&!isPlain(gx-1,gz)) edges.push({x1:bx(gx),z1:bz(gz),x2:bx(gx),z2:bz(gz+1)});         /* 西界 */
+    if(gz+1<ROWS&&!isPlain(gx,gz+1)) edges.push({x1:bx(gx),z1:bz(gz+1),x2:bx(gx+1),z2:bz(gz+1)});   /* 南界 */
+    if(gz-1>=0&&!isPlain(gx,gz-1)) edges.push({x1:bx(gx),z1:bz(gz),x2:bx(gx+1),z2:bz(gz)});         /* 北界 */
+  }
+  const SUB=3, linePts=[], verts=[], idx=[]; let vi=0;
+  for(const e of edges){
+    const dx=e.x2-e.x1, dz=e.z2-e.z1, L=Math.hypot(dx,dz)||1, px=-dz/L*0.42, pz=dx/L*0.42; /* 色帶半寬 */
+    let prev=null;
+    for(let i=0;i<=SUB;i++){ const t=i/SUB, x=e.x1+dx*t, z=e.z1+dz*t, y=yAt(x,z);
+      if(prev) linePts.push(prev.x,prev.y+0.06,prev.z, x,y+0.06,z);
+      verts.push(x-px,y,z-pz, x+px,y,z+pz);
+      if(i>0){ const a=vi+(i-1)*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); }
+      prev={x,y,z}; }
+    vi+=(SUB+1)*2;
+  }
+  const bandGeo=new THREE.BufferGeometry();
+  bandGeo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3)); bandGeo.setIndex(idx);
+  const bandMat=new THREE.MeshBasicMaterial({color:0xff5a2e,transparent:true,opacity:0.38,side:THREE.DoubleSide,depthWrite:false});
+  const band=new THREE.Mesh(bandGeo,bandMat); band.renderOrder=3; noBuildGroup.add(band);
+  const lineGeo=new THREE.BufferGeometry();
+  lineGeo.setAttribute('position',new THREE.Float32BufferAttribute(linePts,3));
+  const lineMat=new THREE.LineDashedMaterial({color:0xff3d00,transparent:true,opacity:0.95,dashSize:1.6,gapSize:0.9,depthWrite:false});
+  const line=new THREE.LineSegments(lineGeo,lineMat); line.computeLineDistances(); line.renderOrder=4; noBuildGroup.add(line);
+  noBuildMats=[{m:bandMat,base:0.38,max:0.62},{m:lineMat,base:0.95,max:1}];
+  scene.add(noBuildGroup);
+  updateNoBuildBorder();
+}
+function updateNoBuildBorder(){ /* 格線開關同步濃淡；選建設/拆除工具時更明顯（不閃爍、只調不透明度） */
+  if(!noBuildGroup) return;
+  const building=(typeof tool!=='undefined'&&tool&&tool!=='hand');
+  const f=(gridOn?1:0.45)*(building?1.4:1);
+  noBuildMats.forEach(o=>{ o.m.opacity=Math.min(o.max,o.base*f); });
 }
 function setGridOn(v){ gridOn=v;
   try{ localStorage.setItem('ershui-grid',v?'on':'off'); }catch(e){}
   if(gridGroup) gridGroup.visible=v;
+  updateNoBuildBorder(); /* 不可蓋區邊界線跟著格線開關變濃淡（關格線仍淡顯，不消失） */
   const s=document.getElementById('sysGridState'); if(s) s.textContent=v?'開':'關';
 }
 let siteMarkers={}; /* lmId -> {g, inner, ring, beam, pin, label, ph} */
@@ -1516,8 +1625,9 @@ function updateSiteMarkers(){ /* 已落成 → 標示消失；正被選取 → �
     mk.hlG.visible=mk.hl;
   }
 }
-let lastFrameT=0;
+let lastFrameT=0, frameNo=0;
 function animate(){
+  frameNo++;
   const t=(Date.now()-clockStart)/1000;
   const dt=Math.min(0.05, t-(lastFrameT||t)); lastFrameT=t;
   if(!paused) envTime+=dt; /* 四季與日夜推進（暫停時停住） */
@@ -1563,15 +1673,19 @@ function animate(){
     b.sp.material.opacity=p<0.18? p/0.18 : (p>0.75? Math.max(0,(1-p)/0.25) : 1);
     b.sp.position.y=2.55+Math.sin(Math.min(1,p)*Math.PI)*0.22;
     if(b.life>=b.max){ if(b.sp.parent) b.sp.parent.remove(b.sp); bubbles.splice(i,1); } }
-  peopleList.forEach((p,i)=>{ p.position.y=p.userData.y0+Math.abs(Math.sin(t*2.4+i))*0.35; });
-  duckList.forEach((d,i)=>{ d.position.y=d.userData.y0+Math.sin(t*1.8+i*1.7)*0.18;
+  /* v1.13 效能 LOD：離鏡頭目標遠（畫面外）的居民/鴨子/田地/農夫/蜜蜂每 3 幀才更新一次位置，
+     拉近建設時省下大量每幀運算；拉遠全圖時範圍涵蓋全地圖，不節流、畫面不變 */
+  const visR=camR*1.1+60, visR2=visR*visR;
+  const farSkip=(x,z)=>{ if(frameNo%3===0) return false; const dx=x-camTx,dz=z-camTz; return dx*dx+dz*dz>visR2; };
+  peopleList.forEach((p,i)=>{ if(farSkip(p.position.x,p.position.z)) return; p.position.y=p.userData.y0+Math.abs(Math.sin(t*2.4+i))*0.35; });
+  duckList.forEach((d,i)=>{ if(farSkip(d.position.x,d.position.z)) return; d.position.y=d.userData.y0+Math.sin(t*1.8+i*1.7)*0.18;
     if(d.userData.x0!==undefined){ d.position.x=d.userData.x0+Math.sin(t*0.35+i*2.1)*1.6; d.position.z=d.userData.z0+Math.cos(t*0.28+i*1.7)*1.1;
       d.rotation.y=Math.atan2(Math.cos(t*0.35+i*2.1),-Math.sin(t*0.28+i*1.7)); } });
   if(flowTex) flowTex.offset.x=(t*0.45)%1; /* 有水的水圳：貼圖流動 */
   /* 作物成長週期（全域同步 24 秒）：幼苗→成長→成熟→採收 */
   const cyc=((t%GROW_CYCLE)+GROW_CYCLE)%GROW_CYCLE, phase=cyc/GROW_CYCLE, harvest=phase>0.88;
   fieldAnims=fieldAnims.filter(f=>isAttached(f.veg));
-  fieldAnims.forEach(f=>{
+  fieldAnims.forEach(f=>{ const fp=f.veg.parent; if(fp&&farSkip(fp.position.x,fp.position.z)) return;
     let gF; /* 成長倍率：0.3 幼苗 → 1 成熟；採收期短暫降到 0.22（割掉重長） */
     if(harvest) gF=0.22+0.1*Math.sin((phase-0.88)/0.12*Math.PI);
     else { const p=phase/0.88; gF=0.3+0.7*(p*p*(3-2*p)); }
@@ -1583,12 +1697,13 @@ function animate(){
   });
   /* 農夫：平常鋤地，採收期改揮鐮＋提籃出現（已拆除的自動修剪） */
   farmerAnims=farmerAnims.filter(f=>isAttached(f.g));
-  farmerAnims.forEach(f=>{
+  farmerAnims.forEach(f=>{ const fp=f.g.parent; if(fp&&farSkip(fp.position.x,fp.position.z)) return;
     if(harvest){ f.g.rotation.x=0.34+0.34*Math.sin(t*5.2+f.ph); if(f.basket) f.basket.visible=true; }
     else { f.g.rotation.x=0.18+0.30*(0.5+0.5*Math.sin(t*1.7+f.ph)); if(f.basket) f.basket.visible=false; }
   });
   beeAnims=beeAnims.filter(b=>isAttached(b.g));
-  beeAnims.forEach((b,i)=>{ const act=b.honey? (0.5+phase*1.3) : 1; /* 蜂蜜田：越接近採收蜜蜂越忙 */
+  beeAnims.forEach((b,i)=>{ const bp=b.g.parent; if(bp&&farSkip(bp.position.x+b.cx,bp.position.z+b.cz)) return;
+    const act=b.honey? (0.5+phase*1.3) : 1; /* 蜂蜜田：越接近採收蜜蜂越忙 */
     const a=t*2.2*act+b.ph, rr=1.6*(b.honey?(0.7+phase*0.7):1);
     b.g.position.set(b.cx+Math.cos(a)*rr, b.cy+0.5+Math.sin(t*3.1+i)*0.25, b.cz+Math.sin(a)*rr); });
   /* 居民／遊客沿道路網行走 */
@@ -6416,59 +6531,87 @@ function basePlaque(text,color){
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*100/512), new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
   return m;
 }
-function archwaySign(text){ /* 大看板牌面：自訂文字單行大字、高對比，依字數自動縮放不溢出（正反兩面各一張，背面不鏡像） */
-  const cv=document.createElement('canvas'); cv.width=1600; cv.height=460; const ctx=cv.getContext('2d');
-  ctx.fillStyle='#fff6df'; ctx.beginPath(); ctx.roundRect(8,8,1584,444,46); ctx.fill();
-  ctx.strokeStyle='#b23a2e'; ctx.lineWidth=20; ctx.stroke();
-  ctx.strokeStyle='#d9a441'; ctx.lineWidth=5; ctx.beginPath(); ctx.roundRect(48,48,1504,364,34); ctx.stroke();
-  ctx.fillStyle='#d9a441';
-  [[92,92],[1508,92],[92,368],[1508,368]].forEach(([cx,cy])=>{ ctx.beginPath(); ctx.arc(cx,cy,13,0,Math.PI*2); ctx.fill(); });
-  const txt=(text||'').trim()||'歡迎您!';
+function archwaySign(text){ /* LED 電子看板牌面：深色面板＋霓虹邊框＋發光大字，依字數自動縮放填滿看板（正反兩面各一張，背面不鏡像） */
+  const cv=document.createElement('canvas'); cv.width=2048; cv.height=640; const ctx=cv.getContext('2d');
+  const bg=ctx.createLinearGradient(0,0,0,640); bg.addColorStop(0,'#0a2438'); bg.addColorStop(0.55,'#071a2c'); bg.addColorStop(1,'#050f1e');
+  ctx.fillStyle=bg; ctx.beginPath(); ctx.roundRect(4,4,2040,632,44); ctx.fill();
+  ctx.fillStyle='rgba(125,211,252,.10)'; /* LED 燈珠點陣 */
+  for(let dx=40;dx<2048;dx+=36) for(let dy=40;dy<640;dy+=36){ ctx.beginPath(); ctx.arc(dx,dy,3.2,0,Math.PI*2); ctx.fill(); }
+  ctx.shadowColor='#22d3ee'; ctx.shadowBlur=30; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=15;
+  ctx.beginPath(); ctx.roundRect(24,24,2000,592,40); ctx.stroke();
+  ctx.shadowColor='#f472b6'; ctx.shadowBlur=16; ctx.strokeStyle='rgba(244,114,182,.9)'; ctx.lineWidth=5;
+  ctx.beginPath(); ctx.roundRect(56,56,1936,528,30); ctx.stroke();
+  ctx.shadowBlur=0;
+  [[92,92,'#fbbf24'],[1956,92,'#22d3ee'],[92,548,'#22d3ee'],[1956,548,'#fbbf24']].forEach(([cx,cy,cc])=>{
+    ctx.fillStyle=cc; ctx.shadowColor=cc; ctx.shadowBlur=18;
+    ctx.beginPath(); ctx.arc(cx,cy,13,0,Math.PI*2); ctx.fill(); });
+  ctx.shadowBlur=0;
+  const txt=(text||'').trim()||'歡迎蒞臨二水！';
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  let fs=210; ctx.font='900 '+fs+'px "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
-  while(ctx.measureText(txt).width>1380&&fs>54){ fs-=6; ctx.font='900 '+fs+'px "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif'; }
-  ctx.fillStyle='rgba(217,164,65,.35)'; ctx.fillText(txt,804,238);
-  ctx.fillStyle='#173f3a'; ctx.fillText(txt,800,230);
-  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
-  return new THREE.Mesh(new THREE.PlaneGeometry(10.9,10.9*460/1600),
+  try{ ctx.letterSpacing='4px'; }catch(e){}
+  let fs=408; const setF=()=>{ ctx.font='900 '+fs+'px "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif'; };
+  setF(); while(ctx.measureText(txt).width>1840&&fs>60){ fs-=6; setF(); }
+  const tg=ctx.createLinearGradient(0,320-fs/2,0,320+fs/2);
+  tg.addColorStop(0,'#ffffff'); tg.addColorStop(0.55,'#cffafe'); tg.addColorStop(1,'#67e8f9');
+  ctx.fillStyle=tg; ctx.shadowColor='#22d3ee'; ctx.shadowBlur=38;
+  ctx.fillText(txt,1024,326); ctx.fillText(txt,1024,326); /* 疊兩次加強霓虹光暈 */
+  ctx.shadowBlur=0;
+  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+  return new THREE.Mesh(new THREE.PlaneGeometry(13.0,13.0*640/2048),
     new THREE.MeshBasicMaterial({map:tex,transparent:true}));
 }
-function buildArchway(rec,gx,gz){ /* ⛩️ 迎賓牌樓 v1.12：統一造型、大看板、紅柱金頂雙層屋簷＋燈籠花叢（不分等級） */
+function buildArchway(rec,gx,gz){ /* 📺 迎賓牌樓 v1.12.1：科技 LED 電子看板——金屬雙柱＋大面積深色發光面板＋霓虹光條/跑馬燈珠（不分等級） */
   const y=cellY(gx,gz);
   const g=new THREE.Group();
-  cyl(4.7,5.0,0.34,0xf7ead2,0,y+0.17,0,g,28); /* 粉彩基座 */
-  cyl(4.35,4.35,0.1,0xb23a2e,0,y+0.36,0,g,28);
-  box(6.4,0.28,2.2,0xe8dcc4,0,y+0.48,2.9,g); /* 迎賓階梯 */
-  box(5.2,0.28,1.5,0xf3e8d2,0,y+0.72,2.55,g);
-  for(let i=0;i<8;i++){ const a=i/8*Math.PI*2+hash2(gx,gz)*1.3;
-    sph(0.19,[0xff8fa3,0xffd94d,0xffffff][i%3],Math.cos(a)*4.15,y+0.52,Math.sin(a)*4.15,g); }
-  [-5.85,5.85].forEach(x=>{ /* 紅柱＋石座＋金柱頭（柱身在看板兩側外，正反面文字都不被遮） */
-    box(1.35,0.65,1.35,0xd9c8a8,x,y+0.72,0,g);
-    cyl(0.46,0.54,6.1,0xb23a2e,x,y+3.95,0,g,16);
-    cyl(0.68,0.58,0.42,0xd9a441,x,y+7.05,0,g,16);
-    sph(0.42,0xffe9a8,x,y+7.55,0,g);
-    box(0.9,2.0,0.24,0x173f3a,x,y+1.95,0.58,g); /* 柱聯深綠牌（看板下方，不遮字） */
-    box(0.62,1.7,0.1,0xfff6df,x,y+1.95,0.72,g);
+  const metal=new THREE.MeshStandardMaterial({color:0x9db4c6,roughness:0.32,metalness:0.75});
+  const darkMetal=new THREE.MeshStandardMaterial({color:0x2b3a4a,roughness:0.38,metalness:0.7});
+  const panelMat=new THREE.MeshStandardMaterial({color:0x101c2a,roughness:0.3,metalness:0.55});
+  const glowCyan=new THREE.MeshBasicMaterial({color:0x22d3ee});
+  const glowPink=new THREE.MeshBasicMaterial({color:0xf472b6});
+  const glowAmber=new THREE.MeshBasicMaterial({color:0xfbbf24});
+  const noShadow=m=>{ m.castShadow=false; m.receiveShadow=false; return m; };
+  cyl(4.9,5.25,0.34,0xdfe9f2,0,y+0.17,0,g,32); /* 淺色圓形基座，融進粘土小鎮 */
+  cyl(4.35,4.35,0.12,0x3d5875,0,y+0.38,0,g,32);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(4.62,0.09,10,56),glowCyan);
+  ring.rotation.x=Math.PI/2; ring.position.set(0,y+0.42,0); noShadow(ring); g.add(ring); /* 地面霓虹光圈 */
+  [-5.35,5.35].forEach(x=>{ /* 現代金屬支柱＋前後發光光條 */
+    box(1.55,0.55,1.55,darkMetal,x,y+0.6,0,g);
+    cyl(0.42,0.54,8.9,metal,x,y+4.95,0,g,20); /* 柱頂高出面板，琥珀燈球在看板上方 */
+    cyl(0.62,0.62,0.36,darkMetal,x,y+1.25,0,g,20);
+    noShadow(box(0.15,7.4,0.1,glowCyan,x,y+4.9,0.48,g));
+    noShadow(box(0.15,7.4,0.1,glowCyan,x,y+4.9,-0.48,g));
+    noShadow(sph(0.22,glowAmber,x,y+9.62,0,g));
   });
-  box(11.5,0.62,1.65,0x8c2b1e,0,y+7.05,0,g); /* 主樑 */
-  box(12.3,0.38,3.0,0x1f5c55,0,y+7.62,0,g); /* 下層深綠瓦頂 */
-  box(12.7,0.24,0.55,0xd9a441,0,y+7.9,0,g);
-  box(8.6,0.55,1.35,0xb23a2e,0,y+8.2,0,g);
-  box(9.4,0.34,2.45,0x1f5c55,0,y+8.68,0,g); /* 上層瓦頂 */
-  box(9.8,0.22,0.5,0xd9a441,0,y+8.94,0,g);
-  sph(0.52,0xe2574c,0,y+9.45,0,g); sph(0.3,0xffe9a8,0,y+9.95,0,g); /* 屋脊寶珠 */
-  [-5.9,5.9].forEach(x=>{ const e=box(1.5,0.3,2.7,0x1f5c55,x,y+7.95,0,g); e.rotation.z=(x<0?-1:1)*0.32; }); /* 翹簷 */
-  box(11.3,3.45,0.36,0x8c2b1e,0,y+4.85,0,g); /* 大看板背板（在柱身前方，文字完整可讀） */
-  const signF=archwaySign(rec.text); signF.position.set(0,y+4.85,0.21); g.add(signF);
-  const signB=archwaySign(rec.text); signB.position.set(0,y+4.85,-0.21); signB.rotation.y=Math.PI; g.add(signB);
-  [-6.15,6.15].forEach(x=>{ /* 紅燈籠（看板外側，不遮字） */
-    cyl(0.05,0.05,0.75,0xd9a441,x,y+6.45,0.75,g,6);
-    sph(0.5,0xe2574c,x,y+5.75,0.75,g).scale.y=1.18;
-    cyl(0.19,0.19,0.2,0xd9a441,x,y+6.32,0.75,g,8);
-    cyl(0.05,0.05,0.55,0xd9a441,x,y+5.0,0.75,g,6);
+  box(11.5,0.42,0.52,darkMetal,0,y+3.6,0,g); /* 看板下橫樑＋斜撐桁架 */
+  [-2.9,2.9].forEach(x=>{ const d=box(3.6,0.2,0.24,metal,x,y+2.75,0,g); d.rotation.z=(x<0?1:-1)*0.52; });
+  [-4.5,0,4.5].forEach(x=>box(0.22,0.75,0.3,metal,x,y+3.95,0,g));
+  const py=y+6.4; /* LED 面板本體（加大：寬 13.7、高 4.75，字遠看可讀） */
+  box(13.7,4.75,1.15,panelMat,0,py,0,g); /* 面板加厚，牌面在支柱前方，首尾字不被柱身擋住 */
+  const signF=archwaySign(rec.text); signF.position.set(0,py,0.60); g.add(signF);
+  const signB=archwaySign(rec.text); signB.position.set(0,py,-0.60); signB.rotation.y=Math.PI; g.add(signB);
+  [0.64,-0.64].forEach(z=>{ /* 面板四邊霓虹光條＋四角粉紅節點（正反兩面） */
+    noShadow(box(13.9,0.17,0.17,glowCyan,0,py+2.44,z,g));
+    noShadow(box(13.9,0.17,0.17,glowCyan,0,py-2.44,z,g));
+    noShadow(box(0.17,5.0,0.17,glowCyan,-6.92,py,z,g));
+    noShadow(box(0.17,5.0,0.17,glowCyan,6.92,py,z,g));
+    [[-6.92,2.44],[6.92,2.44],[-6.92,-2.44],[6.92,-2.44]].forEach(([cx,cy])=>noShadow(sph(0.25,glowPink,cx,py+cy,z,g)));
   });
-  [-3.9,3.9].forEach(x=>{ sph(0.62,0xff8fa3,x,y+0.95,2.9,g); sph(0.5,0x7ec850,x,y+0.68,3.45,g);
-    sph(0.34,0xffd94d,x+(x<0?0.75:-0.75),y+0.82,3.2,g); }); /* 門前花叢 */
+  const bulbGeo=new THREE.SphereGeometry(0.13,10,8), bulbMats=[glowCyan,glowPink,glowAmber];
+  [0.74,-0.74].forEach(z=>{ for(let i=0;i<13;i++){ const bx=-6.3+i*1.05; /* 跑馬燈珠：上下兩排三色交替 */
+    [py+2.44,py-2.44].forEach(by=>{ const b=new THREE.Mesh(bulbGeo,bulbMats[i%3]);
+      b.position.set(bx,by,z); noShadow(b); g.add(b); }); } });
+  [-2.2,2.2].forEach(x=>box(0.18,0.55,0.18,metal,x,y+9.05,0,g)); /* 頂部投光燈桿＋琥珀光條＋粉紅信標 */
+  box(5.8,0.24,0.52,darkMetal,0,y+9.38,0,g);
+  noShadow(box(5.4,0.1,0.12,glowAmber,0,y+9.24,0.28,g));
+  noShadow(box(5.4,0.1,0.12,glowAmber,0,y+9.24,-0.28,g));
+  cyl(0.05,0.05,0.4,metal,0,y+9.68,0,g,8);
+  noShadow(sph(0.27,glowPink,0,y+10.02,0,g));
+  [-3.6,3.6].forEach(x=>{ [2.95,-2.95].forEach(z=>{ /* 前後粉彩花槽，柔和科技感 */
+    box(3.3,0.62,1.05,0xf3e8d2,x,y+0.66,z,g);
+    sph(0.55,0x7ec850,x-0.9,y+1.12,z,g); sph(0.48,0xff8fa3,x+0.15,y+1.2,z,g); sph(0.42,0xffd94d,x+1.05,y+1.08,z,g);
+    noShadow(sph(0.11,glowCyan,x-1.45,y+1.0,z+(z>0?0.55:-0.55),g));
+    noShadow(sph(0.11,glowPink,x+1.45,y+1.0,z+(z>0?0.55:-0.55),g));
+  }); });
   return g;
 }
 function buildModel(rec,gx,gz){
@@ -7306,13 +7449,13 @@ function toastPri(msg,opts){ if(opts&&opts.pri) return opts.pri;
   return 'normal'; }
 function toastIsImportant(item){ return item.pri==='high'||!!item.action; } /* 重要：災害/任務/升級等 high＋拆除復原按鈕 */
 function renderMsgLog(){ const el=document.getElementById('msgLogList'); if(!el) return;
-  el.innerHTML=msgLog.length? msgLog.slice().reverse().map(m=>
+  el.innerHTML=msgLog.length? msgLog.slice(-3).reverse().map(m=> /* 只顯示最近 3 則 */
     '<div class="qitem"><span class="st">🔔</span><div>'+escHtml(m.msg)
     +'<br><span style="color:var(--ink2);font-size:.82rem">第 '+m.periods+' 期</span></div></div>').join('')
     : '<div class="qitem"><span class="st">🔔</span><div><b>還沒有提醒記錄</b><br><span style="color:var(--ink2)">任務完成、災害與建設提示會記錄在這裡。</span></div></div>'; }
 function logToast(msg){ const last=msgLog[msgLog.length-1];
   if(last&&last.msg===msg&&last.periods===periods) return;
-  msgLog.push({msg:String(msg).slice(0,180),periods}); if(msgLog.length>20) msgLog=msgLog.slice(-20);
+  msgLog.push({msg:String(msg).slice(0,180),periods}); if(msgLog.length>3) msgLog=msgLog.slice(-3); /* 只留最近 3 則，舊的自動移除 */
   renderMsgLog(); }
 const TOAST_MODE_TXT={all:'目前：全部顯示。重要才跳只顯示災害警報、任務完成、升級與拆除復原；關閉則底部不跳訊息（災害橫幅與 📩 訊息中心仍會記錄）。設定會存檔。',
   important:'目前：重要才跳（災害警報、任務完成、升級、拆除復原）。其他提示不跳出，但會記錄在 📩 訊息中心「最近提醒」。設定會存檔。',
@@ -7327,6 +7470,47 @@ function setToastMode(mode,announce){ if(!['all','important','off'].includes(mod
     if(toastShowing&&!toastIsImportant(toastShowing)) dismissToast(); }
   syncToastModeUI(); save();
   if(announce&&mode==='all') toast('🔔 底部提醒已改為全部顯示'); }
+/* ================= 🎛️ 右側控制鈕開關＋方向平移 v1.13 ================= */
+function setCamCtlOn(v,announce){ camCtlOn=!!v;
+  const ctl=document.getElementById('camCtl'), tg=document.getElementById('camToggle');
+  if(ctl) ctl.classList.toggle('hiddenCtl',!camCtlOn);
+  if(tg){ tg.textContent=camCtlOn?'👁️':'🎛️';
+    tg.setAttribute('aria-label',camCtlOn?'隱藏右側控制鈕':'顯示右側控制鈕');
+    tg.setAttribute('aria-expanded',camCtlOn?'true':'false'); }
+  const st=document.getElementById('sysCamCtlState'); if(st) st.textContent=camCtlOn?'顯示':'隱藏';
+  if(announce){ save(); toast(camCtlOn?'🎛️ 右側控制鈕已顯示（旋轉／縮放／方向平移）':'🎛️ 右側控制鈕已隱藏，點右側 🎛️ 小鈕或到系統選單可再打開'); } }
+function panStep(sx,sy){ /* 方向鍵平移一步：sx 右+、sy 下+（螢幕方向），步距隨鏡頭距離縮放，拉近時步子小 */
+  camAnim=null;
+  const step=Math.max(6,camR*0.09);
+  const fx=-Math.sin(camTheta), fz=-Math.cos(camTheta); /* 相機前方向（水平，螢幕上方） */
+  const rx=Math.cos(camTheta), rz=-Math.sin(camTheta);  /* 相機右方向（水平，螢幕右方） */
+  camTx+=(rx*sx-fx*sy)*step; camTz+=(rz*sx-fz*sy)*step;
+  clampCamTarget(); updateCamera(); }
+function bindHoldPan(id,sx,sy){ /* 點一下移一步，長按連續移動（放開/滑出/取消即停） */
+  const b=document.getElementById(id); if(!b) return;
+  let delayT=null, repT=null;
+  const stop=()=>{ clearTimeout(delayT); clearInterval(repT); delayT=repT=null; };
+  b.addEventListener('pointerdown',e=>{ e.preventDefault(); stop(); panStep(sx,sy);
+    delayT=setTimeout(()=>{ repT=setInterval(()=>panStep(sx,sy),90); },380); });
+  ['pointerup','pointerleave','pointercancel','contextmenu'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); panStep(sx,sy); } });
+}
+/* ================= 👆 點 HUD 數字看簡短說明 v1.13 ================= */
+const HUD_INFO={
+  coins:{t:'🪙 金幣',b:()=> '目前 <b>'+fmtNum(coins)+'</b> 枚。建設、升級、辦慶典都要花金幣；田地、商店、地標與纜車每期（30 秒）結算收入，完成任務與居民來信也有獎勵。'},
+  pop:{t:'🧑‍🤝‍🧑 人口',b:()=>{ const c=counts(); return '目前 <b>'+c.pop+'</b> 人，來自 '+c.house+' 間住宅（平房 +4、樓房 +10、大樓 +24）。人口越多，街道上散步的居民越多，評分也越高。'; }},
+  hearts:{t:'💗 幸福',b:()=>{ const c=counts(); return '目前 <b>'+hearts(c)+'</b>／100。蓋公園、學校、景點地標與辦慶典會上升；災害放著不修、太久沒建設會下降。幸福影響居民心情與稱號評分。'; }},
+  visitors:{t:'🧳 觀光客人次',b:()=> '累計 <b>'+fmtNum(visitors)+'</b> 人次，只增不減。景點地標、商店、公園、學校、慶典、火車旅客與迎賓牌樓都會增加；客人次越高，背相機的遊客越多。'},
+  lm:{t:'🏯 景點進度',b:()=>{ const c=counts(); return '已落成 <b>'+c.landmark+'／'+LANDMARKS.length+'</b> 處。從「🏗️ 建設 → 🏯 地標」選地標蓋在平地上（受天宮與松嶺之星只能蓋山頂指定位置）；56 處全蓋完會解鎖二水纜車。'; }},
+};
+let hudInfoKey=null;
+function showHudInfo(k){ const d=HUD_INFO[k]; if(!d) return;
+  hudInfoKey=k;
+  document.getElementById('hudInfoTitle').textContent=d.t;
+  document.getElementById('hudInfoBody').innerHTML=d.b();
+  document.getElementById('hudInfo').classList.add('show'); }
+function hideHudInfo(){ hudInfoKey=null;
+  const el=document.getElementById('hudInfo'); if(el) el.classList.remove('show'); }
 function toast(msg,opts){ opts=opts||{};
   const pri=toastPri(String(msg),opts);
   const item={msg:String(msg),pri,action:opts.action||null,
@@ -7537,7 +7721,7 @@ function placeAt(gx,gz,silent){
     const exL=cells[dk]; if(exL&&exL.t==='landmark'){ openLmInfo(gx,gz); return; }
     if(exL&&exL.t==='archway'){ openArchwayInfo(gx,gz); return; } }
   if(t==='landmark'&&!pendingLm){ openSheet('lmSheet'); return; }
-  /* 迎賓牌樓不限數量、不分等級：文字已在興建視窗確認（pendingArchwayText），點空地放下才扣 50000 */
+  /* 迎賓牌樓不限數量、不分等級：文字已在興建視窗確認（pendingArchwayText），點空地放下才扣 500000 */
   if(t==='field'){ /* 點既有田地＝跳出視窗改種（格狀卡片選作物，只補差價） */
     const ex=cells[key(gx,gz)];
     if(ex&&ex.t==='field'&&!ex.deck&&!ex.rail&&!ex.road){ openCropSheet('change',{gx,gz}); return; }
@@ -7596,7 +7780,7 @@ function placeAt(gx,gz,silent){
     else toast('🏯 地標「'+lm.name+'」落成！'+(neighborType(gx,gz,'road')?'':'（旁邊還沒有道路，旅客比較走不到，記得鋪路連過來）'));
     pendingLm=null; renderLmGrid(); updateToolHint();
   }
-  if(t==='archway'){ toast('⛩️ 迎賓牌樓落成！看板寫著「'+rec.text+'」（🪙 -'+ARCHWAY_COST+'），文字固定不能改；下一座可再自訂不同文字'); pendingArchwayText=null; }
+  if(t==='archway'){ toast('📺 迎賓牌樓落成！看板寫著「'+rec.text+'」（🪙 -'+ARCHWAY_COST+'），文字固定不能改；下一座可再自訂不同文字'); pendingArchwayText=null; }
   markAction();
   afterChange();
   /* 單格建設（住宅/商店/學校/公園/田地/地標）蓋完一個就自動切回觀看；路網（道路/鐵路/水圳）可連續蓋不切換。
@@ -8179,7 +8363,7 @@ function updateMainBar(){ /* 主選單高亮：觀看／拆除看目前工具，
   });
 }
 function toolCardCost(t){
-  if(t.id==='archway') return '🪙 '+ARCHWAY_COST; /* 不限數量，每座 50000 */
+  if(t.id==='archway') return '🪙 '+ARCHWAY_COST; /* 不限數量，每座 500000 */
   if(t.id==='field') return '🪙 '+CROPS[curCrop].cost+' 起';
   if(TIERS[t.id]) return '🪙 '+TIERS[t.id][curTier[t.id]].cost+' 起';
   if(t.id==='landmark') return (linStage===2||linStage===4)?'🎁 任務地標免費':'🪙 500–1000';
@@ -8221,10 +8405,10 @@ function updateArchwayPreview(){ const inp=document.getElementById('archwayTextI
   if(btn){ const cant=coins<ARCHWAY_COST; btn.disabled=cant; btn.style.opacity=cant?0.5:1;
     btn.textContent=cant?('🪙 金幣不夠：需要 '+ARCHWAY_COST+'，目前 '+fmtNum(coins)+'，還差 '+fmtNum(ARCHWAY_COST-coins))
       :'✅ 確認文字，選位置蓋牌樓（🪙 '+ARCHWAY_COST+'）'; } }
-function openArchwaySheet(){ /* 每座都重新跳輸入：預設名字+歡迎您!，可改成不同文字 */
+function openArchwaySheet(){ /* 每座都重新跳輸入：預設中性範例或名字+歡迎您!，可改成不同文字 */
   const inp=document.getElementById('archwayTextInput');
   inp.value=defaultArchwayText();
-  document.getElementById('archwayNote').textContent='每座 🪙 '+ARCHWAY_COST+'、不限數量（目前已蓋 '+counts().archway+' 座）。先寫好看板文字，確認後點地圖上的空地放下才扣款；蓋好後文字固定不能改，下一座可以再自訂不同文字。拆除退回 7 成（🪙 35000）。';
+  document.getElementById('archwayNote').textContent='每座 🪙 '+ARCHWAY_COST+'、不限數量（目前已蓋 '+counts().archway+' 座）。先寫好看板文字，確認後點地圖上的空地放下才扣款；蓋好後文字固定不能改，下一座可以再自訂不同文字。拆除退回 7 成（🪙 350000）。';
   updateArchwayPreview(); openSheet('archwaySheet');
   setTimeout(()=>{ try{ inp.focus(); inp.select(); }catch(e){} },80); }
 function confirmArchwayText(){ const inp=document.getElementById('archwayTextInput');
@@ -8232,12 +8416,12 @@ function confirmArchwayText(){ const inp=document.getElementById('archwayTextInp
   if(!txt){ toast('✍️ 請先輸入看板文字（預設是「'+defaultArchwayText()+'」）'); inp.focus(); return; }
   if(coins<ARCHWAY_COST){ toast('🪙 金幣不夠！興建迎賓牌樓要 '+ARCHWAY_COST+'，目前 '+fmtNum(coins)+'，還差 '+fmtNum(ARCHWAY_COST-coins)); return; }
   pendingArchwayText=txt; closeSheet('archwaySheet'); setTool('archway');
-  toast('⛩️ 看板文字「'+txt+'」確認！點任何空建設格放下牌樓，放下才扣 🪙 '+ARCHWAY_COST); }
+  toast('📺 看板文字「'+txt+'」確認！點任何空建設格放下牌樓，放下才扣 🪙 '+ARCHWAY_COST); }
 function setTab(tab){ if(tab) openMenuSheet(tab); else { curTab=null; updateMainBar(); } }
 /* ---- v1.9 常駐「目前工具」標籤：選工具後上方小標籤顯示工具＋一句操作提示，切回觀看消失，可 ✕ 關閉 ---- */
 const TOOL_BADGE_HINT={road:'拖曳鋪設，會自動接合',rail:'拖曳鋪設，會自動接軌',canal:'拖曳往溪邊亮起的取水口接',
   field:'點格子種下',house:'點格子蓋下',shop:'點格子蓋下',school:'點格子蓋下',park:'點格子蓋下',
-  landmark:'點格子放下',archway:'點空地放下牌樓（🪙 50000）',cable:'開興建視窗',bulldoze:'點建築拆除，拆錯可復原'};
+  landmark:'點格子放下',archway:'點空地放下牌樓（🪙 500000）',cable:'開興建視窗',bulldoze:'點建築拆除，拆錯可復原'};
 let toolBadgeDismissed='';
 function toolBadgeKey(){ return tool+'|'+(pendingLm||'')+'|'+curCrop+'|'+(TIERS[tool]?curTier[tool]:''); }
 function updateToolBadge(){ const b=document.getElementById('toolBadge'); if(!b) return;
@@ -8256,6 +8440,7 @@ function setTool(t){
   if(t!=='hand'&&toolBadgeDismissed&&toolBadgeDismissed.split('|')[0]!==t) toolBadgeDismissed='';
   if(t==='landmark'&&!pendingLm) openSheet('lmSheet');
   updateMainBar();
+  updateNoBuildBorder(); /* 選建設工具時不可蓋區邊界線更明顯 */
   updateSiteMarkers(); /* 選取／取消山上限定地標 → 標示高亮即時切換 */
   if(t==='hand'&&preview) preview.visible=false;
   if(tipPinned) showTip(t,true); else if(tipTool) hideTip();
@@ -8788,7 +8973,7 @@ function setPaused(v){ paused=v;
 }
 function fmtTime(ts){ const d=new Date(ts);
   return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
-function manualSave(){ save(); const now=Date.now();
+function manualSave(){ saveNow(); const now=Date.now(); /* 手動存檔立即寫入，不等節流 */
   try{ localStorage.setItem('ershui-saved-at',String(now)); }catch(e){}
   const el=document.getElementById('sysSaveTime'); if(el) el.textContent='上次手動存檔：'+fmtTime(now)+'（存在這個瀏覽器裡）';
   toast('💾 已存檔！（'+fmtTime(now)+'）下次打開會自動接著玩');
@@ -8877,7 +9062,7 @@ function reportData(){
   const c=counts(), score=townScore(c), idx=titleOf(score,c), nxt=TITLES[idx+1];
   const cats=[['🏠 住宅',c.house],['🏪 商店',c.shop],['🏫 學校',c.school],['🌳 公園',c.park],
     ['🌾 田地',c.field],['🛣️ 道路',c.road],['🛤️ 鐵路',c.rail],['💧 水圳',c.canal],
-    ['🏯 地標',c.landmark+'/'+LANDMARKS.length],['⛩️ 迎賓牌樓',c.archway?(c.archway+' 座'):'未蓋'],['🚠 二水纜車',cable?'營運中':(c.landmark>=LANDMARKS.length?'已解鎖・未興建':'未解鎖（還差 '+(LANDMARKS.length-c.landmark)+' 處）')]];
+    ['🏯 地標',c.landmark+'/'+LANDMARKS.length],['📺 迎賓牌樓',c.archway?(c.archway+' 座'):'未蓋'],['🚠 二水纜車',cable?'營運中':(c.landmark>=LANDMARKS.length?'已解鎖・未興建':'未解鎖（還差 '+(LANDMARKS.length-c.landmark)+' 處）')]];
   const total=c.house+c.shop+c.school+c.park+c.field+c.road+c.rail+c.canal+c.landmark+c.archway+(cable?1:0);
   const doneQuests=QUESTS.filter(q=>claimed[q.id]);
   return {c,score,idx,nxt,cats,total,doneQuests,
@@ -9154,7 +9339,7 @@ function resetGameInPlace(){
   rebuildCritters(); syncNightLights(); updateSiteMarkers(); updateCanalTarget();
   updateMainBar(); updateToolBadge(); updateHUD(); renderQuestUI();
   if(preview) preview.visible=false;
-  save(); /* 存一份全新開局（之後結算存檔寫的也是新小鎮，不會把舊城鎮寫回來） */
+  saveNow(); /* 存一份全新開局（立即寫入；之後結算存檔寫的也是新小鎮，不會把舊城鎮寫回來） */
   openCtrlSheet(true); /* 重走開局：操作說明＋名稱＋林先生介紹同一張 */
   toast('🌱 已重新開始！城鎮清空，回到只有山川溪流的開局');
 }
@@ -9217,11 +9402,12 @@ function bindUI(){
     else { closeSheet('linSheet'); openSheet('questSheet'); }
   });
   document.getElementById('sysGrid').addEventListener('click',()=>{ setGridOn(!gridOn); toast(gridOn?'▦ 建設格線已開啟（稍微明顯，方便對格子）':'▦ 建設格線已關閉，畫面更清爽'); });
+  document.getElementById('sysCamCtl').addEventListener('click',()=>setCamCtlOn(!camCtlOn,true)); /* 🎛️ 右側控制鈕開關（與右側 👁️ 同步、存存檔） */
   document.getElementById('sysQuests').addEventListener('click',()=>{ closeSheet('sysSheet'); openSheet('questSheet'); });
   /* 🔔 底部提醒設定：全部／重要才跳／關閉（存存檔） */
   document.querySelectorAll('[data-toast-mode]').forEach(b=>b.addEventListener('click',()=>setToastMode(b.dataset.toastMode,true)));
   syncToastModeUI();
-  /* ⛩️ 迎賓牌樓自訂文字 */
+  /* 📺 迎賓牌樓自訂文字 */
   document.getElementById('archwayTextInput').addEventListener('input',updateArchwayPreview);
   document.getElementById('archwayTextInput').addEventListener('keydown',e=>{ if(e.key==='Enter') confirmArchwayText(); });
   document.getElementById('btnArchwayOk').addEventListener('click',confirmArchwayText);
@@ -9311,6 +9497,21 @@ function bindUI(){
   document.getElementById('camR').addEventListener('click',()=>{ camAnim=null; camTheta-=0.4; updateCamera(); });
   document.getElementById('camIn').addEventListener('click',()=>{ camAnim=null; camR=Math.max(CAM_R_MIN,camR-26); updateCamera(); });
   document.getElementById('camOut').addEventListener('click',()=>{ camAnim=null; camR=Math.min(CAM_R_MAX,camR+26); updateCamera(); });
+  /* 🎛️ 右側控制鈕：👁️ 隱藏/顯示整組（設定存存檔）、方向鍵平移（長按連續移動） */
+  document.getElementById('camToggle').addEventListener('click',()=>setCamCtlOn(!camCtlOn,true));
+  bindHoldPan('panU',0,-1); bindHoldPan('panD',0,1); bindHoldPan('panL',-1,0); bindHoldPan('panR',1,0);
+  setCamCtlOn(camCtlOn,false); /* 依存檔同步顯示狀態（不跳提示） */
+  /* 👆 點 HUD 金額/人口/幸福/客人次/景點 → 簡短說明小卡；再點同一顆、點其他處或 ✕ 關閉 */
+  document.querySelectorAll('[data-hud]').forEach(el=>{
+    const open=()=>{ if(hudInfoKey===el.dataset.hud) hideHudInfo(); else showHudInfo(el.dataset.hud); };
+    el.addEventListener('click',e=>{ e.stopPropagation(); open(); });
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  });
+  document.getElementById('hudInfoX').addEventListener('click',hideHudInfo);
+  document.addEventListener('pointerdown',e=>{
+    if(!hudInfoKey) return;
+    if(e.target.closest&&e.target.closest('#hudInfo,[data-hud]')) return;
+    hideHudInfo(); /* 點其他處關閉，不擋操作 */ });
 }
 /* ================= 地標簡介視窗（點已蓋好的地標跳出；含旋轉功能） ================= */
 let lmInfoCtx=null; /* {gx,gz} */
@@ -9330,10 +9531,10 @@ function openArchwayInfo(gx,gz){
   const rec=cells[key(gx,gz)]; if(!rec||rec.t!=='archway') return;
   lmInfoCtx={gx,gz};
   const paid=(typeof rec.paid==='number')?rec.paid:0;
-  document.getElementById('lmInfoTitle').textContent='⛩️ 迎賓牌樓';
+  document.getElementById('lmInfoTitle').textContent='📺 迎賓牌樓';
   document.getElementById('lmInfoBody').innerHTML=
-    '<div style="font-size:.82rem;color:var(--ink2);font-weight:800">大看板迎賓牌樓｜不限數量</div>'
-    +'<p style="margin:.45rem 0">看板寫著「<b>'+escHtml(rec.text||defaultArchwayText())+'</b>」，是旅客進小鎮第一眼看到的招牌。</p>'
+    '<div style="font-size:.82rem;color:var(--ink2);font-weight:800">LED 電子看板迎賓牌樓｜不限數量</div>'
+    +'<p style="margin:.45rem 0">看板寫著「<b>'+escHtml(rec.text||defaultArchwayText())+'</b>」，是旅客進小鎮第一眼看到的發光招牌。</p>'
     +'<div><b>文字固定</b> 蓋好後不能改字；想寫別的文字，下一座興建時再自訂（每座 🪙 '+ARCHWAY_COST+'）。</div>'
     +'<div style="margin-top:.35rem;color:var(--ink2);font-weight:700">'
     +(paid>0?('本座興建費 🪙 '+paid+'，拆除退回 7 成（🪙 '+Math.floor(paid*0.7)+'），拆錯復原文字保留。')
@@ -9804,7 +10005,7 @@ function updateEnvironment(t,force){
   nightF=Math.max(0,Math.min(1,(0.10-sunElev)/0.38));
   const duskF=Math.max(0,1-Math.abs(sunElev)*3.2)*(1-nightF*0.6);
   /* 天空漸層（量化重繪，避免每幀畫 canvas） */
-  const sKey=sIdx+'|'+Math.round(envDayFrac*160);
+  const sKey=sIdx+'|'+Math.round(envDayFrac*96); /* v1.13 天空漸層量化放寬（160→96），少重繪 canvas，漸層仍平順 */
   if(skyCanvas&&(force||sKey!==skyKey)){ skyKey=sKey;
     const ctx=skyCanvas.getContext('2d'), gr=ctx.createLinearGradient(0,0,0,512);
     let top=lerpC(0x8fd0f0,0x1d2a52,nightF), mid=lerpC(0xbde6f2,0x33477a,nightF), bot=lerpC(0xfdeed3,0x5a5f8a,nightF);
@@ -9818,7 +10019,7 @@ function updateEnvironment(t,force){
       scene.fog.near=weatherId==='typhoon'?300:(weatherId==='rain'?420:(sIdx===3?380:560)); scene.fog.far=weatherId==='typhoon'?760:(weatherId==='rain'?950:(sIdx===3?900:1150)); }
   }
   if(sunLight){ const ang=(envDayFrac-0.25)/0.5*Math.PI;
-    sunLight.position.set(Math.cos(ang)*190,Math.max(36,Math.sin(ang)*210),80);
+    sunLight.position.set(sunLight.target.position.x+Math.cos(ang)*190,Math.max(36,Math.sin(ang)*210),sunLight.target.position.z+80); /* 跟著陰影目標平移，光線方向不變 */
     sunLight.intensity=1.18*(1-nightF*0.74);
     sunLight.color.copy(lerpC(0xfff0d6,0xff9a5c,duskF)).lerp(new THREE.Color(0xaFC4ff),nightF*0.5); }
   if(hemiLight) hemiLight.intensity=0.50-nightF*0.27;
@@ -9831,10 +10032,13 @@ function updateEnvironment(t,force){
   if(nightHaloMat) nightHaloMat.opacity=nightF*0.5;
   if(headlightMat) headlightMat.opacity=nightF*0.95;
   if(headConeMat) headConeMat.opacity=nightF*0.15;
-  if(fireflyMat) fireflyMat.opacity=nightF*(hearts(counts())>=60?0.95:0.3);
+  if(fireflyMat){ /* 螢火蟲亮度看幸福：counts() 每秒算一次就好，不必每幀全掃 cells */
+    if(updateEnvironment._ffAt===undefined||Math.abs(t-updateEnvironment._ffAt)>1){
+      updateEnvironment._ffAt=t; updateEnvironment._ffHappy=hearts(counts())>=60; }
+    fireflyMat.opacity=nightF*(updateEnvironment._ffHappy?0.95:0.3); }
   /* 地表四季染色（量化更新） */
   const w=seasonWeights();
-  const gKey=w.map(v=>Math.round(v*24)).join(',');
+  const gKey=w.map(v=>Math.round(v*16)).join(','); /* v1.13 地表染色量化放寬（24→16），少重算全地形頂點色 */
   if(groundMesh&&groundBaseColors&&(force||gKey!==groundKey)){ groundKey=gKey;
     const tints=[[1.03,1.0,0.94],[0.92,1.06,0.9],[1.14,0.96,0.62],[0.94,0.98,1.06]];
     const desat=[0.04,0,0.08,0.3];
@@ -10336,6 +10540,9 @@ window.__ershui={
   cableSpots:()=>findCableSpots(), openCable:()=>openCableSheet(), buildCable:()=>buildCable(),
   resetGame:()=>resetGameInPlace(),
   toastMode:()=>toastMode, setToastMode:m=>setToastMode(m,false), msgLog:()=>msgLog.slice(),
+  camCtlOn:()=>camCtlOn, setCamCtl:v=>setCamCtlOn(!!v,false), panStep:(x,y)=>panStep(x,y),
+  hudInfo:()=>hudInfoKey, showHudInfo:k=>showHudInfo(k),
+  noBuild:()=>({edges:noBuildGroup?noBuildGroup.children.length:0,opacities:noBuildMats.map(o=>Math.round(o.m.opacity*100)/100)}),
   openArchway:()=>openArchwaySheet(), confirmArchway:()=>confirmArchwayText(),
   pendingArchway:()=>pendingArchwayText, archways:()=>archwayCells().map(a=>({gx:a.gx,gz:a.gz,text:a.rec.text,paid:a.rec.paid})),
   openWin:()=>{ refreshWinStats(null,true); openSheet('winSheet'); },
