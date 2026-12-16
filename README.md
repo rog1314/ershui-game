@@ -4,8 +4,8 @@
 
 **線上遊玩：** https://rog1314.github.io/ershui-game/
 
-- 版本：v1.13.0
-- 更新日期：2026-12-15
+- 版本：v1.14.0
+- 更新日期：2026-12-16
 - 製作者：涂榮宗
 - E-Mail：[rog1314@gmail.com](mailto:rog1314@gmail.com)
 - GitHub 專案：https://github.com/rog1314/ershui-game
