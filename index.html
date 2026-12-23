@@ -134,6 +134,13 @@
   .optCard .on2{ font-weight:800; font-size:.86rem; line-height:1.3; overflow-wrap:anywhere; }
   .optCard .oc{ display:inline-block; margin-top:auto; background:var(--accent); color:#fff; border-radius:999px; padding:.1rem .55rem; font-weight:800; font-size:.74rem; line-height:1.35; }
   .optCard.cant{ opacity:.55; }
+  /* v1.15 慶典卡效果直接顯示（持續/倍率/幸福/客人次），不用點 ⓘ；一列三格、手機可讀 */
+  .optCard .ofx{ font-size:.72rem; font-weight:800; color:var(--ink2); line-height:1.5; }
+  .optCard .oshort{ font-size:.72rem; font-weight:800; color:#c0392b; line-height:1.4; }
+  @media (prefers-color-scheme: dark){ .optCard .oshort{ color:#ff9d8a; } }
+  /* v1.15 地標簡介 Google 地圖連結（<a> 按鈕樣式，點擊只開新分頁、不觸發遊戲操作） */
+  a.bigbtn{ display:block; text-align:center; text-decoration:none; box-sizing:border-box; }
+  #btnLmGoogle{ background:#4285f4; color:#fff; }
   .optCard.cant .oc{ background:#b08968; }
   .infoBtn{ position:absolute; top:.12rem; right:.12rem; width:2.15rem; height:2.15rem; min-height:2.15rem; border-radius:50%; z-index:2;
     background:var(--panel); border:2px solid var(--line); color:var(--teal); font-size:1rem; font-weight:800;
@@ -427,6 +434,7 @@
   <div class="sheetCard">
     <div class="closeRow"><h2 id="lmInfoTitle">🏯 地標</h2><button class="xbtn" data-close="lmInfoSheet">✕</button></div>
     <div id="lmInfoBody" style="line-height:1.7;font-size:.95rem"></div>
+    <a class="bigbtn" id="btnLmGoogle" href="#" target="_blank" rel="noopener noreferrer" style="display:none">📍 在 Google 地圖查看</a>
     <button class="bigbtn" id="btnLmRotate" style="background:var(--teal);color:#fff">🔄 旋轉 45°（目前 <span id="lmInfoRot">0°</span>）</button>
     <button class="bigbtn ghost" data-close="lmInfoSheet">關閉</button>
   </div>
@@ -443,7 +451,7 @@
   </div>
 </div>
 
-<!-- 慶典（跳出視窗，七種慶典） -->
+<!-- 慶典（跳出視窗，九種慶典） -->
 <div class="sheet center" id="eventSheet">
   <div class="sheetCard">
     <div class="closeRow"><h2>🎉 舉辦慶典</h2><button class="xbtn" data-close="eventSheet">✕</button></div>
@@ -506,7 +514,7 @@
       <div>🛠️ 製作者：涂榮宗</div>
       <div>✉️ E-Mail：<a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a>（點信箱直接寄信）</div>
       <div>🐙 GitHub 專案：<a href="https://github.com/rog1314/ershui-game" target="_blank" rel="noopener noreferrer">github.com/rog1314/ershui-game</a>（點開看本專案）</div>
-      <div>📌 <span id="verText" class="verText">版本 v1.14.0｜更新日期 2026-12-16</span></div>
+      <div>📌 <span id="verText" class="verText">版本 v1.15.0｜更新日期 2026-12-23</span></div>
     </div>
   </div>
 </div>
@@ -563,28 +571,28 @@
       🏆 <b>最終目標</b>：把 56 處景點全部蓋出來！HUD 上方 🏯 會顯示完成進度，56/56 全數落成會跳出成績獎狀畫面（姓名＋稱號＋數據，可存成 PNG，只出現一次，之後可繼續玩），並自動觸發解鎖「🚠 二水纜車」：花 🪙 2000 從二水車站旁蓋纜車站，彩色車廂沿鋼索拉到松嶺之星旁邊空地的山頂站，來回載遊客（每期 🪙 +120、🧳 客人次 +50、幸福 +4）。纜車是正式解鎖獎勵：未蓋滿 56 處不能提前興建，建設選單與地標目錄的纜車卡會顯示還差幾處；蓋滿後自動觸發解鎖視窗（也可從完成畫面或纜車卡進入），花 🪙 2000 興建。站體自動選車站旁與松嶺之星旁的空地，不覆蓋既有建築，空地不足會提示先清地。<br>
       ⛰️ <b>山上限定地標</b>：「松柏嶺受天宮」與「松嶺之星觀景塔」只能蓋在松柏嶺山頂最高處的指定位置，地上平時只有低調的虛線預定地與小牌標示，不搶畫面；點選這兩張地標卡時，預定地會亮起光圈、光柱與浮動名牌，鏡頭也會平滑飛到山頂並拉近，蓋到別處會被擋下並提示。<br>
       🛤️ <b>畫線建設</b>：道路、鐵路、水圳拖曳就能鋪，會依鄰居自動接成直線、轉角、T 字與十字路口；斜著拖也會自動補格接好。道路與鐵路交叉會變平交道，跨水圳自動架小橋，跨過濁水溪變橋樑（×3 費用）。<br>
-      🏠 <b>放建築</b>：住宅、商店、公園、學校點工具會先跳出視窗選等級（平房／樓房／大樓、小商店／便利商店／大型商場、小公園／中央公園／森林公園、幼稚園／小學／中學／大學），選好再點格子放下；之後點既有建築會先跳出升級視窗，選好等級、按「確認升級」才補差價升級改建（按取消不扣款），不用拆掉重建——選著同類工具點、或用「觀看」工具輕點建築都可以，指到可升級的建築會亮金框。地標點一下格子就放下；蓋好後用「觀看」工具輕點該地標，會跳出景點簡介，視窗裡的「🔄 旋轉 45°」可以轉它的方向（每按一次轉 45°，會存檔）；「拆除」點建築退回 7 成費用，拆錯了數秒內點提示上的「復原」就能還原。<br>
+      🏠 <b>放建築</b>：住宅、商店、公園、學校點工具會先跳出視窗選等級（住宅／商店／公園各六級、學校四級：幼稚園／小學／中學／大學），選好再點格子放下；之後點既有建築會先跳出升級視窗，選好等級、按「確認升級」才補差價升級改建（按取消不扣款），不用拆掉重建——選著同類工具點、或用「觀看」工具輕點建築都可以，指到可升級的建築會亮金框。地標點一下格子就放下；蓋好後用「觀看」工具輕點該地標，會跳出景點簡介，視窗裡有「📍 在 Google 地圖查看」連到該地標的實際地點（新分頁開啟），「🔄 旋轉 45°」可以轉它的方向（每按一次轉 45°，會存檔）；「拆除」點建築退回 7 成費用，拆錯了數秒內點提示上的「復原」就能還原。<br>
       🪙 <b>每 30 秒結算一次（每期）</b>（每期收入已放大約 5 倍，賺錢速度不變、提示不吵），效果一覽：<br>
       🌾 田地：點田地工具跳出視窗選作物再種（九種）：稻米 +40、香蕉 +65、玉米 +50、白柚 +65、芭樂 +60、茄子 +55、蜂蜜 +80、龍眼 +70、蔬菜 +45（每期）；鄰接「有水的水圳」或溪邊再加灌溉加成（蜂蜜不需灌溉）。每種作物的外形都照真實形態做：金黃稻穗、寬葉香蕉串、高莖玉米棒、圓白柚、青芭樂、紫茄子、蜂箱、龍眼串與葉菜畦。點既有田地（選著田地工具時）會再跳出視窗改種，只補差價。<br>
       💧 <b>林先生與籠仔篙</b>：開局先照林先生提示把水圳一路接回濁水溪；但溪水水位低，剛接好仍是乾渠，不會有水。點地圖上的林先生（或訊息中心任務）選「放籠仔篙」，把竹編石籠在大河與水圳交界的水圳入口兩側放倒排成引水壩（中央留水道）後，水才會流進水圳。通水後林先生會主動在水圳入口旁合適的空地免費蓋好「林先生廟」與「八堡圳取水口」兩處地標（不用你選位置、不用開目錄，感念引水故事並標示取水位置）；接著水圳自動往前延伸一小段並分成八堡一圳、八堡二圳兩道，再由林先生自動在分叉口旁免費蓋好「八堡一二圳取水口」地標，開場任務就完成了（全程只用空地，不會拆你的建築；若入口或分叉口附近空地不夠，先清出空地，林先生就會自動接著蓋）。之後林先生會沿著全鎮道路大範圍散步巡鎮（車站、老街、田邊、景點附近都走得到），隨時點他聽任務提示、二水小知識與搞笑教學，他也會主動冒泡提出意見。<br>
       💧 有水的水圳是藍色活水、會灌溉鄰田；沒接溪或還沒放籠仔篙的只是乾渠，沒有灌溉加成。<br>
       🚶 人口越多，街道上散步的居民越多；🧳 觀光客人次越高，背著相機的遊客越多，會在車站和景點附近走動。<br>
       🚂 鐵路鋪成一線後，小火車會自己跑起來；每塊田都有一位農夫在田裡工作。<br>
-      🏪 商店分級：小商店 +70 金幣/期｜便利商店 +150/期、客人次 +25/期｜大型商場 +290/期、客人次 +50/期（鄰道路再加成）<br>
-      🏠 住宅分級：平房 人口 +4｜樓房 人口 +10｜大樓 人口 +24（幸福 +1/+2/+3，住宅幸福最多 +10）<br>
-      🏫 學校分級：幼稚園 幸福 +6｜小學 +12｜中學 +18、客人次 +25/期｜大學 +26、客人次 +50/期（舊存檔學校預設小學）｜🌳 公園分級：小公園 幸福 +4｜中央公園 +9｜森林公園 +16、客人次 +25/期<br>
+      🏪 商店分六級：小商店 +70 金幣/期｜便利商店 +150/期、客人次 +25/期｜大型商場 +290/期、客人次 +50/期｜百貨商場 +500/期、客人次 +90/期｜生活購物廣場 +850/期、客人次 +150/期｜濁水溪觀光商城 +1400/期、客人次 +240/期（鄰道路再加成）<br>
+      🏠 住宅分六級：平房 人口 +4｜樓房 +10｜大樓 +24｜社區大樓 +42｜幸福公寓 +68｜幸福社區 +105（幸福 +1～+6，住宅幸福最多 +10）<br>
+      🏫 學校分級：幼稚園 幸福 +6｜小學 +12｜中學 +18、客人次 +25/期｜大學 +26、客人次 +50/期（舊存檔學校預設小學）｜🌳 公園分六級：小公園 幸福 +4｜中央公園 +9｜森林公園 +16、客人次 +25/期｜生態公園 +24、客人次 +50/期｜親水生態園區 +33、客人次 +85/期｜二水森林生態公園 +44、客人次 +130/期<br>
       🏯 地標價格依重點性 🪙500–1000 不等（二水車站、受天宮、松嶺之星等重要地標約 900–1000，一般景點 600–850，美食店 500–650）；拆除退回 7 成。<br>
       🏯 地標・景點：幸福 +2、🧳 客人次 +25/期、🪙 +20/期（鄰道路再 +25 客人次/期）<br>
       🍜 地標・美食：🪙 +60/期<br>
       🧳 地標蓋在接近真實原址，觀光客人次一次 +50。<br>
-      🎉 <b>慶典</b>：點下方主選單第一層的「🎉 慶典」辦慶典，費用依等級拉開差距：鄉村導覽 12000、登山健行 15000、夜市 16000、農特產季 18000、路跑活動 22000、跑水節 30000、演唱會 45000 金幣（高消費盛事，效果同步放大）；慶典期間幸福上升（+10～+22）、全鎮每期收入乘上加成倍率（×1.6–×2.8）、遊客大量增加（+12～+26 位），等級越高效果越強。同時只能辦一場，結束後冷卻 4 期，HUD 會顯示剩餘期數；金幣不足時慶典卡會寫明還差多少。<br>
+      🎉 <b>慶典</b>：點下方主選單第一層的「🎉 慶典」辦慶典，共九種，費用依等級拉開差距：鄉村導覽 12000、登山健行 15000、夜市 16000、農特產季 18000、路跑活動 22000、跑水節 30000、演唱會 45000、濁水溪音樂煙火節 60000、二水白柚國際嘉年華 80000 金幣（高消費盛事，效果同步放大）；慶典期間幸福上升（+10～+30）、全鎮每期收入乘上加成倍率（×1.6–×3.6）、遊客大量增加（+12～+42 位），等級越高效果越強。慶典卡上直接寫持續期數、收入倍率、幸福與客人次，金幣不足時也會寫明還差多少，不用點 ⓘ。同時只能辦一場，結束後冷卻 4 期，HUD 會顯示剩餘期數。<br>
       🌦️ <b>天氣系統</b>：標題列會顯示晴／多雲／下雨／彩虹／颱風。下雨時水圳漲水、田地收入再 ×1.2；彩虹出現幸福 +5、客人次增加；颱風來時火車暫停、遊客與客人次減少，但不會永久破壞建設，雨過就恢復。夜市收費 16000，傍晚老街與道路旁攤位、燈泡串亮起，人潮與客人次大增。<br>
       💌 <b>居民來信</b>：居民會定期寄信到 📩 訊息中心，請求蓋公園、學校、商店等建設；56 處地標全部蓋完後，不再要求蓋地標，改成請求蓋一座 📺 迎賓牌樓（舊的地標來信也會自動轉成牌樓來信）。未讀來信會計入紅點閃爍，點來信可追蹤進度並前往建設，完成給金幣、幸福與客人次獎勵；不想處理也可以點「略過不處理」，確認後來信移除、幸福 -20（之後每期慢慢恢復 1 點）、不給獎勵。猴災時修復視窗還可選「🍌 獻上香蕉談判」（🪙30），猴子變朋友離開，短期幫忙摘果讓田地收入與客人次增加。<br>
       🌸 <b>四季與日夜</b>：時間會自動推進（約 90 秒一天、2 天一季），左上角標題列顯示目前季節與時段（遊戲名＋你的名字・稱號＋季節・日夜）。春有粉紅花旗木、夏綠意最濃、秋金黃稻穗與白柚成熟、冬晨霧淡色；夜晚路燈、建築與車站亮燈、火車開頭燈、天上有星星月亮，畫面仍清楚可玩。季節影響收入：田地收入春 ×1.1、夏 ×1.15、秋 ×1.3（豐收季）、冬 ×0.85；春／秋遊客 +2、夏 +1。<br>
       💭 <b>居民心願</b>：居民頭上不定時冒出心願氣泡（想去公園／想吃美食／想搭火車／想上學／想逛商店，同時最多 3 個）。在附近蓋好對應建設、或附近本來就有，心願就會完成，獎勵金幣、觀光客人次與暫時幸福，還有愛心動畫。<br>
       🦆 <b>生態小動物</b>：有水的水圳有鴨子與白鷺鷥、山區有猴子、田邊有蝴蝶、幸福高時夜晚有螢火蟲，數量克制不擋視線。<br>
       🚉 <b>火車站旅客</b>：火車經過鄰鐵路的車站地標（二水車站／源泉車站）會停靠上下客，旅客沿道路走向景點與美食店消費（帶來金幣與觀光客人次）後回站搭車。沒有車站地標或鐵路未通時遊客明顯較少；景點離車站與道路太遠，旅客也走不到——記得把景點貼著道路蓋。<br>
-      🧳 <b>觀光客人次</b>：累計來二水玩的客人總數，只增不減。景點地標每期 +25（鄰道路再 +25）、便利商店／大型商場／森林公園／中學／大學每期 +25～+50、辦慶典一次 +60～+130、火車旅客下車與消費、完成居民心願、地標蓋回原址都會增加。客人次越高，背著相機的遊客越多。<br>
+      🧳 <b>觀光客人次</b>：累計來二水玩的客人總數，只增不減。景點地標每期 +25（鄰道路再 +25）、商店／公園高級版與中學／大學每期 +25～+240、辦慶典一次 +60～+210、火車旅客下車與消費、完成居民心願、地標蓋回原址都會增加。客人次越高，背著相機的遊客越多。<br>
       🏆 <b>十級搞笑稱號</b>：評分＝人口＋幸福＋地標×10＋客人次分（每 10 人次 +1 分、上限 +150），每級另有能力指標門檻，逐級判定、不可跳級：🪣 提水桶的菜鳥（0 分）→ 💦 水圳潑水員（60 分＋水圳通水）→ 🌾 曬穀場扛霸子（120 分＋田地 3 塊）→ 🚂 火車追風仔（200 分＋鐵路通車）→ 🍐 白柚剝皮大師（300 分＋地標 10 處）→ 🏮 老街夜市王（420 分＋人口 50）→ 👟 跑水跑到鞋子濕（560 分＋客人次 500）→ 📸 花旗木下打卡王（720 分＋幸福 70）→ 🐒 猴子都怕的總管（900 分＋地標 40 處）→ 👑 濁水溪傳說・二八水之神（1100 分＋地標全 56 處）。稱號顯示在左上角標題列「遊戲名｜你的名字・稱號｜季節・日夜」，評分或指標掉下去稱號會跟著降級，但已拿到的獎章保留不收回；下一級還差多少在成果報告裡看。<br>
       🎖️ <b>獎章與迎賓牌樓</b>：每升一級給一枚專屬獎章（十級十種，成果報告有獎章牆，已得亮起、未得顯示條件）。「📺 迎賓牌樓」是科技風 LED 電子看板，不分等級、不限數量，每座 🪙 500000：興建前先自訂看板文字（預設「歡迎蒞臨二水！」，有設名字則是「你的名字歡迎您!」，最多 16 字，字會自動放大填滿看板），確認後點空地放下才扣款，蓋好後文字固定不能改，下一座可再自訂不同文字；拆除退回 7 成（🪙 350000），不占地標進度。在「🏗️ 建設」選單選取，點已蓋好的牌樓可看說明並旋轉。<br>
       📩 <b>任務與訊息中心</b>：左上角縮成一個 📩 圖示，不占畫面；有待處理災害或訊息時會出現紅點＋數量並輕輕閃爍，點開跳出視窗列出所有待處理災害（種類、地點、修復費、剩餘期數）與未完成任務，點任一項災害鏡頭會帶你過去並打開修復視窗快速處理。開墾任務完成就消失，全部完成後不再顯示任務訊息，沒有待處理時只顯示「目前沒有待處理事項」；「最近提醒」只保留最近 3 則。重新開始只放在「☰ 系統」裡，避免誤觸。<br>
@@ -663,7 +671,7 @@
       <div>🛠️ 製作者：涂榮宗</div>
       <div>✉️ E-Mail：<a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a>（點信箱直接寄信）</div>
       <div>🐙 GitHub 專案：<a href="https://github.com/rog1314/ershui-game" target="_blank" rel="noopener noreferrer">github.com/rog1314/ershui-game</a>（點開看本專案）</div>
-      <div>📌 <span class="verText">版本 v1.12.0｜更新日期 2026-12-15</span></div>
+      <div>📌 <span class="verText">版本 v1.15.0｜更新日期 2026-12-23</span></div>
     </div>
     <div class="reportActions">
       <button class="bigbtn" id="btnAward" style="background:var(--gold);color:#43302a">🎖️ 存成獎狀圖 PNG 下載</button>
@@ -804,8 +812,8 @@ window.addEventListener('error',function(e){ var b=document.getElementById('errB
 /* ================= 版本資訊（集中管理） =================
    ※※※ 每次修正遊戲時，務必同步更新 APP_VERSION 與 APP_UPDATED ※※※
    畫面顯示位置：☰ 系統選單底部的「關於」區（#verText 由 bindUI 依這兩個常數填入）。 */
-const APP_VERSION='v1.14.0'; /* v1.14.0：56/56 後居民來信改要求蓋迎賓牌樓（舊地標來信自動轉換）、來信可略過不處理（確認後幸福 -20、逐期恢復）、迎賓牌樓跑馬燈珠流水閃爍（夜晚更明顯）、效能優化（共用材質/幾何快取/看板貼圖共用/訊息中心 DOM 節流/燈珠節流更新） */
-const APP_UPDATED='2026-12-16';
+const APP_VERSION='v1.15.0'; /* v1.15.0：慶典加到 9 個（新增濁水溪音樂煙火節 60000、二水白柚國際嘉年華 80000，含場景動畫）、慶典卡直接顯示效果與差額、商店/住宅/公園各加到 6 級（新模型與升級確認）、地標簡介加 Google 地圖連結、效能最佳化（山林樹木/牌樓燈珠/夜燈 InstancedMesh、路網與分級建築同材質幾何合併，56 處地標模型不動） */
+const APP_UPDATED='2026-12-23';
 const APP_AUTHOR='涂榮宗';
 const APP_EMAIL='rog1314@gmail.com';
 const APP_GITHUB='https://github.com/rog1314/ershui-game'; /* 本專案 GitHub 位置（製作者區連結） */
@@ -849,14 +857,14 @@ const TOOLS=[
    use:'從濁水溪引水灌溉，拖曳開鑿，轉角與分岔會自動接合。水圳要一路連回濁水溪（大溪），但溪水水位低，剛接好仍是乾渠；點林先生放下籠仔篙築壩引水後，連通段才會變成藍色活水。', fx:'本身無收入；只有「有水」的水圳能灌溉：上下左右鄰接的田地每期多賺灌溉加成（依作物，稻米 +30）。乾渠沒有灌溉效果。道路/鐵路垂直跨過水圳會自動架小橋；沿著水圳平行鋪路或鋪軌會被擋下。', range:'每一格有水的水圳灌溉上下左右相鄰的田地', tip:'從溪裡或溪邊那一格開始往田區拉，接通後先找林先生放籠仔篙；之後中間斷掉，下游整段都會乾掉；水圳偶爾也會損壞斷水 🚱，下游變乾渠、灌溉失效，點損壞處花 🪙 100 維修就恢復通水。水鴨只會在有水的圳裡游泳。'},
   {id:'field', ic:'🌾', nm:'田地', cost:30, hint:'點工具跳出視窗選作物，再點格子種；點既有田地可改種',
    use:'種田，點田地工具會跳出作物選擇視窗（九種作物格狀卡片，費用、收入、灌溉加成全寫在卡上），選好再點格子放下；選著田地工具點既有田地會再跳出視窗改種（只補差價）。每塊田都有一位農夫在田裡工作。', fx:'收入依作物：稻米 🪙+40、香蕉 +65、玉米 +50、白柚 +65、芭樂 +60、茄子 +55、蜂蜜 +80、龍眼 +70、蔬菜 +45（每期 30 秒）；鄰接有水的水圳或濁水溪再加灌溉加成（稻米 +30、香蕉 +25、玉米 +30、白柚 +20、芭樂 +20、茄子 +25、龍眼 +15、蔬菜 +30；蜂蜜養蜂不需灌溉）。', range:'單格；灌溉加成看上下左右四格（須是有水的水圳）', tip:'貴的作物收入高但成本也高；先沿著有水的水圳種一排，灌溉加成最划算。'},
-  {id:'house', ic:'🏠', nm:'住宅', cost:80, hint:'點工具跳出視窗選平房／樓房／大樓，再點格子蓋；點既有住宅可升級',
-   use:'讓居民住進來的房子，分三級：平房、樓房、大樓。點住宅工具先跳出視窗選等級再點格子放下；選著住宅工具點既有住宅，可補差價升級改建（模型與數值即時更換）。', fx:'平房 🪙80：人口 +4、幸福 +1；樓房 🪙170：人口 +10、幸福 +2；大樓 🪙340：人口 +24、幸福 +3（住宅帶來的幸福最多 +10）。無金幣收入。', range:'單格；幸福為全鎮計算', tip:'住宅旁配公園和學校，幸福會疊得更高；人口越多，街道上散步的居民越多。'},
+  {id:'house', ic:'🏠', nm:'住宅', cost:80, hint:'點工具跳出視窗選住宅等級（六級），再點格子蓋；點既有住宅可升級',
+   use:'讓居民住進來的房子，分六級：平房、樓房、大樓、社區大樓、幸福公寓、幸福社區。點住宅工具先跳出視窗選等級再點格子放下；選著住宅工具點既有住宅，可補差價升級改建（模型與數值即時更換）。', fx:'平房 🪙80：人口 +4、幸福 +1；樓房 🪙170：人口 +10、幸福 +2；大樓 🪙340：人口 +24、幸福 +3；社區大樓 🪙620：人口 +42、幸福 +4；幸福公寓 🪙1100：人口 +68、幸福 +5；幸福社區 🪙1900：人口 +105、幸福 +6（住宅帶來的幸福最多 +10）。無金幣收入。', range:'單格；幸福為全鎮計算', tip:'住宅旁配公園和學校，幸福會疊得更高；人口越多，街道上散步的居民越多。'},
   {id:'school', ic:'🏫', nm:'學校', cost:null, hint:'點工具跳出視窗選幼稚園／小學／中學／大學；點既有學校可升級',
    use:'孩子上學的地方，分四級：幼稚園、小學、中學、大學，造型完全不同。點學校工具先跳出視窗選等級再點格子放下；選著學校工具點既有學校（或用觀看工具點它）可補差價升級改建。舊存檔的學校預設是小學。', fx:'幼稚園 🪙180：幸福 +6；小學 🪙300：幸福 +12；中學 🪙520：幸福 +18、客人次 +25/期；大學 🪙900：幸福 +26、客人次 +50/期（幸福為全鎮計算）。完成「百年樹人」任務另領 250 🪙。', range:'單格；幸福為全鎮計算', tip:'大學的鐘樓是全鎮地標級建築；學校等級越高，幸福疊得越快（上限 100）。'},
-  {id:'shop', ic:'🏪', nm:'商店', cost:150, hint:'點工具跳出視窗選小商店／便利商店／大型商場；點既有商店可升級',
-   use:'帶來穩定收入的商店，分三級：小商店、便利商店、大型商場。點商店工具先跳出視窗選等級再點格子放下；選著商店工具點既有商店，可補差價升級改建。', fx:'小商店 🪙150：+70/期（鄰道路再 +20）；便利商店 🪙320：+150/期（鄰道路再 +30）、客人次 +25/期；大型商場 🪙580：+290/期（鄰道路再 +50）、客人次 +50/期。', range:'單格；鄰路加成看上下左右四格', tip:'沿著主幹道兩側開店，每間都吃得到鄰路加成；等級越高觀光客人次來得越快。'},
-  {id:'park', ic:'🌳', nm:'公園', cost:40, hint:'點工具跳出視窗選小公園／中央公園／森林公園；點既有公園可升級（山坡也可）',
-   use:'種樹、草地與長椅的綠地，分三級：小公園、中央公園（噴泉涼亭）、森林公園（大樹步道）。點公園工具先跳出視窗選等級再點格子放下；選著公園工具點既有公園，可補差價升級改建。是唯一能蓋在山坡上的建築。', fx:'小公園 🪙40：幸福 +4；中央公園 🪙130：幸福 +9；森林公園 🪙280：幸福 +16、客人次 +25/期（幸福為全鎮計算）。', range:'單格；幸福為全鎮計算', tip:'住宅區中間留一格公園，或在山坡上造森林公園景觀都很好看。'},
+  {id:'shop', ic:'🏪', nm:'商店', cost:150, hint:'點工具跳出視窗選商店等級（六級）；點既有商店可升級',
+   use:'帶來穩定收入的商店，分六級：小商店、便利商店、大型商場、百貨商場、生活購物廣場、濁水溪觀光商城。點商店工具先跳出視窗選等級再點格子放下；選著商店工具點既有商店，可補差價升級改建。', fx:'小商店 🪙150：+70/期（鄰道路再 +20）；便利商店 🪙320：+150/期（鄰道路再 +30）、客人次 +25/期；大型商場 🪙580：+290/期（鄰道路再 +50）、客人次 +50/期；百貨商場 🪙1050：+500/期（鄰道路再 +80）、客人次 +90/期；生活購物廣場 🪙1850：+850/期（鄰道路再 +120）、客人次 +150/期；濁水溪觀光商城 🪙3200：+1400/期（鄰道路再 +180）、客人次 +240/期。', range:'單格；鄰路加成看上下左右四格', tip:'沿著主幹道兩側開店，每間都吃得到鄰路加成；等級越高觀光客人次來得越快。'},
+  {id:'park', ic:'🌳', nm:'公園', cost:40, hint:'點工具跳出視窗選公園等級（六級）；點既有公園可升級（山坡也可）',
+   use:'種樹、草地與長椅的綠地，分六級：小公園、中央公園（噴泉涼亭）、森林公園（大樹步道）、生態公園（生態池木棧道）、親水生態園區（溪流拱橋）、二水森林生態公園（大湖觀景台）。點公園工具先跳出視窗選等級再點格子放下；選著公園工具點既有公園，可補差價升級改建。是唯一能蓋在山坡上的建築。', fx:'小公園 🪙40：幸福 +4；中央公園 🪙130：幸福 +9；森林公園 🪙280：幸福 +16、客人次 +25/期；生態公園 🪙520：幸福 +24、客人次 +50/期；親水生態園區 🪙900：幸福 +33、客人次 +85/期；二水森林生態公園 🪙1500：幸福 +44、客人次 +130/期（幸福為全鎮計算）。', range:'單格；幸福為全鎮計算', tip:'住宅區中間留一格公園，或在山坡上造森林公園景觀都很好看。'},
   {id:'landmark', ic:'🏯', nm:'地標', cost:null, hint:'先從目錄挑一張地標卡，再點格子放下',
    use:'放置二水 56 處專屬模型地標，每處只能蓋一次，先在目錄挑卡再點格子。「松柏嶺受天宮」與「松嶺之星觀景塔」是山上限定地標，只能蓋在松柏嶺山上指定位置（地上有低調的虛線預定地標示）。蓋好後點該地標會跳出景點簡介，視窗裡可以旋轉方向。', fx:'價格依重點性 🪙500–1000（重要地標 900–1000、一般景點 600–850、美食店 500–650），拆除退回 7 成；開場任務的林先生廟、八堡圳取水口、八堡一二圳取水口通水後由林先生自動在合適地點免費蓋好（不用選位置，免費蓋的拆除不退款）。景點：幸福 +2、🧳 客人次 +25/期、🪙 +20/期（鄰道路再 +25 客人次/期）；美食：🪙 +60/期。蓋在接近真實原址，一次 🧳 +50 客人次。', range:'單格；鄰路加成看上下左右四格；山上限定地標只能蓋在指定格', tip:'地標卡上印了價格，效果點卡片右上角 ⓘ 看；先看數字再決定蓋哪一處；選取山上限定地標時，預定地會亮起、鏡頭自動帶你飛過去。'},
   {id:'archway', ic:'📺', nm:'迎賓牌樓', cost:500000, hint:'每座 500000、不限數量：先自訂看板文字，再點空地放下',
@@ -887,21 +895,31 @@ const CROPS={
 const CROP_ORDER=['rice','banana','corn','pomelo','guava','eggplant','honey','longan','veg'];
 let curCrop='rice';
 function cropOf(rec){ return CROPS[rec.crop]||CROPS.rice; }
-/* ================= 建築分級（住宅／商店／公園三級；費用與效果與 settle()/hearts() 公式共用這份資料） =================
-   rec.lv 存等級（1~3），舊存檔沒有 lv 欄位 → lvOf 一律視為 1 級，相容不壞檔；存檔序列化 cells 時 lv 自動保存。 */
+/* ================= 建築分級（住宅／商店／公園各六級、學校四級；費用與效果與 settle()/hearts() 公式共用這份資料） =================
+   rec.lv 存等級（住宅/商店/公園 1~6、學校 1~4），舊存檔沒有 lv 欄位 → lvOf 一律視為 1 級（學校 2 級），相容不壞檔；
+   舊存檔既有等級不變、可繼續往上升級；存檔序列化 cells 時 lv 自動保存。 */
 const TIERS={
   house:[null,
     {nm:'平房', ic:'🏠', cost:80,  pop:4,  happy:1, desc:'人口 +4｜幸福 +1'},
     {nm:'樓房', ic:'🏘️', cost:170, pop:10, happy:2, desc:'人口 +10｜幸福 +2'},
-    {nm:'大樓', ic:'🏢', cost:340, pop:24, happy:3, desc:'人口 +24｜幸福 +3'}],
+    {nm:'大樓', ic:'🏢', cost:340, pop:24, happy:3, desc:'人口 +24｜幸福 +3'},
+    {nm:'社區大樓', ic:'🏙️', cost:620, pop:42, happy:4, desc:'人口 +42｜幸福 +4'},
+    {nm:'幸福公寓', ic:'🌆', cost:1100, pop:68, happy:5, desc:'人口 +68｜幸福 +5'},
+    {nm:'幸福社區', ic:'🏡', cost:1900, pop:105, happy:6, desc:'人口 +105｜幸福 +6'}],
   shop:[null,
     {nm:'小商店',   ic:'🏪', cost:150, income:70, roadBonus:20, visitors:0, desc:'收入 +70/期｜鄰道路再 +20/期'},
     {nm:'便利商店', ic:'🛒', cost:320, income:150, roadBonus:30, visitors:25, desc:'收入 +150/期｜鄰道路再 +30/期｜客人次 +25/期'},
-    {nm:'大型商場', ic:'🏬', cost:580, income:290, roadBonus:50, visitors:50, desc:'收入 +290/期｜鄰道路再 +50/期｜客人次 +50/期'}],
+    {nm:'大型商場', ic:'🏬', cost:580, income:290, roadBonus:50, visitors:50, desc:'收入 +290/期｜鄰道路再 +50/期｜客人次 +50/期'},
+    {nm:'百貨商場', ic:'🛍️', cost:1050, income:500, roadBonus:80, visitors:90, desc:'收入 +500/期｜鄰道路再 +80/期｜客人次 +90/期'},
+    {nm:'生活購物廣場', ic:'🎪', cost:1850, income:850, roadBonus:120, visitors:150, desc:'收入 +850/期｜鄰道路再 +120/期｜客人次 +150/期'},
+    {nm:'濁水溪觀光商城', ic:'🎡', cost:3200, income:1400, roadBonus:180, visitors:240, desc:'收入 +1400/期｜鄰道路再 +180/期｜客人次 +240/期'}],
   park:[null,
     {nm:'小公園',   ic:'🌳', cost:40,  happy:4,  visitors:0, desc:'幸福 +4'},
     {nm:'中央公園', ic:'⛲', cost:130, happy:9,  visitors:0, desc:'幸福 +9'},
-    {nm:'森林公園', ic:'🌲', cost:280, happy:16, visitors:25, desc:'幸福 +16｜客人次 +25/期'}],
+    {nm:'森林公園', ic:'🌲', cost:280, happy:16, visitors:25, desc:'幸福 +16｜客人次 +25/期'},
+    {nm:'生態公園', ic:'🦋', cost:520, happy:24, visitors:50, desc:'幸福 +24｜客人次 +50/期'},
+    {nm:'親水生態園區', ic:'🌊', cost:900, happy:33, visitors:85, desc:'幸福 +33｜客人次 +85/期'},
+    {nm:'二水森林生態公園', ic:'🏞️', cost:1500, happy:44, visitors:130, desc:'幸福 +44｜客人次 +130/期'}],
   school:[null, /* 四級：造型、費用、幸福/觀光客人次各不同；舊存檔學校無 lv → 預設 2 級小學（費用 300 與舊版一致） */
     {nm:'幼稚園', ic:'🧸', cost:180, happy:6,  visitors:0, desc:'幸福 +6｜彩色小屋＋溜滑梯遊具'},
     {nm:'小學',   ic:'🏫', cost:300, happy:12, visitors:0, desc:'幸福 +12｜校舍＋操場跑道'},
@@ -944,14 +962,16 @@ const DISASTERS={
 const DISASTER_GRACE=6; /* 災害寬限期數：發生後 6 期內要修復，逾期該建設消失變回空地（浮動圖示上的數字就是剩餘期數） */
 /* ================= 慶典（高消費；費用／期數／倍率／幸福／遊客與 settle()/hearts()/rebuildCritters() 共用） =================
    同時只能辦一場；結束後冷卻 4 期。慶典期間：幸福 +happy、全鎮每期收入 ×mult、遊客 +tour 位。 */
-const EVENTS=[ /* 費用再調漲 10 倍（12000–45000 高消費盛事）；效果同步放大（收入倍率／幸福／遊客），讓高價值得 */
+const EVENTS=[ /* 九種慶典（12000–80000 高消費盛事）；效果同步放大（收入倍率／幸福／遊客），讓高價值得 */
   {id:'tour',    nm:'鄉村導覽', ic:'🧭', cost:12000, dur:4, mult:1.6, happy:10, tour:12, desc:'導覽員帶團走讀老街與水圳故事（入門級慶典）'},
   {id:'hike',    nm:'登山健行', ic:'🥾', cost:15000, dur:3, mult:1.7, happy:12, tour:14, desc:'松柏嶺步道健行，山友絡繹不絕'},
   {id:'nightmarket',nm:'夜市', ic:'🏮', cost:16000, dur:3, mult:1.85, happy:16, tour:20, desc:'傍晚開市！老街攤位與燈泡串亮起，邊逛邊吃最熱鬧'},
   {id:'farm',    nm:'農特產季', ic:'🍈', cost:18000, dur:4, mult:1.9, happy:12, tour:16, desc:'芭樂、白柚、蜂蜜一次展售，農產買氣大旺'},
   {id:'run',     nm:'路跑活動', ic:'🏃', cost:22000, dur:3, mult:2.1, happy:14, tour:18, desc:'環鎮路跑，跑者與加油團擠滿街道'},
   {id:'water',   nm:'跑水節',   ic:'💦', cost:30000, dur:3, mult:2.4, happy:18, tour:22, desc:'在八堡圳裡逆流跑水，全鎮一起下水同樂（二水招牌盛事）'},
-  {id:'concert', nm:'演唱會',   ic:'🎤', cost:45000, dur:2, mult:2.8, happy:22, tour:26, desc:'戶外演唱會，歌迷從外地湧入二水（最高等級慶典）'},
+  {id:'concert', nm:'演唱會',   ic:'🎤', cost:45000, dur:2, mult:2.8, happy:22, tour:26, desc:'戶外演唱會，歌迷從外地湧入二水'},
+  {id:'fireworks',nm:'濁水溪音樂煙火節', ic:'🎆', cost:60000, dur:3, mult:3.2, happy:26, tour:34, desc:'濁水溪畔音樂配煙火，夜空被彩色花火點亮，全鎮抬頭同樂'},
+  {id:'carnival',nm:'二水白柚國際嘉年華', ic:'🍐', cost:80000, dur:4, mult:3.6, happy:30, tour:42, desc:'白柚花車遊行＋國際市集，二水農產登上國際舞台（最高等級慶典）'},
 ];
 const EVENTS_BY_ID={}; EVENTS.forEach(e=>EVENTS_BY_ID[e.id]=e);
 /* ================= 四季與日夜（時間自動推進；約 90 秒一天、2 天一季，不干擾建造） =================
@@ -1050,6 +1070,8 @@ const CAT_INTRO={
   '老街小吃':'老街熱門小吃，排隊也要吃。',
 };
 function lmIntro(lm){ return LM_INTRO_ID[lm.id]||CAT_INTRO[lm.cat]||'二水在地特色地標，值得親自走訪。'; }
+/* v1.15 每個實體地標連到實際 Google 地標：官方搜尋 URL + URL 編碼「彰化縣二水鄉 地標名稱」（56 處共用同一規則） */
+function lmGoogleUrl(lm){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('彰化縣二水鄉 '+lm.name); }
 
 /* ================= 遊戲狀態 ================= */
 const SAVE_KEY='ershui-kaiken-v1';
@@ -1249,7 +1271,7 @@ let gridGroup=null; /* 可建設區格線（可開關） */
 let noBuildGroup=null, noBuildMats=[]; /* ⛰️ 不可蓋區邊界線（橘紅光邊，格線開關同步濃淡） */
 let walkers=[], farmerAnims=[], beeAnims=[], trains=[], vehicles=[], fieldAnims=[], smokePuffs=[], flowTex=null;
 let sunLight=null, hemiLight=null, ambLight=null, skyCanvas=null, skyTexture=null, waterMat=null, groundBaseColors=null;
-let starPoints=null, moonMesh=null, seasonDecor={}, nightGroup=null, animalGroup=null, passengerGroup=null;
+let starPoints=null, moonMesh=null, seasonDecor={}, nightGroup=null, nightHaloGroup=null, nightGlowMesh=null, animalGroup=null, passengerGroup=null;
 let animalAnims=[], fireflyMat=null, nightGlowMat=null, nightHaloMat=null, headlightMat=null, headConeMat=null;
 let edgePan={x:0,y:0};
 const GROW_CYCLE=24; /* 作物成長週期秒數（維持自然速度，不隨 30 秒結算放慢），採收動畫落在週期末段 */
@@ -1321,6 +1343,65 @@ function cyl(rt,rb,h,c,x,y,z,parent,seg){ const sg=(seg&&seg<=6)?seg:Math.max(se
   const m=new THREE.Mesh(geo, (c&&typeof c==='object')?c:M(c)); m.position.set(x||0,y||0,z||0); clayShadow(m); parent.add(m); return m; }
 function sph(r,c,x,y,z,parent){ const geo=geoCached('s'+gk(r),()=>new THREE.SphereGeometry(r,14,10));
   const m=new THREE.Mesh(geo, (c&&typeof c==='object')?c:M(c)); m.position.set(x||0,y||0,z||0); clayShadow(m); parent.add(m); return m; }
+/* ================= v1.15 效能最佳化 =================
+   1) addInstanced：同幾何＋同材質的重複物件（山林樹木、季節裝飾、夜燈）合併成 InstancedMesh，
+      外觀/位置/大小完全不變，draw call 由「每件一個」降為「每種一個」。
+   2) mergeStaticGroup：單格靜態模型（路網、住宅/商店/公園/學校）把同材質 mesh 的幾何烘焙合併，
+      減少每格 draw call。56 處地標專屬模型不合併（保留原版外觀與動畫部件），田地/牌樓也不合併。 */
+function addInstanced(parent,items,shadow){
+  const buckets=new Map();
+  items.forEach(it=>{ const k=it.geo.uuid+'|'+it.mat.uuid;
+    if(!buckets.has(k)) buckets.set(k,{geo:it.geo,mat:it.mat,list:[]});
+    buckets.get(k).list.push(it); });
+  let meshes=0;
+  buckets.forEach(b=>{ const im=new THREE.InstancedMesh(b.geo,b.mat,b.list.length);
+    const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),sv=new THREE.Vector3();
+    b.list.forEach((it,i)=>{ e.set(it.rx||0,it.ry||0,it.rz||0); q.setFromEuler(e);
+      v.set(it.x,it.y,it.z); const sc=(it.s===undefined?1:it.s);
+      sv.set(it.sx===undefined?sc:it.sx,it.sy===undefined?sc:it.sy,it.sz===undefined?sc:it.sz);
+      m4.compose(v,q,sv); im.setMatrixAt(i,m4); });
+    im.instanceMatrix.needsUpdate=true;
+    if(shadow!==false){ im.castShadow=true; im.receiveShadow=true; }
+    im.frustumCulled=false; /* 實例分布全圖，避免包圍球誤判整批被裁掉 */
+    parent.add(im); meshes++; });
+  return meshes;
+}
+function mergeStaticGroup(g){
+  g.updateMatrixWorld(true);
+  const inv=new THREE.Matrix4().copy(g.matrixWorld).invert();
+  const buckets=new Map();
+  g.traverse(o=>{ if(!o.isMesh||o.isInstancedMesh) return; const m=o.material;
+    if(!m||Array.isArray(m)||m.map||m.transparent) return; /* 貼圖/透明材質不合併（水面流動、光暈等） */
+    if(o.userData&&o.userData.noMerge) return;
+    if(!buckets.has(m)) buckets.set(m,{mat:m,meshes:[]});
+    buckets.get(m).meshes.push(o); });
+  const remove=[];
+  buckets.forEach(b=>{ if(b.meshes.length<2) return;
+    const pos=[],nor=[]; let cast=false,recv=false;
+    b.meshes.forEach(o=>{ const geo=o.geometry; if(!geo||!geo.attributes.position) return;
+      const mm=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld);
+      const nm=new THREE.Matrix3().getNormalMatrix(mm);
+      const p=geo.attributes.position,n=geo.attributes.normal;
+      const idx=geo.index?geo.index.array:null, count=idx?idx.length:p.count;
+      const v=new THREE.Vector3(),nv=new THREE.Vector3();
+      for(let i=0;i<count;i++){ const vi=idx?idx[i]:i;
+        v.fromBufferAttribute(p,vi).applyMatrix4(mm); pos.push(v.x,v.y,v.z);
+        if(n){ nv.fromBufferAttribute(n,vi).applyMatrix3(nm).normalize(); nor.push(nv.x,nv.y,nv.z); }
+        else nor.push(0,1,0); }
+      if(o.castShadow) cast=true; if(o.receiveShadow) recv=true;
+      remove.push(o); });
+    if(!pos.length) return;
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+    const mesh=new THREE.Mesh(geo,b.mat);
+    mesh.castShadow=cast; mesh.receiveShadow=recv; mesh.userData.merged=true;
+    g.add(mesh); });
+  remove.forEach(o=>{ if(o.parent) o.parent.remove(o); });
+  return g;
+}
+function disposeMerged(g){ if(!g) return;
+  g.traverse(o=>{ if(o.userData&&o.userData.merged&&o.geometry) o.geometry.dispose(); }); }
 
 function initScene(){
   scene=new THREE.Scene();
@@ -2174,7 +2255,7 @@ function buildField(rec,gx,gz){
   makeFarmer(g,-3.1,3.0,y+0.3,gx*10+gz);
   return g;
 }
-function buildHouse(rec,gx,gz){ /* 住宅三級：平房（斜屋頂小屋）／樓房（三層＋陽台）／大樓（高塔＋窗格牆），外觀一眼可分 */
+function buildHouse(rec,gx,gz){ /* 住宅六級：平房／樓房／大樓／社區大樓（雙塔）／幸福公寓（雙翼＋屋頂花園）／幸福社區（三塔＋空中連廊），外觀一眼可分 */
   const g=new THREE.Group(); const y=cellY(gx,gz); const lv=lvOf(rec);
   const c=PASTEL[Math.floor(hash2(gx,gz)*PASTEL.length)];
   if(lv===1){ /* 平房：粉彩牆＋金字塔屋頂＋煙囪、門廊、花箱、信箱 */
@@ -2197,7 +2278,7 @@ function buildHouse(rec,gx,gz){ /* 住宅三級：平房（斜屋頂小屋）／
     cyl(0.55,0.55,1.1,0x9aa3ab,2.2,y+7.75,-1.6,g,10); box(1.3,0.18,1.3,0x7a8794,2.2,y+8.35,-1.6,g); /* 屋頂水塔 */
     box(1.6,0.9,0.5,0x7ec850,-2.6,y+0.45,3.2,g); /* 門口綠籬 */
     makeTree(g,-3.7,-2.4,0.75);
-  } else { /* 大樓：高塔＋整面窗格、基座大廳、屋頂招牌與水塔 */
+  } else if(lv===3){ /* 大樓：高塔＋整面窗格、基座大廳、屋頂招牌與水塔 */
     box(8.0,1.1,7.4,0xf5e9dc,0,y+0.55,0,g); /* 基座 */
     box(7.0,11.0,6.4,c,0,y+6.6,0,g);
     for(let f=0;f<5;f++){ const wy=y+2.6+f*2.0;
@@ -2209,8 +2290,55 @@ function buildHouse(rec,gx,gz){ /* 住宅三級：平房（斜屋頂小屋）／
     box(2.0,2.2,0.3,0x6b4423,0,y+2.2,3.75,g); box(3.4,0.22,1.4,0x4a90d9,0,y+3.5,4.0,g); /* 大廳門＋雨遮 */
     sph(0.5,0x69bb7b,-3.4,y+1.5,3.9,g); sph(0.5,0x69bb7b,3.4,y+1.5,3.9,g); /* 門口圓形灌木 */
     makeTree(g,4.1,-2.8,0.85);
+  } else if(lv===4){ /* 社區大樓：雙塔＋裙樓大廳、層層陽台、屋頂花園 */
+    box(8.4,1.6,7.6,0xf5e9dc,0,y+0.8,0,g); /* 裙樓基座 */
+    [-2.15,2.15].forEach((tx,ti)=>{ const th=ti?12.6:14.2;
+      box(3.9,th,6.2,ti?0xfff3df:c,tx,y+1.6+th/2,-0.3,g);
+      box(4.3,0.4,6.6,0xff8fa3,tx,y+1.8+th,-0.3,g); /* 塔頂壓邊 */
+      for(let f=0;f<6;f++){ const wy=y+3.1+f*1.95; if(wy>y+1.2+th) break;
+        box(1.05,1.0,0.2,0x9fd8ef,tx-0.95,wy,2.85,g); box(1.05,1.0,0.2,0xbfe8f5,tx+0.95,wy,2.85,g);
+        box(3.5,0.18,0.85,0xffffff,tx,wy-0.72,3.15,g); } /* 陽台板 */
+      sph(0.55,0x69bb7b,tx-1.1,y+2.1+th,-1.6,g); sph(0.45,0xffa8c5,tx+1.2,y+2.0+th,0.6,g); }); /* 屋頂花園 */
+    box(2.4,2.3,0.3,0x6b4423,0,y+1.55,3.85,g); box(4.0,0.24,1.5,0x1fa89e,0,y+2.9,4.1,g); /* 社區大門＋雨遮 */
+    [-3.5,3.5].forEach(px=>sph(0.5,0x69bb7b,px,y+1.9,3.9,g));
+    makeTree(g,-4.0,3.4,0.8); makeTree(g,4.0,3.4,0.8,0xffa8c5);
+  } else if(lv===5){ /* 幸福公寓：雙翼高樓＋中央玻璃梯廳、暖色窗光、屋頂涼亭 */
+    box(8.6,1.4,7.8,0xfdf0e2,0,y+0.7,0,g);
+    [-2.6,2.6].forEach((tx,ti)=>{ const th=ti?15.4:16.8;
+      box(3.6,th,6.4,ti?c:0xfff6e8,tx,y+1.4+th/2,-0.4,g);
+      box(4.0,0.45,6.8,0xf2a65a,tx,y+1.6+th,-0.4,g);
+      for(let f=0;f<7;f++){ const wy=y+3.0+f*2.0; if(wy>y+1.0+th) break;
+        box(0.95,1.05,0.2,f%2?0xffd98a:0x9fd8ef,tx-0.85,wy,2.85,g);
+        box(0.95,1.05,0.2,f%2?0x9fd8ef:0xffd98a,tx+0.85,wy,2.85,g); } });
+    box(2.2,13.5,5.6,0x9fd8ef,0,y+8.1,-0.4,g); /* 中央玻璃梯廳 */
+    box(2.6,0.4,6.0,0x1fa89e,0,y+15.0,-0.4,g);
+    [-1.4,1.4].forEach(px=>cyl(0.12,0.12,1.7,0xb84a39,px,y+15.9,-0.4,g,6));
+    cyl(0.15,2.1,1.15,0xe2574c,0,y+17.3,-0.4,g,4).rotation.y=Math.PI/4; /* 屋頂涼亭 */
+    box(2.6,2.4,0.3,0x6b4423,0,y+1.6,3.95,g); box(4.4,0.26,1.6,0xff7d5c,0,y+3.0,4.15,g);
+    flowerBedRow(g,y);
+    makeTree(g,-4.1,-3.2,0.9); makeTree(g,4.1,-3.2,0.9,0xffa8c5);
+  } else { /* 幸福社區：三塔錯落＋空中連廊＋社區廣場噴泉，最高級住宅地標 */
+    box(8.8,1.5,8.0,0xf5e9dc,0,y+0.75,-0.2,g);
+    [[-2.9,15.5,c],[0,19.5,0xfff6e8],[2.9,17.0,0xd6ecff]].forEach(([tx,th,tc])=>{
+      box(2.9,th,5.8,tc,tx,y+1.5+th/2,-0.9,g);
+      box(3.3,0.45,6.2,0xff8fa3,tx,y+1.7+th,-0.9,g);
+      for(let f=0;f<8;f++){ const wy=y+3.2+f*2.05; if(wy>y+1.1+th) break;
+        box(0.85,1.0,0.2,f%3?0x9fd8ef:0xffd98a,tx-0.7,wy,2.05,g);
+        box(0.85,1.0,0.2,f%3?0xbfe8f5:0x9fd8ef,tx+0.7,wy,2.05,g); }
+      sph(0.5,0x69bb7b,tx,y+2.25+th,-2.2,g); });
+    box(6.4,1.1,2.2,0x9fd8ef,0,y+14.6,-0.9,g); /* 空中連廊 */
+    box(6.8,0.3,2.6,0x1fa89e,0,y+15.3,-0.9,g);
+    cyl(1.35,1.5,0.5,0xd9c8a9,0,y+1.75,3.3,g,14); cyl(1.15,1.15,0.16,0x7ec8f7,0,y+2.05,3.3,g,14); /* 廣場噴泉 */
+    cyl(0.12,0.18,1.0,0xffffff,0,y+2.5,3.3,g,8); sph(0.26,0xbfe8f5,0,y+3.1,3.3,g);
+    box(2.2,2.3,0.3,0x6b4423,-2.9,y+1.65,2.15,g); box(2.2,2.3,0.3,0x6b4423,2.9,y+1.65,2.15,g);
+    flowerBedRow(g,y);
+    makeTree(g,-4.2,3.6,0.85); makeTree(g,4.2,3.6,0.85,0xffa8c5);
   }
   return g;
+}
+function flowerBedRow(g,y){ /* 住宅高級版門口花圃列 */
+  [-3.4,-1.7,1.7,3.4].forEach((fx,i)=>{ box(1.4,0.45,0.8,[0xe88ca0,0xffd94d,0xba68c8,0xff8fa3][i],fx,y+0.55,4.15,g);
+    sph(0.22,0xffffff,fx-0.35,y+0.9,4.15,g); sph(0.2,0xff8fa3,fx+0.35,y+0.9,4.15,g); });
 }
 function buildSchool(rec,gx,gz){ /* 學校四級，造型明顯不同：幼稚園彩色小屋＋遊具／小學操場／中學教學樓／大學鐘樓校門 */
   const g=new THREE.Group(); const y=cellY(gx,gz); const lv=lvOf(rec);
@@ -2266,7 +2394,7 @@ function buildSchool(rec,gx,gz){ /* 學校四級，造型明顯不同：幼稚�
   }
   return g;
 }
-function buildShop(rec,gx,gz,color){ /* 商店三級：小商店（遮雨棚小店）／便利商店（玻璃店面＋條紋招牌帶）／大型商場（雙層玻璃帷幕＋大招牌） */
+function buildShop(rec,gx,gz,color){ /* 商店六級：小商店／便利商店／大型商場／百貨商場（三層櫥窗）／生活購物廣場（圓頂市集）／濁水溪觀光商城（摩天輪＋塔樓） */
   const g=new THREE.Group(); const y=cellY(gx,gz); const lv=lvOf(rec);
   const ac=color||0xff7d5c;
   if(lv===1){ /* 小商店 */
@@ -2284,7 +2412,7 @@ function buildShop(rec,gx,gz,color){ /* 商店三級：小商店（遮雨棚小�
     box(1.5,1.7,0.35,ac,-3.0,y+5.2,2.6,g); box(1.7,0.25,0.5,0xffffff,-3.0,y+6.15,2.6,g); /* 直立招牌 */
     box(7.8,0.14,1.6,0xd9d9d9,0,y+0.07,3.9,g); /* 店前步道 */
     box(0.9,0.65,0.5,0x7ec8f7,3.2,y+0.33,3.6,g); box(0.9,0.65,0.5,0xff8fa3,3.2,y+0.98,3.6,g); /* 堆疊貨箱 */
-  } else { /* 大型商場：雙層量體＋玻璃帷幕＋頂樓大招牌＋旗幟與植栽 */
+  } else if(lv===3){ /* 大型商場：雙層量體＋玻璃帷幕＋頂樓大招牌＋旗幟與植栽 */
     box(8.2,6.6,7.2,0xfff6ec,0,y+3.3,0,g);
     box(7.4,4.6,0.25,0x9fd8ef,0,y+2.9,3.65,g); /* 玻璃帷幕 */
     box(0.18,4.6,0.1,0xffffff,-1.85,y+2.9,3.8,g); box(0.18,4.6,0.1,0xffffff,0,y+2.9,3.8,g); box(0.18,4.6,0.1,0xffffff,1.85,y+2.9,3.8,g); /* 帷幕格框 */
@@ -2293,10 +2421,56 @@ function buildShop(rec,gx,gz,color){ /* 商店三級：小商店（遮雨棚小�
     [-3.6,3.6].forEach(fx=>{ cyl(0.07,0.07,3.4,0xcccccc,fx,y+8.2,3.4,g,6); box(1.3,0.8,0.08,fx<0?0xff6b81:0x4a90d9,fx+0.65,y+9.4,3.4,g); }); /* 屋頂旗幟 */
     [-3.3,3.3].forEach(px=>{ box(1.1,0.6,1.1,0xd9c8a9,px,y+0.3,4.3,g); sph(0.55,0x69bb7b,px,y+0.95,4.3,g); }); /* 入口植栽箱 */
     box(8.2,0.14,1.8,0xd9d9d9,0,y+0.07,4.4,g); /* 前庭步道 */
+  } else if(lv===4){ /* 百貨商場：三層量體＋層層櫥窗燈帶、圓弧轉角櫥窗、頂樓招牌塔 */
+    box(8.4,9.2,7.4,0xfff8ee,0,y+4.6,0,g);
+    for(let f=0;f<3;f++){ const wy=y+2.0+f*2.7;
+      box(7.6,1.7,0.25,f%2?0xbfe8f5:0x9fd8ef,0,wy,3.75,g); /* 整層櫥窗 */
+      box(8.5,0.32,7.5,[0xff8fa3,0xffd94d,0x7ec8f7][f],0,wy+1.15,0,g); } /* 彩色燈帶 */
+    cyl(1.15,1.15,9.2,0x9fd8ef,-4.05,y+4.6,3.55,g,14); /* 圓弧玻璃轉角 */
+    box(3.4,2.6,0.3,0x6b4423,0.6,y+1.3,3.8,g); box(5.2,0.26,1.7,ac,0.6,y+2.85,4.15,g); /* 入口＋雨遮 */
+    box(2.2,3.4,0.4,ac,3.1,y+11.0,2.8,g); box(2.5,0.3,0.55,0xffffff,3.1,y+12.85,2.8,g); /* 招牌塔 */
+    sph(0.42,0xffd94d,3.1,y+13.35,2.8,g);
+    [-3.6,3.9].forEach(px=>{ box(1.0,0.6,1.0,0xd9c8a9,px,y+0.3,4.35,g); sph(0.5,0x69bb7b,px,y+0.92,4.35,g); });
+    box(8.4,0.14,1.8,0xd9d9d9,0,y+0.07,4.4,g);
+  } else if(lv===5){ /* 生活購物廣場：低寬量體＋中央圓頂、拱門入口、市集棚與旗海 */
+    box(8.6,5.6,7.6,0xfff3df,0,y+2.8,-0.4,g);
+    box(7.8,3.2,0.25,0x9fd8ef,0,y+2.2,3.45,g);
+    [-2.6,0,2.6].forEach(wx=>box(0.2,3.2,0.12,0xffffff,wx,y+2.2,3.6,g));
+    box(8.7,0.9,0.4,ac,0,y+5.35,3.45,g); /* 主招牌帶 */
+    const dome=sph(2.5,0x7ec8f7,0,y+5.6,-0.6,g); dome.scale.y=0.72; /* 中央圓頂 */
+    cyl(0.12,0.12,1.5,0xcccccc,0,y+7.9,-0.6,g,6); box(1.5,0.85,0.08,0xff6b81,0.75,y+8.35,-0.6,g); /* 圓頂旗幟 */
+    [-3.1,3.1].forEach(px=>{ const awn=box(2.6,0.16,1.7,px<0?0xe2574c:0x1fa89e,px,y+2.5,4.05,g); awn.rotation.x=0.28; /* 市集棚 */
+      box(2.2,0.9,1.1,0x9a6a44,px,y+0.75,4.05,g);
+      [-0.7,0,0.7].forEach((ox,j)=>sph(0.26,[0xffb03a,0x8fd07a,0xff8fa3][j],px+ox,y+1.4,4.05,g)); });
+    box(2.8,2.7,0.3,0x6b4423,0,y+1.35,3.55,g);
+    [-4.0,-2.0,2.0,4.0].forEach((fx,i)=>{ cyl(0.06,0.06,3.0,0xcccccc,fx,y+7.0,3.2,g,6);
+      box(1.1,0.7,0.07,[0xff6b81,0xffd94d,0x4a90d9,0x69bb7b][i],fx+0.55,y+8.15,3.2,g); }); /* 屋頂旗海 */
+    box(8.6,0.14,1.9,0xe8dcc8,0,y+0.07,4.45,g);
+  } else { /* 濁水溪觀光商城：塔樓＋摩天輪＋玻璃帷幕，觀光地標級商城 */
+    box(7.6,8.6,7.0,0xfff8ee,-0.6,y+4.3,-0.4,g);
+    box(6.8,5.6,0.25,0x9fd8ef,-0.6,y+3.8,3.15,g);
+    [-2.85,-0.6,1.65].forEach(wx=>box(0.18,5.6,0.12,0xffffff,wx,y+3.8,3.3,g));
+    box(7.8,1.2,0.4,ac,-0.6,y+8.15,3.1,g); /* 頂樓大招牌 */
+    box(2.4,13.5,5.6,0xd6ecff,3.35,y+6.75,-0.9,g); /* 觀光塔樓 */
+    box(2.8,0.45,6.0,0xff8fa3,3.35,y+13.7,-0.9,g);
+    for(let f=0;f<5;f++) box(1.5,1.1,0.2,f%2?0xffd98a:0x9fd8ef,3.35,y+3.0+f*2.3,1.95,g);
+    sph(0.5,0xffd94d,3.35,y+14.4,-0.9,g);
+    /* 小摩天輪（左前廣場）：輪圈＋輻條＋彩色車廂＋支架 */
+    const wheel=new THREE.Group(); wheel.position.set(-3.55,y+4.6,3.1); g.add(wheel);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(2.55,0.13,8,28),M(0xff7d5c)); clayShadow(rim); wheel.add(rim);
+    for(let i=0;i<6;i++){ const a=i/6*Math.PI*2;
+      const spoke=box(0.1,5.0,0.1,0xffffff,0,0,0,wheel); spoke.rotation.z=a;
+      const cab=sph(0.42,[0xff8fa3,0xffd94d,0x7ec8f7,0x8fd07a,0xba68c8,0xffb03a][i],Math.cos(a)*2.55,Math.sin(a)*2.55,0,wheel);
+      cab.scale.y=1.15; }
+    sph(0.34,0xffd94d,0,0,0.12,wheel);
+    [-0.9,0.9].forEach(ox=>{ const leg=box(0.22,4.8,0.22,0x7a8794,-3.55+ox,y+2.2,3.1,g); leg.rotation.z=ox>0?0.2:-0.2; });
+    box(3.0,2.6,0.3,0x6b4423,-0.6,y+1.3,3.2,g); box(4.8,0.26,1.7,0x37474f,-0.6,y+2.85,3.55,g);
+    box(8.6,0.14,1.9,0xd9d9d9,0,y+0.07,4.45,g);
+    makeTree(g,4.15,3.9,0.75,0xffa8c5);
   }
   return g;
 }
-function buildPark(rec,gx,gz){ /* 公園三級：小公園（草地樹椅）／中央公園（噴泉＋涼亭＋花圃）／森林公園（大樹群＋蜿蜒步道） */
+function buildPark(rec,gx,gz){ /* 公園六級：小公園／中央公園／森林公園／生態公園（生態池木棧道）／親水生態園區（溪流拱橋）／二水森林生態公園（大湖觀景台） */
   const g=new THREE.Group(); const y=cellY(gx,gz); const lv=lvOf(rec);
   cyl(4.3,4.3,0.3,0xa8e6a1,0,y+0.15,0,g,18);
   const flowerRing=(r,n,cols)=>{ for(let i=0;i<n;i++){ const a=i/n*Math.PI*2+hash2(gx,gz)*0.4;
@@ -2317,7 +2491,7 @@ function buildPark(rec,gx,gz){ /* 公園三級：小公園（草地樹椅）／�
     box(1.7,0.4,1.0,0xe88ca0,-2.9,y+0.5,2.9,g); box(1.7,0.4,1.0,0xffd94d,2.9,y+0.5,-0.6,g); /* 花圃 */
     flowerRing(4.0,12,[0xff8fa3,0xffd94d,0xba68c8,0xffffff]);
     box(2.2,0.5,0.7,0xc98d5e,1.9,y+0.6,3.3,g);
-  } else { /* 森林公園：大樹群＋蜿蜒步道＋岩石與小池 */
+  } else if(lv===3){ /* 森林公園：大樹群＋蜿蜒步道＋岩石與小池 */
     const big=makeTree(g,-1.4,-1.2,1.75); /* 中央大樹 */
     makeTree(g,2.9,-2.6,1.25); makeTree(g,-3.3,2.2,1.15,0xffa8c5); makeTree(g,3.1,2.4,1.05); makeTree(g,0.6,-3.4,0.95); makeTree(g,-3.6,-3.4,0.9);
     const p1=box(4.6,0.13,1.25,0xf2e3c6,-1.2,y+0.36,2.9,g); p1.rotation.y=0.35; /* 蜿蜒步道 */
@@ -2327,6 +2501,59 @@ function buildPark(rec,gx,gz){ /* 公園三級：小公園（草地樹椅）／�
     box(2.2,0.5,0.7,0xc98d5e,1.6,y+0.6,3.6,g);
     flowerRing(3.9,14,[0xff8fa3,0xffd94d,0xffffff,0xba68c8]);
     sph(0.3,0xff8fa3,2.2,y+0.45,-3.6,g); sph(0.26,0xffd94d,-0.6,y+0.45,3.8,g); /* 散落花叢 */
+  } else if(lv===4){ /* 生態公園：生態池＋木棧道、蘆葦荷葉、蝴蝶花圃、觀鳥小屋 */
+    const pond=cyl(2.5,2.5,0.16,0x7ec8f7,-1.2,y+0.38,-0.8,g,18); pond.scale.set(1.25,1,0.9); /* 生態池 */
+    [[-2.6,-1.6],[-0.4,-0.2],[-1.7,0.4]].forEach(([lx,lz])=>{ const pad=cyl(0.42,0.42,0.08,0x4fae5f,lx,y+0.5,lz,g,10);
+      sph(0.17,0xffa8c5,lx+0.18,y+0.66,lz,g); }); /* 荷葉＋荷花 */
+    for(let i=0;i<7;i++){ const a=i/7*Math.PI*2; /* 池邊蘆葦 */
+      cyl(0.035,0.05,1.25,0x69bb7b,-1.2+Math.cos(a)*3.15,y+0.95,-0.8+Math.sin(a)*2.3,g,5);
+      sph(0.1,0xd9b57e,-1.2+Math.cos(a)*3.15,y+1.62,-0.8+Math.sin(a)*2.3,g); }
+    const deck=box(5.6,0.18,1.25,0xc98d5e,0.4,y+0.62,2.5,g); deck.rotation.y=-0.22; /* 木棧道 */
+    [-2.2,-0.8,0.8,2.2].forEach(ox=>cyl(0.09,0.09,0.65,0x8a5a38,0.4+ox,y+0.32,2.5-ox*0.22,g,6));
+    box(1.9,1.7,1.6,0xf3e8d2,3.25,y+1.15,-2.9,g); roofPyramid(g,1.65,1.0,0x69bb7b,y+2.5).position.x=3.25; /* 觀鳥小屋 */
+    g.children[g.children.length-1].position.z=-2.9;
+    box(0.95,0.75,0.14,0x37474f,3.25,y+1.35,-2.05,g); /* 觀鳥窗 */
+    makeTree(g,-3.6,-3.4,1.25); makeTree(g,3.7,1.6,1.1,0xffa8c5); makeTree(g,-3.8,2.9,1.0);
+    flowerRing(4.05,16,[0xff8fa3,0xffd94d,0xba68c8,0xffffff]);
+    [[2.6,3.4],[-2.9,3.7]].forEach(([bx,bz],i)=>{ /* 蝴蝶（停在花上） */
+      const w1=sph(0.2,i?0xba68c8:0xff8fa3,bx-0.18,y+0.95,bz,g); w1.scale.set(1,0.35,0.7); w1.rotation.z=0.5;
+      const w2=sph(0.2,i?0xba68c8:0xff8fa3,bx+0.18,y+0.95,bz,g); w2.scale.set(1,0.35,0.7); w2.rotation.z=-0.5; });
+    box(2.2,0.5,0.7,0xc98d5e,2.9,y+0.6,3.5,g);
+  } else if(lv===5){ /* 親水生態園區：蜿蜒溪流＋紅拱橋、瀑布岩石、涼亭與水車 */
+    const stream=box(8.6,0.15,2.1,0x5db9e2,0,y+0.38,0.4,g); stream.rotation.y=0.3; /* 溪流 */
+    const stream2=box(5.4,0.15,1.8,0x7ec8f7,-1.4,y+0.4,-1.9,g); stream2.rotation.y=-0.45;
+    for(let i=0;i<6;i++){ const a=-0.7+i*0.28; /* 紅拱橋（弧形橋面＋欄杆柱） */
+      const seg=box(1.05,0.2,2.3,0xe2574c,Math.sin(a)*3.1,y+0.85+Math.cos(a)*0.95,0.4-Math.sin(a)*0.95,g);
+      seg.rotation.z=-a*0.8; seg.rotation.y=0.3;
+      cyl(0.07,0.07,0.75,0xffffff,Math.sin(a)*3.1,y+1.35+Math.cos(a)*0.95,1.45-Math.sin(a)*0.95,g,6); }
+    [[-3.7,-3.3,0.85],[-2.8,-3.7,0.6],[3.8,-3.5,0.7]].forEach(([rx,rz,rr])=>sph(rr,0x9aa3ab,rx,y+0.6,rz,g).scale.y=0.75); /* 瀑布岩石 */
+    const fall=box(1.15,1.7,0.14,0xbfe8f5,-3.25,y+1.15,-2.95,g); fall.rotation.x=0.25; /* 小瀑布 */
+    const wz=3.15; [-1,1].forEach(sx=>[-1,1].forEach(sz=>cyl(0.11,0.11,1.9,0xb84a39,2.9+sx*1.0,y+1.25,wz+sz*1.0,g,6)));
+    cyl(0.2,1.85,1.05,0x1fa89e,2.9,y+2.7,wz,g,4).rotation.y=Math.PI/4; /* 親水涼亭 */
+    const wheel=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.11,8,18),M(0x9a6a44));
+    wheel.position.set(-3.4,y+1.35,2.9); wheel.rotation.y=0.5; clayShadow(wheel); g.add(wheel); /* 水車 */
+    for(let i=0;i<4;i++){ const sp=box(0.09,1.85,0.09,0xc98d5e,-3.4,y+1.35,2.9,g); sp.rotation.y=0.5; sp.rotation.x=i*Math.PI/4; }
+    makeTree(g,-4.0,0.9,1.15,0xffa8c5); makeTree(g,4.0,-1.4,1.2); makeTree(g,0.9,-3.8,1.0);
+    flowerRing(4.05,18,[0xff8fa3,0xffd94d,0xffffff,0x7ec8f7]);
+    box(2.2,0.5,0.7,0xc98d5e,-1.9,y+0.6,3.7,g);
+  } else { /* 二水森林生態公園：大湖＋觀景台、大樹群、花海與入口牌樓 */
+    const lake=cyl(2.9,2.9,0.16,0x5db9e2,0.7,y+0.38,0.9,g,20); lake.scale.set(1.2,1,0.88); /* 大湖 */
+    [[-0.6,0.2],[1.9,1.7],[0.5,2.1]].forEach(([lx,lz])=>{ cyl(0.4,0.4,0.08,0x4fae5f,lx,y+0.5,lz,g,10);
+      sph(0.16,0xffa8c5,lx+0.16,y+0.65,lz,g); });
+    sph(0.3,0xffffff,2.5,y+0.62,0.1,g).scale.set(1.25,0.8,0.9); sph(0.17,0xffffff,2.95,y+0.88,0.1,g); /* 湖面天鵝 */
+    box(0.32,0.09,0.12,0xff9f1c,3.2,y+0.84,0.1,g);
+    /* 觀景台：木平台＋階梯＋欄杆＋望遠鏡 */
+    box(3.0,0.3,2.4,0xc98d5e,-2.7,y+2.15,-2.6,g);
+    [[-3.9,-3.6],[-1.5,-3.6],[-3.9,-1.6],[-1.5,-1.6]].forEach(([px,pz])=>cyl(0.13,0.15,2.0,0x8a5a38,px,y+1.15,pz,g,6));
+    box(3.0,0.5,0.1,0xffffff,-2.7,y+2.75,-1.45,g); box(0.1,0.5,2.4,0xffffff,-1.25,y+2.75,-2.6,g);
+    const scope=cyl(0.11,0.15,0.85,0x37474f,-2.2,y+3.0,-1.9,g,8); scope.rotation.x=1.05; /* 望遠鏡 */
+    for(let i=0;i<3;i++) box(1.5,0.22,0.62,0xd9b57e,-2.7,y+0.5+i*0.62,-0.55-i*0.55,g); /* 階梯 */
+    makeTree(g,3.9,-3.3,1.55); makeTree(g,-4.1,2.6,1.3,0xffa8c5); makeTree(g,4.1,3.2,1.2); makeTree(g,-0.6,-4.0,1.1);
+    /* 入口小牌樓＋花海 */
+    [-1.5,1.5].forEach(px=>cyl(0.14,0.17,2.5,0xb84a39,px,y+1.55,4.15,g,8));
+    box(3.9,0.42,0.3,0x1fa89e,0,y+2.95,4.15,g); box(3.3,0.3,0.24,0xe2574c,0,y+2.5,4.15,g);
+    flowerRing(4.1,22,[0xff8fa3,0xffd94d,0xba68c8,0xffffff,0xffb03a]);
+    box(2.2,0.5,0.7,0xc98d5e,3.4,y+0.6,3.9,g); box(2.2,0.5,0.7,0xc98d5e,-3.5,y+0.6,-0.6,g);
   }
   return g;
 }
@@ -6587,9 +6814,10 @@ function archwaySign(text){ /* LED 電子看板牌面：深色面板＋霓虹邊
   return new THREE.Mesh(new THREE.PlaneGeometry(13.0,13.0*640/2048),
     new THREE.MeshBasicMaterial({map:tex,transparent:true}));
 }
-/* 📺 v1.14 迎賓牌樓燈光：全部牌樓共用同一組材質（金屬/面板/霓虹/燈珠亮暗各 3 色），
-   燈珠只換共用材質做流水燈，不逐燈建材質；stepArchwayLights 節流（約每 0.18 秒一步）更新。 */
-let archwayBulbs=[], archwayLightStep=-1; /* {m:燈珠mesh, ph:流水相位} */
+/* 📺 迎賓牌樓燈光：全部牌樓共用同一組材質（金屬/面板/霓虹）。
+   v1.15 效能：每座牌樓 52 顆跑馬燈珠改為 1 個 InstancedMesh（instanceColor 做三色流水亮暗），
+   stepArchwayLights 節流（約每 0.18 秒一步）只更新實例顏色。 */
+let archwayBulbs=[], archwayLightStep=-1; /* {mesh:InstancedMesh, items:[{ph,ci}], group} */
 const ARCH_MATS={
   metal:new THREE.MeshStandardMaterial({color:0x9db4c6,roughness:0.32,metalness:0.75}),
   darkMetal:new THREE.MeshStandardMaterial({color:0x2b3a4a,roughness:0.38,metalness:0.7}),
@@ -6597,8 +6825,7 @@ const ARCH_MATS={
   glowCyan:new THREE.MeshBasicMaterial({color:0x22d3ee}),
   glowPink:new THREE.MeshBasicMaterial({color:0xf472b6}),
   glowAmber:new THREE.MeshBasicMaterial({color:0xfbbf24}),
-  bulbBright:[0x22d3ee,0xf472b6,0xfbbf24].map(c=>new THREE.MeshBasicMaterial({color:c})),
-  bulbDim:[0x0e4a5a,0x5a2438,0x5a4210].map(c=>new THREE.MeshBasicMaterial({color:c})),
+  bulbInst:new THREE.MeshBasicMaterial({color:0xffffff}), /* 燈珠 InstancedMesh 共用材質，顏色走 instanceColor */
 };
 const ARCH_BULB_BASE=[new THREE.Color(0x22d3ee),new THREE.Color(0xf472b6),new THREE.Color(0xfbbf24)];
 function stepArchwayLights(t){ if(!archwayBulbs.length) return;
@@ -6606,18 +6833,20 @@ function stepArchwayLights(t){ if(!archwayBulbs.length) return;
   archwayLightStep=step;
   /* 夜晚更明顯：亮珠增亮、暗珠更暗，對比拉大；白天對比柔和仍看得出流水 */
   const bright=1+nightF*0.55, dim=0.42-nightF*0.22;
-  for(let i=0;i<3;i++){ ARCH_MATS.bulbBright[i].color.copy(ARCH_BULB_BASE[i]).multiplyScalar(bright);
-    ARCH_MATS.bulbDim[i].color.copy(ARCH_BULB_BASE[i]).multiplyScalar(dim); }
   /* 霓虹邊框/信標呼吸脈動（共用材質改一次顏色，全鎮牌樓同步） */
   const pulse=0.82+0.28*Math.sin(t*3.4)+nightF*0.35;
   ARCH_MATS.glowCyan.color.setHex(0x22d3ee).multiplyScalar(pulse);
   ARCH_MATS.glowPink.color.setHex(0xf472b6).multiplyScalar(0.85+0.3*Math.sin(t*3.4+2.1)+nightF*0.35);
   ARCH_MATS.glowAmber.color.setHex(0xfbbf24).multiplyScalar(0.85+0.3*Math.sin(t*3.4+4.2)+nightF*0.35);
-  const visR=camR*1.25+80, visR2=visR*visR; /* 離鏡頭遠的牌樓跳過材質切換（回來時下一步自動同步） */
-  archwayBulbs=archwayBulbs.filter(b=>b.m.parent&&isAttached(b.m));
-  for(const b of archwayBulbs){ const g=b.m.parent; if(!g) continue;
+  const visR=camR*1.25+80, visR2=visR*visR; /* 離鏡頭遠的牌樓跳過顏色更新（回來時下一步自動同步） */
+  archwayBulbs=archwayBulbs.filter(b=>b.mesh.parent&&isAttached(b.mesh));
+  const tmpC=new THREE.Color();
+  for(const b of archwayBulbs){ const g=b.group; if(!g) continue;
     const dx=g.position.x-camTx, dz=g.position.z-camTz; if(dx*dx+dz*dz>visR2) continue;
-    const on=((b.ph+step)%3===0); b.m.material=on?ARCH_MATS.bulbBright[b.ci]:ARCH_MATS.bulbDim[b.ci]; } }
+    b.items.forEach((it,i)=>{ const on=((it.ph+step)%3===0);
+      tmpC.copy(ARCH_BULB_BASE[it.ci]).multiplyScalar(on?bright:dim);
+      b.mesh.setColorAt(i,tmpC); });
+    if(b.mesh.instanceColor) b.mesh.instanceColor.needsUpdate=true; } }
 function buildArchway(rec,gx,gz){ /* 📺 迎賓牌樓 v1.12.1：科技 LED 電子看板——金屬雙柱＋大面積深色發光面板＋霓虹光條/跑馬燈珠（不分等級） */
   const y=cellY(gx,gz);
   const g=new THREE.Group();
@@ -6652,10 +6881,19 @@ function buildArchway(rec,gx,gz){ /* 📺 迎賓牌樓 v1.12.1：科技 LED 電�
     [[-6.92,2.44],[6.92,2.44],[-6.92,-2.44],[6.92,-2.44]].forEach(([cx,cy])=>noShadow(sph(0.25,glowPink,cx,py+cy,z,g)));
   });
   const bulbGeo=geoCached('archBulb',()=>new THREE.SphereGeometry(0.13,10,8));
+  const bulbItems=[];
   [0.74,-0.74].forEach(z=>{ for(let i=0;i<13;i++){ const bx=-6.3+i*1.05; /* 跑馬燈珠：上下兩排三色交替，流水方向上排向右、下排向左繞圈 */
-    [[py+2.44,i],[py-2.44,12-i]].forEach(([by,ph])=>{ const b=new THREE.Mesh(bulbGeo,ARCH_MATS.bulbBright[i%3]);
-      b.position.set(bx,by,z); noShadow(b); g.add(b);
-      archwayBulbs.push({m:b,ph:ph,ci:i%3}); }); } });
+    [[py+2.44,i],[py-2.44,12-i]].forEach(([by,ph])=>bulbItems.push({x:bx,y:by,z,ph,ci:i%3})); } });
+  const bulbMesh=new THREE.InstancedMesh(bulbGeo,ARCH_MATS.bulbInst,bulbItems.length); /* v1.15：52 顆燈珠 1 個 draw call */
+  { const m4=new THREE.Matrix4();
+    bulbItems.forEach((it,i)=>{ m4.makeTranslation(it.x,it.y,it.z); bulbMesh.setMatrixAt(i,m4);
+      bulbMesh.setColorAt(i,ARCH_BULB_BASE[it.ci]); });
+    bulbMesh.instanceMatrix.needsUpdate=true;
+    if(bulbMesh.instanceColor) bulbMesh.instanceColor.needsUpdate=true; }
+  bulbMesh.castShadow=false; bulbMesh.receiveShadow=false; bulbMesh.frustumCulled=false;
+  g.add(bulbMesh);
+  archwayBulbs.push({mesh:bulbMesh,items:bulbItems,group:g});
+  archwayLightStep=-1; /* 新牌樓下一幀就同步流水顏色 */
   [-2.2,2.2].forEach(x=>box(0.18,0.55,0.18,metal,x,y+9.05,0,g)); /* 頂部投光燈桿＋琥珀光條＋粉紅信標 */
   box(5.8,0.24,0.52,darkMetal,0,y+9.38,0,g);
   noShadow(box(5.4,0.1,0.12,glowAmber,0,y+9.24,0.28,g));
@@ -6683,6 +6921,8 @@ function buildModel(rec,gx,gz){
   else if(rec.t==='landmark') g=buildLandmark(rec,gx,gz);
   else if(rec.t==='archway') g=buildArchway(rec,gx,gz);
   else g=new THREE.Group();
+  /* v1.15 效能：路網與分級建築同材質幾何合併（外觀不變）；地標專屬模型、田地動畫、牌樓燈珠不合併 */
+  if(rec.deck||rec.rail||rec.road||rec.t==='road'||rec.t==='rail'||rec.t==='canal'||rec.t==='house'||rec.t==='shop'||rec.t==='park'||rec.t==='school') mergeStaticGroup(g);
   const c=cellXZ(gx,gz); g.position.x=c.x; g.position.z=c.z;
   g.rotation.y=(rec.rot||0)*Math.PI/4; /* rot 以 45° 為單位（0~7）；地標與迎賓牌樓可旋轉，路網恆為 0 */
   return g;
@@ -7800,7 +8040,7 @@ function upgradableRec(gx,gz){ /* 可點開升級/改種視窗的既有建築（
 }
 function refreshCell(gx,gz){
   const k=key(gx,gz);
-  if(builtGroups[k]){ scene.remove(builtGroups[k]); delete builtGroups[k]; }
+  if(builtGroups[k]){ disposeMerged(builtGroups[k]); scene.remove(builtGroups[k]); delete builtGroups[k]; }
   const rec=cells[k]; if(!rec) return;
   const g=buildModel(rec,gx,gz); scene.add(g); builtGroups[k]=g;
 }
@@ -8263,16 +8503,34 @@ function rebuildCritters(){
   rebuildAnimals();   /* 生態小動物依目前水圳/田地/山區重新佈置 */
   reattachWishes();   /* 居民心願氣泡重新掛到新的居民身上（建造重建行走者後不消失） */
 }
-/* 山林裝飾（開局自然景觀，非建築） */
+/* 山林裝飾（開局自然景觀，非建築）
+   v1.15 效能：110 棵樹原本每棵 9 個 mesh（共約 990 個 draw call），改 InstancedMesh 依零件/顏色分桶，
+   位置、大小、顏色與 makeTree 完全相同，外觀不變，draw call 降到約 14 個。 */
 function plantForest(){
-  let n=0;
+  const items=[]; let n=0;
+  const trunkGeo=geoCached('c0.26,0.38,1.3,14',()=>new THREE.CylinderGeometry(0.26,0.38,1.3,14));
+  const sphGeo=r=>geoCached('s'+gk(r),()=>new THREE.SphereGeometry(r,14,10));
   for(let gx=0;gx<COLS;gx++) for(let gz=0;gz<ROWS;gz++){
     if(LM_SITE[21].gx===gx&&LM_SITE[21].gz===gz) continue; /* 山上限定地標指定格不種裝飾樹，免得和標示／模型重疊 */
     if(LM_SITE[24].gx===gx&&LM_SITE[24].gz===gz) continue;
     if(terrainType(gx,gz)==='slope'&&hash2(gx*3,gz*7)>0.45){ const cc=cellXZ(gx,gz);
-      const t=makeTree(scene, cc.x+(hash2(gx,gz)-0.5)*5, cc.z+(hash2(gz,gx)-0.5)*5, 1.1+hash2(gx,gz*2)*0.7, hash2(gx,gz)>0.8?0xffc7dd:0x4e9e5f);
-      t.children.forEach(m=>{}); t.position.y=cellY(gx,gz)-0.2; n++; }
+      const tx=cc.x+(hash2(gx,gz)-0.5)*5, tz=cc.z+(hash2(gz,gx)-0.5)*5;
+      const sc=1.1+hash2(gx,gz*2)*0.7, ty=cellY(gx,gz)-0.2;
+      const foliage=hash2(gx,gz)>0.8?0xffc7dd:0x4e9e5f;
+      const leaf=foliage, leaf2=(foliage===0xffc7dd?0xffc2d9:0x74c96f), leaf3=foliage;
+      const put=(geo,col,ox,oy,oz,sy)=>items.push({geo,mat:M(col),x:tx+ox*sc,y:ty+oy*sc,z:tz+oz*sc,sx:sc,sy:sc*(sy||1),sz:sc});
+      put(trunkGeo,0xb07a52,0,0.65,0);
+      put(sphGeo(1.45),leaf,0,2.35,0,0.88);
+      put(sphGeo(1.0),leaf2,0.95,1.85,0.35,0.85);
+      put(sphGeo(0.95),leaf3,-0.95,1.95,-0.25,0.85);
+      put(sphGeo(0.8),leaf2,0.15,3.05,-0.4,0.85);
+      put(sphGeo(0.62),leaf,-0.45,2.75,0.55,0.85);
+      put(sphGeo(0.17),0xffe066,0.85,2.6,0.6);
+      put(sphGeo(0.15),0xff8fa3,-0.75,2.7,0.55);
+      put(sphGeo(0.14),0xffffff,0.1,3.35,0.35);
+      n++; }
   }
+  addInstanced(scene,items,true);
   return n;
 }
 /* ================= 輸入：點選 / 拖曳畫線 / 視角 ================= */
@@ -8603,8 +8861,8 @@ function openTierSheet(mode,type,cell){
     ? '⬆️ 升級改建：'+tNm+'（目前 '+TIERS[type][curLv].nm+'）'
     : TOOL_BY_ID[type].ic+' 選擇'+tNm+'等級';
   document.getElementById('tierNote').textContent= mode==='upgrade'
-    ? '先點選想升級的等級（只補差價、不能降級），再按「確認升級」才會扣款；按取消、✕ 或點卡片外都不會扣款。效果點卡片右上角 ⓘ 看。'
-    : '選好等級後點地圖上的格子放下（費用依等級）；之後點既有'+tNm+'就會跳出升級視窗。效果點卡片右上角 ⓘ 看。';
+    ? '先點選想升級的等級（只補差價、不能降級），再按「確認升級」才會扣款；按取消、✕ 或點卡片外都不會扣款。效果寫在卡片上，詳細說明點右上角 ⓘ。'
+    : '選好等級後點地圖上的格子放下（費用依等級）；之後點既有'+tNm+'就會跳出升級視窗。效果寫在卡片上，詳細說明點右上角 ⓘ。';
   const grid=document.getElementById('tierGrid');
   grid.innerHTML=TIERS[type].slice(1).map((tv0,ix)=>{ const lv=ix+1, tv=TIERS[type][lv];
     let oc, cant=false, cur=false;
@@ -8616,6 +8874,7 @@ function openTierSheet(mode,type,cell){
     return '<button class="optCard'+(cur?' cur':'')+(cant?' cant':'')+'" data-lv="'+lv+'" aria-label="'+tv.nm+'，費用 '+tv.cost+' 金幣，'+tv.desc+'">'
       +INFO_BTN
       +'<div class="oi">'+tv.ic+'</div><div class="on2">'+tv.nm+'</div>'
+      +'<div class="ofx">'+tv.desc+'</div>'
       +'<span class="oc">'+oc+'</span></button>';
   }).join('');
   bindInfoBtns(grid,b=>{ const lv=Number(b.dataset.lv), tv=TIERS[type][lv];
@@ -8630,6 +8889,7 @@ function openTierSheet(mode,type,cell){
     const diff=tv?tv.cost-TIERS[type][curLv].cost:0;
     btnOk.disabled=!tv||coins<diff;
     btnOk.textContent=tv?('✅ 確認升級為'+tv.ic+' '+tv.nm+'（補 🪙 '+diff+'）'):'✅ 確認升級';
+    if(tv) document.getElementById('tierNote').textContent='目前 '+TIERS[type][curLv].ic+' '+TIERS[type][curLv].nm+'（'+TIERS[type][curLv].desc+'）→ 升級後 '+tv.ic+' '+tv.nm+'（'+tv.desc+'），補差價 🪙 '+diff+(coins<diff?'（金幣不足，還差 '+(diff-coins)+'）':'')+'；按「確認升級」才扣款，按取消、✕ 或點卡片外都不扣款。';
   };
   grid.querySelectorAll('.optCard[data-lv]').forEach(b=>b.addEventListener('click',()=>{
     const lv=Number(b.dataset.lv), tv=TIERS[type][lv];
@@ -9415,7 +9675,7 @@ function resetGameInPlace(){
   curTier={house:1,shop:1,park:1,school:2}; toolBadgeDismissed=''; curTab=null;
   for(const k in blockedNotified) delete blockedNotified[k];
   /* 場景模型全部清掉重建 */
-  for(const k in builtGroups){ scene.remove(builtGroups[k]); }
+  for(const k in builtGroups){ disposeMerged(builtGroups[k]); scene.remove(builtGroups[k]); }
   builtGroups={}; fieldAnims=[]; farmerAnims=[]; beeAnims=[];
   bubbles.forEach(b=>{ if(b.sp.parent) b.sp.parent.remove(b.sp); }); bubbles=[];
   wishes.forEach(w=>{ if(w.sp.parent) w.sp.parent.remove(w.sp); }); wishes=[];
@@ -9529,6 +9789,7 @@ function bindUI(){
     rec.rot=((rec.rot||0)+1)%8; refreshCell(lmInfoCtx.gx,lmInfoCtx.gz); syncDisasterVisuals();
     document.getElementById('lmInfoRot').textContent=(rec.rot*45)+'°'; save();
     toast('🔄 「'+(rec.t==='archway'?'迎賓牌樓':LM_BY_ID[rec.lm].name)+'」已轉到 '+(rec.rot*45)+'°'); });
+  document.getElementById('btnLmGoogle').addEventListener('click',e=>e.stopPropagation()); /* 只開新分頁，不觸發旋轉/拆除等遊戲操作 */
   document.getElementById('btnRepair').addEventListener('click',doRepair);
   document.getElementById('btnMonkeyTalk').addEventListener('click',doMonkeyNegotiate);
   document.getElementById('btnWinContinue').addEventListener('click',()=>closeSheet('winSheet'));
@@ -9621,6 +9882,9 @@ function openLmInfo(gx,gz){
     +'<div><b>效果</b> '+lmFxText(lm)+'</div>'
     +'<div style="margin-top:.35rem;color:var(--ink2);font-weight:700">想換個朝向？用下面的按鈕把模型每次轉 45°，方向會存檔保留，下次打開還在。</div>';
   document.getElementById('lmInfoRot').textContent=((rec.rot||0)*45)+'°';
+  const gl=document.getElementById('btnLmGoogle'); /* 📍 連到實際地標（新分頁開啟，不影響遊戲操作與存檔） */
+  gl.href=lmGoogleUrl(lm); gl.style.display='';
+  gl.textContent='📍 在 Google 地圖查看「'+lm.name+'」';
   openSheet('lmInfoSheet');
 }
 function openArchwayInfo(gx,gz){
@@ -9637,6 +9901,7 @@ function openArchwayInfo(gx,gz){
              :'本座是舊版免費牌坊轉成的牌樓，拆除不退款；新蓋的每座 🪙 '+ARCHWAY_COST+'。')
     +'下面的按鈕可以每次轉 45°，方向會存檔保留。</div>';
   document.getElementById('lmInfoRot').textContent=((rec.rot||0)*45)+'°';
+  document.getElementById('btnLmGoogle').style.display='none'; /* 迎賓牌樓是遊戲建築、非實體地標，不顯示 Google 連結 */
   openSheet('lmInfoSheet');
 }
 /* ================= 災害系統：浮動圖示／提醒橫幅／修復／寬限倒數／低頻發生 ================= */
@@ -9838,11 +10103,14 @@ function renderEventSheet(){
   if(evt){ const ev=EVENTS_BY_ID[evt.id];
     note.textContent='🎉 「'+ev.nm+'」進行中，還剩 '+evt.left+' 期結束（收入 ×'+ev.mult+'、幸福 +'+ev.happy+'、遊客 +'+ev.tour+'）；慶典期間不能再辦其他慶典。';
   } else if(evtCd>0) note.textContent='🧊 上一場慶典剛結束，小鎮冷卻中（還剩 '+evtCd+' 期），先讓大家喘口氣再辦下一場。';
-  else note.textContent='選一場慶典舉辦：費用依等級從 12000 到 45000 金幣（夜市 16000），等級越高，幸福、收入倍率與遊客加成越強。點卡片舉辦、點右上角 ⓘ 看說明。同時只能辦一場，結束後冷卻 4 期。目前金幣 🪙 '+coins+'。';
+  else note.textContent='選一場慶典舉辦：共九種，費用依等級從 12000 到 80000 金幣，等級越高，幸福、收入倍率與遊客加成越強。卡片上直接寫效果，點卡片舉辦、點右上角 ⓘ 看說明。同時只能辦一場，結束後冷卻 4 期。目前金幣 🪙 '+coins+'。';
   grid.innerHTML=EVENTS.map(ev=>{ const cant=!!evt||evtCd>0||coins<ev.cost;
-    return '<button class="optCard'+(cant?' cant':'')+'" data-ev="'+ev.id+'" aria-label="'+ev.nm+'，費用 '+ev.cost+' 金幣，持續 '+ev.dur+' 期，收入乘 '+ev.mult+' 倍，幸福加 '+ev.happy+'，遊客加 '+ev.tour+' 位">'
+    const short=(!evt&&evtCd<=0&&coins<ev.cost)?'<div class="oshort">還差 🪙 '+(ev.cost-coins)+'</div>':'';
+    return '<button class="optCard'+(cant?' cant':'')+'" data-ev="'+ev.id+'" aria-label="'+ev.nm+'，費用 '+ev.cost+' 金幣，持續 '+ev.dur+' 期，收入乘 '+ev.mult+' 倍，幸福加 '+ev.happy+'，客人次加 '+(ev.tour*5)+'">'
       +INFO_BTN
       +'<div class="oi">'+ev.ic+'</div><div class="on2">'+ev.nm+'</div>'
+      +'<div class="ofx">⏳ '+ev.dur+' 期｜收入 ×'+ev.mult+'<br>💗 幸福 +'+ev.happy+'｜🧳 客人次 +'+(ev.tour*5)+'</div>'
+      +short
       +'<span class="oc">🪙 '+ev.cost+'</span></button>'; }).join('');
   bindInfoBtns(grid,b=>{ const ev=EVENTS_BY_ID[b.dataset.ev];
     openInfo(ev.ic+' '+ev.nm+' 說明','<b>價格</b> 🪙 '+ev.cost+(coins<ev.cost?'（目前 '+coins+'，還差 '+(ev.cost-coins)+'）':'')
@@ -9861,7 +10129,7 @@ function startEvent(id){
   const ev=EVENTS_BY_ID[id]; if(!ev||evt||evtCd>0) return;
   if(coins<ev.cost){ toast('🪙 金幣不夠！辦「'+ev.nm+'」要 '+ev.cost+' 金幣，目前 '+coins+'，還差 '+(ev.cost-coins)); return; }
   coins-=ev.cost; evt={id,left:ev.dur};
-  if(id==='nightmarket'&&(envDayFrac<0.62||envDayFrac>0.92)){ const dayStart=Math.floor(envTime/DAY_LEN)*DAY_LEN; envTime=dayStart+DAY_LEN*0.72; updateEnvironment(0,true); } /* 夜市傍晚開市，燈泡串最漂亮 */
+  if((id==='nightmarket'||id==='fireworks')&&(envDayFrac<0.62||envDayFrac>0.92)){ const dayStart=Math.floor(envTime/DAY_LEN)*DAY_LEN; envTime=dayStart+DAY_LEN*0.72; updateEnvironment(0,true); } /* 夜市/煙火節傍晚開場，燈光最漂亮 */
   const visAdd=ev.tour*5; visitors+=visAdd; /* 辦慶典帶來觀光客人次 */
   markAction();
   closeSheet('eventSheet');
@@ -9881,6 +10149,8 @@ function syncEventFx(){ clearEventFx(); if(!evt||!eventFxGroup) return;
   else if(evt.id==='concert') buildConcertFx();
   else if(evt.id==='farm') buildFarmFx();
   else if(evt.id==='nightmarket') buildNightMarketFx();
+  else if(evt.id==='fireworks') buildFireworksFx();
+  else if(evt.id==='carnival') buildCarnivalFx();
 }
 function stepEventFx(dt,t){ eventFxAnims.forEach(fn=>fn(dt,t)); }
 function buildHikeFx(){ /* 登山客：從山腰沿坡面往山頂（受天宮指定格方向）魚貫而上，走到頂再回頭下山 */
@@ -9978,6 +10248,121 @@ function buildNightMarketFx(){ /* 夜市：道路旁攤位＋燈泡串＋人潮�
       bulbs.forEach(function(b,j){ const sc=0.88+0.22*Math.sin(t*4+i+j); b.scale.setScalar(sc); }); });
   });
 }
+function buildFireworksFx(){ /* 濁水溪音樂煙火節：溪畔發射台＋升空煙火彈＋空中綻放光點＋仰望人潮（音符點綴音樂感） */
+  const roadKs=Object.keys(cells).filter(k=>{ const q=k.split(',').map(Number); return cellHas(q[0],q[1],'road'); });
+  let gx=17,gz=19; /* 預設濁水溪北岸 */
+  const parkK=Object.keys(cells).find(k=>cells[k].t==='park');
+  if(parkK){ const q=parkK.split(',').map(Number); gx=q[0]; gz=q[1]; }
+  else if(roadKs.length){ const q=roadKs[Math.floor(roadKs.length/2)].split(',').map(Number); gx=q[0]; gz=q[1]; }
+  const cc=cellXZ(gx,gz), y=cellY(gx,gz);
+  /* 發射台：三座發射筒＋彩旗 */
+  box(6.4,0.6,3.2,0x37474f,cc.x,y+0.3,cc.z,eventFxGroup);
+  [-2.2,0,2.2].forEach((ox,i)=>{ const tube=cyl(0.34,0.42,1.7,[0xe2574c,0xffd94d,0x4a90d9][i],cc.x+ox,y+1.35,cc.z,eventFxGroup,10);
+    tube.rotation.z=(i-1)*0.14; });
+  [-3.6,3.6].forEach((ox,i)=>{ cyl(0.07,0.07,3.6,0xcccccc,cc.x+ox,y+1.8,cc.z+1.8,eventFxGroup,6);
+    box(1.5,0.9,0.08,i?0x4a90d9:0xff6b81,cc.x+ox+0.75,y+3.2,cc.z+1.8,eventFxGroup); });
+  /* 人潮：站在發射台前方仰望、跳躍歡呼 */
+  const crowd=[];
+  for(let i=0;i<14;i++){ const p=makeWalkerFigure(i%3?'tourist':'resident',1101+i);
+    p.position.set(cc.x+(hash2(i,gx)-0.5)*11,y+0.15,cc.z+4.2+hash2(i,gz)*3.6);
+    p.rotation.y=Math.PI+(hash2(gz,i)-0.5)*0.7; eventFxGroup.add(p); crowd.push(p); }
+  const notes=[];
+  for(let i=0;i<4;i++){ const sp=noteSprite('♪',i%2?'#ffd94d':'#ff8fa3');
+    sp.position.set(cc.x+(hash2(i,21)-0.5)*8,y+5,cc.z+1); eventFxGroup.add(sp); notes.push(sp); }
+  /* 煙火：每發一顆升空彈＋一圈綻放光點，循環發射（共用幾何、材質依色分組） */
+  const sparkGeo=geoCached('fwSpark',()=>new THREE.SphereGeometry(0.22,8,6));
+  const fwCols=[0xff5c8a,0xffd94d,0x4db6ff,0x8fd07a,0xba68c8,0xff9f1c];
+  const bursts=[];
+  for(let b=0;b<6;b++){
+    const col=fwCols[b%fwCols.length];
+    const mat=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0});
+    const rocket=new THREE.Mesh(sparkGeo,new THREE.MeshBasicMaterial({color:0xfff3b0,transparent:true,opacity:0}));
+    rocket.scale.setScalar(1.4); eventFxGroup.add(rocket);
+    const sparks=[];
+    for(let j=0;j<16;j++){ const m=new THREE.Mesh(sparkGeo,mat); m.visible=false; eventFxGroup.add(m);
+      const th=j/16*Math.PI*2, ph2=(hash2(b,j)-0.5)*1.5;
+      sparks.push({m,dx:Math.cos(th)*Math.cos(ph2),dy:Math.sin(ph2)+0.35,dz:Math.sin(th)*Math.cos(ph2)}); }
+    bursts.push({mat,rocket,sparks,off:b/6,ox:(hash2(b,31)-0.5)*16,oz:(hash2(b,37)-0.5)*8,h:17+hash2(b,41)*7});
+  }
+  eventFxAnims.push((dt,t)=>{
+    crowd.forEach((p,i)=>{ p.position.y=y+0.15+Math.abs(Math.sin(t*3.4+i*0.8))*0.32; });
+    notes.forEach((sp,i)=>{ const p=((t*0.3+i*0.27)%1+1)%1; sp.position.y=y+4.6+p*3.6; sp.material.opacity=1-p; });
+    bursts.forEach(B=>{
+      const cyc=((t*0.22+B.off)%1+1)%1; /* 每發約 4.5 秒一輪：升空 0~0.3、綻放 0.3~1 */
+      const bx=cc.x+B.ox, bz=cc.z+B.oz, topY=y+B.h;
+      if(cyc<0.3){ const f=cyc/0.3;
+        B.rocket.visible=true; B.rocket.material.opacity=1;
+        B.rocket.position.set(cc.x+B.ox*f,y+2.2+(topY-y-2.2)*f,cc.z+B.oz*f);
+        B.sparks.forEach(s2=>s2.m.visible=false); B.mat.opacity=0;
+      } else { const f=(cyc-0.3)/0.7, r=1.2+f*5.2;
+        B.rocket.visible=false;
+        B.mat.opacity=Math.max(0,1-f*f);
+        B.sparks.forEach(s2=>{ s2.m.visible=true;
+          s2.m.position.set(bx+s2.dx*r,topY+s2.dy*r-f*f*2.6,bz+s2.dz*r);
+          const sc=Math.max(0.35,1.25-f*0.8); s2.m.scale.setScalar(sc); });
+      }
+    });
+  });
+}
+function buildCarnivalFx(){ /* 二水白柚國際嘉年華：白柚花車遊行＋彩旗拱門＋氣球＋舞者人潮（沿道路行進，沒有道路就繞鎮中心） */
+  const roadKs=Object.keys(cells).filter(k=>{ const q=k.split(',').map(Number); return cellHas(q[0],q[1],'road'); })
+    .sort((a,b)=>{ const pa=a.split(',').map(Number),pb=b.split(',').map(Number); return pa[0]-pb[0]||pa[1]-pb[1]; });
+  let pts=[];
+  if(roadKs.length>=4){ const step=Math.max(1,Math.floor(roadKs.length/14));
+    for(let i=0;i<roadKs.length;i+=step){ const q=roadKs[i].split(',').map(Number); pts.push(cellXZ(q[0],q[1])); } }
+  if(pts.length<4){ pts=[]; for(let i=0;i<10;i++){ const a=i/10*Math.PI*2;
+    pts.push({x:Math.cos(a)*26,z:6+Math.sin(a)*17}); } }
+  const yAt=(x,z)=>Math.max(elev(x,z),WATER_Y);
+  /* 彩旗拱門（遊行起點）＋氣球束 */
+  const p0=pts[0], y0=yAt(p0.x,p0.z);
+  [-4.4,4.4].forEach(ox=>cyl(0.14,0.17,6.4,0xe2574c,p0.x+ox,y0+3.2,p0.z,eventFxGroup,8));
+  box(9.6,1.0,0.35,0xffd94d,p0.x,y0+6.2,p0.z,eventFxGroup);
+  const sign=textSprite('🍐 白柚嘉年華','#e2574c'); sign.scale.set(7.5,1.65,1); sign.position.set(p0.x,y0+6.25,p0.z+0.4); eventFxGroup.add(sign);
+  const balloons=[];
+  for(let i=0;i<10;i++){ const bx=p0.x+(hash2(i,51)-0.5)*13, bz=p0.z+(hash2(i,53)-0.5)*7;
+    const b=sph(0.55,[0xff8fa3,0xffd94d,0x7ec8f7,0x8fd07a,0xba68c8][i%5],bx,y0+5.5+hash2(i,57)*2.5,bz,eventFxGroup);
+    b.scale.y=1.18; balloons.push({m:b,y:b.position.y,ph:i*0.9}); }
+  /* 三台花車：白柚主題／花旗木粉紅／濁水溪藍，沿路線循環行進 */
+  const floats=[];
+  const floatDefs=[{body:0xfff3b0,fruit:0xf5e6a8,flag:0x69bb7b},{body:0xffd9e8,fruit:0xff8fa3,flag:0xe2574c},{body:0xd6ecff,fruit:0x4db6ff,flag:0x2563eb}];
+  floatDefs.forEach((fd,fi)=>{
+    const g=new THREE.Group(); eventFxGroup.add(g);
+    box(5.6,0.8,3.4,fd.body,0,1.05,0,g); /* 花車底盤 */
+    box(5.9,0.35,3.7,fd.flag,0,0.55,0,g);
+    [[-2.1,-1.35],[2.1,-1.35],[-2.1,1.35],[2.1,1.35]].forEach(([wx,wz])=>{
+      const w=cyl(0.62,0.62,0.4,0x37474f,wx,0.62,wz,g,12); w.rotation.x=Math.PI/2; });
+    const big=sph(1.55,fd.fruit,-1.3,3.1,0,g); big.scale.y=1.12; /* 主題大白柚/花球 */
+    sph(0.42,0x4fae5f,-1.3,4.85,0,g).scale.set(1.4,0.4,0.8); /* 葉蒂 */
+    for(let j=0;j<6;j++){ const a=j/6*Math.PI*2;
+      sph(0.5,fd.fruit,-1.3+Math.cos(a)*1.9,2.0,Math.sin(a)*1.35,g); } /* 環繞小果 */
+    const dancer=makeWalkerFigure('tourist',1201+fi); dancer.position.set(1.7,1.45,0); g.add(dancer);
+    cyl(0.06,0.06,3.4,0xcccccc,2.55,3.1,-1.4,g,6);
+    box(1.6,0.95,0.08,fd.flag,3.35,4.35,-1.4,g); /* 花車旗幟 */
+    floats.push({g,dancer,off:fi/floatDefs.length});
+  });
+  /* 沿途舞者與觀眾 */
+  const crowd=[];
+  for(let i=0;i<16;i++){ const p=pts[Math.floor(hash2(i,61)*pts.length)];
+    const person=makeWalkerFigure(i%3?'tourist':'resident',1211+i);
+    person.position.set(p.x+(hash2(i,63)-0.5)*9,yAt(p.x,p.z)+0.15,p.z+(hash2(i,67)-0.5)*9);
+    person.rotation.y=hash2(i,71)*Math.PI*2; eventFxGroup.add(person); crowd.push(person); }
+  const segLen=[]; let total=0;
+  for(let i=0;i<pts.length;i++){ const a=pts[i],b=pts[(i+1)%pts.length];
+    const L=Math.hypot(b.x-a.x,b.z-a.z); segLen.push(L); total+=L; }
+  const posAt=(d)=>{ d=((d%total)+total)%total;
+    for(let i=0;i<pts.length;i++){ if(d<=segLen[i]){ const a=pts[i],b=pts[(i+1)%pts.length],f=segLen[i]?d/segLen[i]:0;
+        return {x:a.x+(b.x-a.x)*f,z:a.z+(b.z-a.z)*f,ang:Math.atan2(b.x-a.x,b.z-a.z)}; } d-=segLen[i]; }
+    return {x:pts[0].x,z:pts[0].z,ang:0}; };
+  eventFxAnims.push((dt,t)=>{
+    floats.forEach(F=>{ const p=posAt(t*4.2+F.off*total);
+      F.g.position.set(p.x,yAt(p.x,p.z)+0.12+Math.abs(Math.sin(t*2.6+F.off*9))*0.07,p.z);
+      F.g.rotation.y=p.ang-Math.PI/2;
+      F.dancer.position.y=1.45+Math.abs(Math.sin(t*4.4+F.off*7))*0.3;
+      F.dancer.rotation.y=Math.sin(t*2.2+F.off*5)*0.9; });
+    crowd.forEach((p,i)=>{ p.position.y=yAt(p.position.x,p.position.z)+0.15+Math.abs(Math.sin(t*3.8+i*1.1))*0.3; });
+    balloons.forEach(B=>{ B.m.position.y=B.y+Math.sin(t*1.6+B.ph)*0.45; });
+  });
+}
 /* ================= 心情氣泡（居民頭上；門檻：幸福 ≥65 😊／45–64 😐／<45 😢） ================= */
 let bubbles=[], bubbleTimer=3;
 function moodFace(){ if(idleDrag>0||Date.now()-lastActionAt>5*60*1000) return '🥱'; /* 太久沒建設：居民無聊氣泡 */
@@ -10040,27 +10425,32 @@ function buildSkyNight(){
     new THREE.MeshBasicMaterial({color:0xe4d3ae,transparent:true,opacity:0}));
   crater.position.set(348,352,-532); crater.name='moonCrater'; scene.add(crater); moonMesh.userData.crater=crater;
 }
-function decorTree(parent,x,z,s,cols,mats){
-  const g=new THREE.Group(); const y=elev(x,z); g.position.set(x,y-0.15,z); g.scale.setScalar(s);
-  const trunkM=new THREE.MeshStandardMaterial({color:0xb07a52,roughness:1,transparent:true}); mats.push(trunkM);
-  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.4,1.4,10),trunkM); trunk.position.y=0.7; g.add(trunk);
-  cols.forEach((c,i)=>{ const m=new THREE.MeshStandardMaterial({color:c,roughness:1,transparent:true}); mats.push(m);
-    const sp=new THREE.Mesh(new THREE.SphereGeometry([1.5,1.05,0.95,0.8][i%4],14,10),m);
-    sp.position.set([0,0.95,-0.95,0.15][i%4],[2.4,1.9,2.0,3.1][i%4],[0,0.35,-0.25,-0.4][i%4]); sp.scale.y=0.88; g.add(sp); });
-  parent.add(g); return g;
-}
+/* v1.15 效能：季節裝飾（春櫻/秋楓樹、夏向日葵、冬晨霧）改 InstancedMesh，
+   位置/大小/顏色與舊版相同，材質仍依季節權重淡入淡出（每色一份共用材質）。 */
 function buildSeasonDecor(){
   seasonDecor={};
   const defs={ spring:[0xffb7d5,0xffc9de,0xff9fc6,0xffe0ec], autumn:[0xf2a65a,0xe8762c,0xf7c948,0xd96c47] };
+  const sphGeo=r=>geoCached('decorS'+r,()=>new THREE.SphereGeometry(r,14,10));
   for(const sid of ['spring','autumn']){
-    const g=new THREE.Group(), mats=[]; let n=0;
+    const g=new THREE.Group(), matByCol={}, mats=[];
+    const matOf=col=>{ if(!matByCol[col]){ matByCol[col]=new THREE.MeshStandardMaterial({color:col,roughness:1,transparent:true}); mats.push(matByCol[col]); } return matByCol[col]; };
+    const items=[]; let n=0;
+    const trunkGeo=geoCached('decorTrunk',()=>new THREE.CylinderGeometry(0.26,0.4,1.4,10));
     for(let gx=0;gx<COLS&&n<26;gx++) for(let gz=0;gz<ROWS&&n<26;gz++){
       const tt=terrainType(gx,gz);
       const edge=(gx<2||gz<2||gx>=COLS-2);
       if((tt==='slope'&&hash2(gx*3+ (sid==='spring'?1:2),gz*7)>0.55)||(edge&&tt==='plain'&&hash2(gx,gz*3)>0.87)){
         if(cells[key(gx,gz)]) continue;
         const cc=cellXZ(gx,gz);
-        decorTree(g,cc.x+(hash2(gx,gz)-0.5)*5,cc.z+(hash2(gz,gx)-0.5)*5,1.0+hash2(gx,gz*2)*0.7,defs[sid],mats); n++; } }
+        const tx=cc.x+(hash2(gx,gz)-0.5)*5, tz=cc.z+(hash2(gz,gx)-0.5)*5;
+        const sc=1.0+hash2(gx,gz*2)*0.7, ty=elev(tx,tz)-0.15;
+        items.push({geo:trunkGeo,mat:matOf(0xb07a52),x:tx,y:ty+0.7*sc,z:tz,s:sc});
+        defs[sid].forEach((c,i)=>{ const r=[1.5,1.05,0.95,0.8][i%4];
+          items.push({geo:sphGeo(r),mat:matOf(c),
+            x:tx+[0,0.95,-0.95,0.15][i%4]*sc, y:ty+[2.4,1.9,2.0,3.1][i%4]*sc, z:tz+[0,0.35,-0.25,-0.4][i%4]*sc,
+            sx:sc,sy:sc*0.88,sz:sc}); });
+        n++; } }
+    addInstanced(g,items,false);
     g.visible=false; scene.add(g); seasonDecor[sid]={g,mats};
   }
   /* 夏：向日葵點綴平原邊緣 */
@@ -10068,21 +10458,26 @@ function buildSeasonDecor(){
     const stemM=new THREE.MeshStandardMaterial({color:0x4e9e5f,roughness:1,transparent:true}); mats.push(stemM);
     const petalM=new THREE.MeshStandardMaterial({color:0xffd94d,roughness:1,transparent:true}); mats.push(petalM);
     const coreM=new THREE.MeshStandardMaterial({color:0x8a5a2b,roughness:1,transparent:true}); mats.push(coreM);
+    const stemGeo=geoCached('sunStem',()=>new THREE.CylinderGeometry(0.07,0.09,1.5,6));
+    const headGeo=geoCached('sunHead',()=>new THREE.CylinderGeometry(0.5,0.5,0.14,12));
+    const coreGeo=geoCached('sunCore',()=>new THREE.CylinderGeometry(0.26,0.26,0.18,10));
+    const items=[];
     for(let i=0;i<22;i++){ const gx=Math.floor(hash2(i,31)*COLS), gz=(i%2?1:ROWS-4)+Math.floor(hash2(i,37)*2);
       if(terrainType(gx,gz)!=='plain') continue; const cc=cellXZ(gx,gz);
       const x=cc.x+(hash2(i,41)-0.5)*6, z=cc.z+(hash2(i,43)-0.5)*6, y=elev(x,z);
-      const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.09,1.5,6),stemM); stem.position.set(x,y+0.75,z); g.add(stem);
-      const head=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.14,12),petalM);
-      head.rotation.x=Math.PI/2.4; head.position.set(x,y+1.6,z); g.add(head);
-      const core=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.26,0.18,10),coreM);
-      core.rotation.x=Math.PI/2.4; core.position.set(x,y+1.64,z+0.05); g.add(core); }
+      items.push({geo:stemGeo,mat:stemM,x,y:y+0.75,z});
+      items.push({geo:headGeo,mat:petalM,x,y:y+1.6,z,rx:Math.PI/2.4});
+      items.push({geo:coreGeo,mat:coreM,x,y:y+1.64,z:z+0.05,rx:Math.PI/2.4}); }
+    addInstanced(g,items,false);
     g.visible=false; scene.add(g); seasonDecor.summer={g,mats}; }
   /* 冬：晨霧（濁水溪與平原上的低霧團） */
   { const g=new THREE.Group(), mats=[];
     const mistM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:0,depthWrite:false}); mats.push(mistM);
-    for(let i=0;i<14;i++){ const x=-150+hash2(i,51)*300, z=55+hash2(i,53)*70;
-      const m=new THREE.Mesh(new THREE.SphereGeometry(9+hash2(i,57)*8,12,8),mistM);
-      m.scale.y=0.22; m.position.set(x,Math.max(elev(x,z),WATER_Y)+2.2,z); g.add(m); }
+    const mistGeo=geoCached('mistS',()=>new THREE.SphereGeometry(1,12,8));
+    const items=[];
+    for(let i=0;i<14;i++){ const x=-150+hash2(i,51)*300, z=55+hash2(i,53)*70, r=9+hash2(i,57)*8;
+      items.push({geo:mistGeo,mat:mistM,x,y:Math.max(elev(x,z),WATER_Y)+2.2,z,sx:r,sy:r*0.22,sz:r}); }
+    addInstanced(g,items,false);
     g.visible=false; scene.add(g); seasonDecor.winter={g,mats,baseOpacity:0.34}; }
 }
 function seasonWeights(){
@@ -10125,6 +10520,8 @@ function updateEnvironment(t,force){
   if(starPoints) starPoints.material.opacity=nightF*0.95;
   if(moonMesh){ moonMesh.material.opacity=nightF; if(moonMesh.userData.crater) moonMesh.userData.crater.material.opacity=nightF; }
   if(nightGlowMat) nightGlowMat.opacity=nightF*0.95;
+  if(nightGlowMesh) nightGlowMesh.visible=nightF>0.02; /* v1.15 白天整組隱藏，省 draw call */
+  if(nightHaloGroup) nightHaloGroup.visible=nightF>0.02;
   if(nightHaloMat) nightHaloMat.opacity=nightF*0.5;
   if(headlightMat) headlightMat.opacity=nightF*0.95;
   if(headConeMat) headConeMat.opacity=nightF*0.15;
@@ -10170,19 +10567,20 @@ function haloTexture(){
   ctx.fillStyle=gr; ctx.fillRect(0,0,128,128);
   haloTexture.tex=new THREE.CanvasTexture(cv); return haloTexture.tex;
 }
-function syncNightLights(){ /* 路燈＋建築/地標燈光（夜晚由 nightF 點亮，白天透明不擋畫面） */
+function syncNightLights(){ /* 路燈＋建築/地標燈光（夜晚由 nightF 點亮）
+   v1.15 效能：路燈桿與發光球改 InstancedMesh（各 1 個 draw call），光暈 sprite 白天整組隱藏不繪製。 */
   if(!nightGroup) return;
   while(nightGroup.children.length) nightGroup.remove(nightGroup.children[0]);
+  nightHaloGroup=null; nightGlowMesh=null;
   if(!nightGlowMat) nightGlowMat=new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:0});
   if(!nightHaloMat) nightHaloMat=new THREE.SpriteMaterial({map:haloTexture(),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
-  const addGlow=(x,y,z,scale)=>{ const b=new THREE.Mesh(new THREE.SphereGeometry(0.3,10,8),nightGlowMat);
-    b.position.set(x,y,z); nightGroup.add(b);
-    const h=new THREE.Sprite(nightHaloMat); h.scale.set(scale,scale,1); h.position.set(x,y,z); nightGroup.add(h); };
+  const poles=[], glows=[];
+  const addGlow=(x,y,z,scale)=>glows.push({x,y,z,scale});
   let lamps=0;
   const roadKs=Object.keys(cells).filter(k=>cellHas(+k.split(',')[0],+k.split(',')[1],'road')).sort();
   roadKs.forEach((k,i)=>{ if(lamps>=36||i%3!==0) return; const [gx,gz]=k.split(',').map(Number);
     const cc=cellXZ(gx,gz), y=cellY(gx,gz);
-    cyl(0.09,0.12,2.6,0x5a6a72,cc.x+3.3,y+1.3,cc.z+3.3,nightGroup,6); /* 路燈桿（白天也看得到的小路燈） */
+    poles.push({x:cc.x+3.3,y:y+1.3,z:cc.z+3.3}); /* 路燈桿（白天也看得到的小路燈） */
     addGlow(cc.x+3.3,y+2.75,cc.z+3.3,3.4); lamps++; });
   let blds=0;
   for(const k in cells){ if(blds>=70) break; const r=cells[k];
@@ -10190,6 +10588,20 @@ function syncNightLights(){ /* 路燈＋建築/地標燈光（夜晚由 nightF �
     const [gx,gz]=k.split(',').map(Number), cc=cellXZ(gx,gz), y=cellY(gx,gz);
     const isLm=r.t==='landmark';
     addGlow(cc.x,y+(isLm?3.6:2.3),cc.z+3.2,isLm?5.2:3.6); blds++; }
+  if(poles.length){ const poleGeo=geoCached('lampPole',()=>new THREE.CylinderGeometry(0.09,0.12,2.6,6));
+    addInstanced(nightGroup,poles.map(p=>({geo:poleGeo,mat:M(0x5a6a72),x:p.x,y:p.y,z:p.z})),true); }
+  if(glows.length){
+    const glowGeo=geoCached('nightGlowS',()=>new THREE.SphereGeometry(0.3,10,8));
+    const before=nightGroup.children.length;
+    addInstanced(nightGroup,glows.map(p=>({geo:glowGeo,mat:nightGlowMat,x:p.x,y:p.y,z:p.z})),false);
+    nightGlowMesh=nightGroup.children[before]||null;
+    nightHaloGroup=new THREE.Group(); nightGroup.add(nightHaloGroup);
+    glows.forEach(p=>{ const h=new THREE.Sprite(nightHaloMat);
+      h.scale.set(p.scale,p.scale,1); h.position.set(p.x,p.y,p.z); nightHaloGroup.add(h); });
+    const show=nightF>0.02;
+    if(nightGlowMesh) nightGlowMesh.visible=show;
+    nightHaloGroup.visible=show;
+  }
 }
 /* ================= 居民心願 ================= */
 const WISH_TYPES={
@@ -10609,10 +11021,14 @@ window.__ershui={
   forceLetter:()=>{ nextLetterPeriod=periods; maybeLetter(); return letters.length; },
   letterInfo:()=>({letters:letters.map(l=>({id:l.id,need:l.need,title:l.title,target:l.target,read:l.read})),letterSkipDrag,hearts:hearts(counts()),landmark:counts().landmark,archway:counts().archway}),
   skipLetter:id=>openSkipLetter(id), confirmSkipLetter:()=>confirmSkipLetter(),
-  archwayLights:()=>({bulbs:archwayBulbs.length,step:archwayLightStep,
-    mats:archwayBulbs.slice(0,6).map(b=>b.m.material===ARCH_MATS.bulbBright[b.ci]?'bright':'dim'),
+  archwayLights:()=>({archways:archwayBulbs.length,bulbs:archwayBulbs.reduce((a,b)=>a+b.items.length,0),step:archwayLightStep,
     drawCalls:renderer?renderer.info.render.calls:null,triangles:renderer?renderer.info.render.triangles:null,
     geometries:renderer?renderer.info.memory.geometries:null,textures:renderer?renderer.info.memory.textures:null}),
+  perf:()=>{ let meshes=0,instanced=0,instances=0,sprites=0;
+    if(scene) scene.traverse(o=>{ if(o.isMesh){ meshes++; if(o.isInstancedMesh){ instanced++; instances+=o.count; } }
+      if(o.isSprite) sprites++; });
+    return {drawCalls:renderer?renderer.info.render.calls:null,triangles:renderer?renderer.info.render.triangles:null,
+      geometries:renderer?renderer.info.memory.geometries:null,meshes,instancedMeshes:instanced,instances,sprites}; },
   setWeather:id=>{ if(WEATHERS[id]){ weatherId=id; weatherLeft=4; weatherHappy=id==='rainbow'?5:0; syncWeatherVisuals(); rebuildCritters(); updateHUD(); save(); } return weatherId; },
   openPhoto:()=>openPhotoSheet(), postcard:()=>drawPostcard().toDataURL('image/png').length,
   monkeyTalk:()=>doMonkeyNegotiate(),
